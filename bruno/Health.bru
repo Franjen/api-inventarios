@@ -1,0 +1,25 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:3000/health
+  body: none
+  auth: none
+}
+
+tests {
+  test("La API responde con HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("El estado de la API es correcto", function() {
+    expect(res.getBody().status).to.equal("ok");
+  });
+
+  test("El servicio corresponde a inventarios", function() {
+    expect(res.getBody().service).to.equal("api-inventarios");
+  });
+}
