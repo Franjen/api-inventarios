@@ -1,28 +1,24 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Inject } from '@nestjs/common';
 import { HealthService } from './health.service';
 
 /**
- * Controlador encargado de recibir las solicitudes
- * relacionadas con el estado de la API.
+ * Controlador encargado de exponer el endpoint
+ * de verificación del Inventario Tecnológico.
  */
 @Controller('health')
 export class HealthController {
-  /**
-   * Inyecta el servicio HealthService para utilizar
-   * su lógica sin crear manualmente una instancia.
-   */
   constructor(
+    @Inject(HealthService)
     private readonly healthService: HealthService,
   ) {}
 
   /**
-   * Endpoint GET /health.
+   * GET /health
    *
-   * Permite comprobar si la API de Inventario
-   * Tecnológico se encuentra disponible.
+   * Verifica el estado de la API y de PostgreSQL.
    */
   @Get()
-  check() {
+  async check() {
     return this.healthService.check();
   }
 }
