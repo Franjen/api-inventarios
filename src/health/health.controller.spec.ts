@@ -1,25 +1,30 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { vi } from 'vitest';
+
 import { HealthController } from './health.controller';
 import { HealthService } from './health.service';
 
 /**
  * Pruebas unitarias del controlador Health.
- * Verifican la comunicación entre controlador y servicio.
  */
 describe('HealthController', () => {
   let controller: HealthController;
 
-  // Simula el servicio para probar únicamente el controlador.
-  const healthServiceMock = {
-    check: jest.fn().mockReturnValue({
-      status: 'ok',
-      service: 'api-inventarios',
-    }),
+  // Respuesta simulada del servicio.
+  const respuesta = {
+    status: 'ok',
+    service: 'api-inventarios',
+    db: 'ok',
+    timestamp: '2026-12-22T00:00:00.000Z',
   };
 
-  // Configura el módulo de pruebas.
+  // Simula el método asíncrono del servicio.
+  const healthServiceMock = {
+    check: vi.fn().mockResolvedValue(respuesta),
+  };
+
   beforeEach(async () => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
 
     const module: TestingModule =
       await Test.createTestingModule({
@@ -36,22 +41,19 @@ describe('HealthController', () => {
       module.get<HealthController>(HealthController);
   });
 
-  // Verifica que el controlador se haya creado.
+  // Comprueba que el controlador exista.
   it('debe estar definido', () => {
     expect(controller).toBeDefined();
   });
 
-  // Verifica la respuesta del controlador.
-  it('debe devolver el estado de la API', () => {
-    expect(controller.check()).toEqual({
-      status: 'ok',
-      service: 'api-inventarios',
-    });
+  // Comprueba la respuesta del controlador.
+  it('debe devolver el estado de la API', async () => {
+    expect(await controller.check()).toEqual(respuesta);
   });
 
-  // Verifica que el controlador delegue la lógica al servicio.
-  it('debe llamar al método check del servicio', () => {
-    controller.check();
+  // Comprueba que delegue la lógica al servicio.
+  it('debe llamar al método check del servicio', async () => {
+    await controller.check();
 
     expect(healthServiceMock.check)
       .toHaveBeenCalledTimes(1);

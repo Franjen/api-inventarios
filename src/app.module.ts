@@ -1,21 +1,34 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+
 import { HealthModule } from './health/health.module';
+import { PrismaModule } from './prisma/prisma.module';
 
 /**
  * Módulo principal de la API de Inventario Tecnológico.
  *
- * Centraliza los módulos que conforman la aplicación.
+ * Centraliza la configuración y los módulos
+ * que conforman la aplicación.
  */
 @Module({
-  // Módulos funcionales de la aplicación.
-  imports: [HealthModule],
+  imports: [
+    // Carga las variables de entorno del archivo .env.
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
 
-  // Controlador principal.
+    // Administra la conexión con Supabase.
+    PrismaModule,
+
+    // Verifica el estado de la API.
+    HealthModule,
+  ],
+
   controllers: [AppController],
 
-  // Servicio principal.
   providers: [AppService],
 })
 export class AppModule {}

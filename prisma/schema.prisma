@@ -1,0 +1,30 @@
+
+// Generador del cliente Prisma para utilizarlo desde NestJS.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// Motor de base de datos PostgreSQL alojado en Supabase.
+datasource db {
+  provider = "postgresql"
+}
+
+// Representa las categorías del inventario tecnológico.
+// Ejemplos: laptops, impresoras, monitores y accesorios.
+model Categoria {
+  // Identificador único autoincremental.
+  id          Int      @id @default(autoincrement())
+
+  // Nombre único para evitar categorías duplicadas.
+  nombre      String   @unique
+
+  // Descripción opcional de la categoría.
+  descripcion String?
+
+  // Fecha de creación automática.
+  createdAt   DateTime @default(now())
+
+  // Fecha de actualización automática.
+  updatedAt   DateTime @updatedAt
+}

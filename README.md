@@ -1,8 +1,11 @@
+
 # API RESTful — Inventario Tecnológico
 
 ## Descripción
 
-API RESTful desarrollada con NestJS para la gestión de inventario tecnológico. El sistema permitirá administrar categorías, productos, movimientos de inventario y usuarios, garantizando el control de existencias y la seguridad de la información.
+API RESTful desarrollada con NestJS para la gestión de inventario tecnológico.
+
+El sistema permitirá administrar categorías, productos, movimientos de inventario y usuarios, garantizando el control de existencias y la seguridad de la información.
 
 El backend será integrado con una aplicación móvil desarrollada en Flutter.
 
@@ -10,31 +13,118 @@ El backend será integrado con una aplicación móvil desarrollada en Flutter.
 
 Francisco Ismael Zamora Toaza
 
-## Tecnologías
-
-**Implementadas:**
+## Tecnologías implementadas
 
 - Node.js
 - NestJS
 - TypeScript
-- Jest
+- Prisma ORM 7.10.1
+- PostgreSQL
+- Supabase
+- Vitest 4.1.12
 - Supertest
 - Bruno
 - Git y GitHub
 
-**Previstas para las siguientes etapas:**
+## Tecnologías previstas
 
-- Prisma ORM
-- PostgreSQL y Supabase
 - Swagger / OpenAPI
 - JWT
+- GitHub Actions
 - Render
 
+## Arquitectura
+
+La aplicación utiliza una arquitectura modular basada en NestJS.
+
+| Componente | Responsabilidad |
+|---|---|
+| AppModule | Módulo principal de la aplicación |
+| ConfigModule | Administración de variables de entorno |
+| PrismaModule | Proporciona acceso global a PrismaService |
+| PrismaService | Administración de la conexión con PostgreSQL |
+| HealthModule | Agrupa los componentes de Health Check |
+| HealthController | Expone el endpoint de verificación |
+| HealthService | Comprueba el estado de la API y PostgreSQL |
+
 ## Instalación
+
+Instalar las dependencias:
 
 ```bash
 npm ci
 ```
+
+Crear el archivo `.env` utilizando `.env.example` como referencia.
+
+Configurar DATABASE_URL con las credenciales de PostgreSQL proporcionadas por Supabase.
+
+El archivo `.env` no debe publicarse en GitHub.
+
+## Configuración de Prisma
+
+Validar el esquema:
+
+```bash
+npx prisma validate --config prisma7.config.ts
+```
+
+Generar el cliente Prisma:
+
+```bash
+npx prisma generate --config prisma7.config.ts
+```
+
+Aplicar las migraciones existentes:
+
+```bash
+npx prisma migrate deploy --config prisma7.config.ts
+```
+
+Consultar el estado de las migraciones:
+
+```bash
+npx prisma migrate status --config prisma7.config.ts
+```
+
+## Modelo de datos inicial
+
+La primera migración crea la tabla Categoria.
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | Int | Identificador autoincremental |
+| nombre | String | Nombre único de la categoría |
+| descripcion | String? | Descripción opcional |
+| createdAt | DateTime | Fecha de creación |
+| updatedAt | DateTime | Fecha de actualización |
+
+Las tablas Producto, Movimiento y Usuario serán incorporadas mediante migraciones posteriores.
+
+## Conexión segura mediante SSL
+
+La conexión con PostgreSQL utiliza el certificado público de Supabase ubicado en:
+
+certificates/prod-ca-2021.crt
+
+Durante la integración se identificó el siguiente error:
+
+SELF_SIGNED_CERT_IN_CHAIN
+
+El problema fue diagnosticado mediante una prueba directa con el controlador pg.
+
+La solución consiste en cargar el certificado desde PrismaService y configurar el adaptador PrismaPg con:
+
+- Certificado de la autoridad certificadora.
+- Validación de certificados habilitada.
+- rejectUnauthorized establecido en true.
+- Tiempo máximo de conexión de 10000 milisegundos.
+
+La solución mantiene la seguridad de la conexión sin desactivar la validación SSL.
+
+La aplicación debe iniciarse desde el directorio raíz del proyecto para localizar el certificado.
+
+La compatibilidad definitiva con Render será verificada durante el despliegue.
 
 ## Ejecución en desarrollo
 
@@ -42,16 +132,18 @@ npm ci
 npm run start:dev
 ```
 
-Servidor local: http://localhost:3000
+Servidor local:
+
+http://localhost:3000
 
 ## Endpoints disponibles
 
 | Método | Ruta | Descripción |
 |---|---|---|
 | GET | / | Ruta inicial de la aplicación |
-| GET | /health | Verificación del estado de la API |
+| GET | /health | Verificación de la API y PostgreSQL |
 
-### Health Check
+## Health Check
 
 Solicitud:
 
@@ -59,18 +151,37 @@ Solicitud:
 GET /health
 ```
 
-Respuesta HTTP 200:
+Ejemplo de respuesta HTTP 200:
 
 ```json
 {
   "status": "ok",
-  "service": "api-inventarios"
+  "service": "api-inventarios",
+  "db": "ok",
+  "timestamp": "2026-12-23T03:36:53.283Z"
 }
 ```
 
-Actualmente verifica la disponibilidad de la API. La comprobación de la base de datos se incorporará durante la integración con Prisma.
+El servicio ejecuta una consulta SELECT 1 para comprobar la disponibilidad de PostgreSQL.
+
+Si la consulta falla, devuelve HTTP 503.
+
+Ejemplo:
+
+```json
+{
+  "status": "error",
+  "service": "api-inventarios",
+  "db": "error",
+  "timestamp": "2026-12-23T03:36:53.283Z"
+}
+```
+
+Los detalles internos de conexión no se exponen al cliente.
 
 ## Pruebas automatizadas
+
+El proyecto utiliza Vitest como framework de pruebas y Supertest para verificar los endpoints HTTP.
 
 Pruebas unitarias:
 
@@ -84,15 +195,43 @@ Pruebas de extremo a extremo:
 npm run test:e2e
 ```
 
+Cobertura:
+
+```bash
+npm run test:cov
+```
+
 Compilación:
 
 ```bash
 npm run build
 ```
 
+Las pruebas automatizadas utilizan una implementación simulada de PrismaService para evitar depender de una conexión externa.
+
+La conexión real con Supabase se verifica mediante Health Check y Bruno.
+
+## Resultados de las pruebas
+
+| Tipo | Pruebas aprobadas |
+|---|---|
+| Unitarias | 11 de 11 |
+| E2E | 8 de 8 |
+| Total | 19 de 19 |
+
+La compilación del proyecto finaliza correctamente.
+
 ## Colección Bruno
 
-La carpeta `bruno/` contiene las solicitudes HTTP y pruebas manuales de la API.
+La carpeta bruno/ contiene las solicitudes HTTP y pruebas manuales de la API.
+
+La solicitud Health Check verifica:
+
+- Código HTTP 200.
+- Estado general de la API.
+- Nombre del servicio.
+- Disponibilidad de PostgreSQL.
+- Timestamp válido.
 
 ## Metodología de desarrollo
 
@@ -101,7 +240,7 @@ El proyecto se desarrolla mediante ramas independientes, commits descriptivos y 
 | Rama | Funcionalidad |
 |---|---|
 | tarea-01-health | Fundamentos de NestJS y Health Check |
-| tarea-02-prisma | Persistencia y modelo de datos |
+| tarea-02-prisma | Persistencia y modelo de datos inicial |
 | tarea-03-categorias | Gestión de categorías |
 | tarea-04-productos | Gestión de productos |
 | tarea-05-movimientos | Movimientos y control de existencias |
@@ -112,15 +251,41 @@ El proyecto se desarrolla mediante ramas independientes, commits descriptivos y 
 
 ## Resultados de la tarea 01
 
-- Compilación exitosa.
-- 8 pruebas unitarias aprobadas.
-- 4 pruebas e2e aprobadas.
+- Proyecto base NestJS.
 - Endpoint Health Check implementado.
-- Auditoría de dependencias de producción sin vulnerabilidades detectadas.
+- 8 pruebas unitarias aprobadas.
+- 4 pruebas E2E aprobadas.
+- Compilación exitosa.
+
+## Resultados de la tarea 02
+
+- Integración de Prisma ORM.
+- Conexión con PostgreSQL mediante Supabase.
+- Migración inicial de Categoria.
+- Implementación de PrismaModule y PrismaService.
+- Conexión segura mediante SSL.
+- Migración de Jest a Vitest.
+- Health Check con verificación de PostgreSQL.
+- Manejo del error HTTP 503.
+- 11 pruebas unitarias aprobadas.
+- 8 pruebas E2E aprobadas.
+- Compilación exitosa.
 - Código documentado mediante comentarios en español.
+
+## Seguridad y mejoras pendientes
+
+Las dependencias serán auditadas nuevamente antes del despliegue.
+
+Se identificaron vulnerabilidades en dependencias de Prisma que requieren seguimiento.
+
+No se aplicarán actualizaciones forzadas que comprometan la estabilidad del proyecto sin realizar las pruebas correspondientes.
 
 ## Repositorios
 
-Backend: https://github.com/Franjen/api-inventarios
+Backend:
 
-Aplicación móvil: https://github.com/Franjen/inventarios_app
+https://github.com/Franjen/api-inventarios
+
+Aplicación móvil:
+
+https://github.com/Franjen/inventarios_app
