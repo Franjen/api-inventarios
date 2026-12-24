@@ -3,6 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import { vi } from 'vitest';
 import request from 'supertest';
+import { configurarApp } from '../src/app.config';
 
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
@@ -37,9 +38,12 @@ describe('API Inventario Tecnológico (e2e)', () => {
         .useValue(prismaMock)
         .compile();
 
-    app = moduleFixture.createNestApplication();
+   app = moduleFixture.createNestApplication();
 
-    await app.init();
+// Aplica la misma configuración de la API real.
+configurarApp(app);
+
+await app.init();
   });
 
   // Restablece la conexión simulada antes de cada prueba.

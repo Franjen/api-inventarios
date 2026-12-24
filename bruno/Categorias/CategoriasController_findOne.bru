@@ -1,0 +1,21 @@
+meta {
+  name: CategoriasController_findOne
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/categorias/{{categoriaId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("La consulta responde HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("El ID coincide con la categoria creada", function() {
+    expect(res.getBody().id).to.equal(Number(bru.getVar("categoriaId")));
+  });
+}

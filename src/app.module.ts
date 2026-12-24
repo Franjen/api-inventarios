@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 
 import { HealthModule } from './health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { CategoriasModule } from './categorias/categorias.module';
 
 /**
  * Módulo principal de la API de Inventario Tecnológico.
@@ -25,6 +26,8 @@ import { PrismaModule } from './prisma/prisma.module';
 
     // Verifica el estado de la API.
     HealthModule,
+
+    CategoriasModule,
   ],
 
   controllers: [AppController],

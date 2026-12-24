@@ -1,0 +1,35 @@
+meta {
+  name: CategoriasController_update
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/categorias/{{categoriaId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "{{nombrePrueba}}",
+    "descripcion": "Categoria actualizada desde Bruno"
+  }
+}
+
+script:pre-request {
+  // Evita actualizar sin un identificador temporal.
+  if (!bru.getVar("categoriaId")) {
+    throw new Error("Primero ejecuta la solicitud POST");
+  }
+}
+
+tests {
+  test("La actualizacion responde HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("La descripcion fue actualizada", function() {
+    expect(res.getBody().descripcion).to.equal("Categoria actualizada desde Bruno");
+  });
+}
