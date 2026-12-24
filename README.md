@@ -289,3 +289,120 @@ https://github.com/Franjen/api-inventarios
 Aplicación móvil:
 
 https://github.com/Franjen/inventarios_app
+
+## Tarea 03 - CRUD de categorías
+
+Implementación del módulo de categorías para el Inventario Tecnológico utilizando NestJS, Prisma ORM y PostgreSQL en Supabase.
+
+### Funcionalidades implementadas
+
+- Creación, consulta, actualización y eliminación de categorías.
+- Listado ordenado alfabéticamente por nombre.
+- Validación de datos mediante DTO y class-validator.
+- Transformación de datos mediante class-transformer.
+- Validación de identificadores mediante ParseIntPipe.
+- Manejo centralizado de excepciones de Prisma.
+- Documentación interactiva mediante Swagger y OpenAPI.
+- Colección Bruno con variables dinámicas y pruebas.
+- Configuración global reutilizable mediante configurarApp.
+
+### Endpoints de categorías
+
+| Método | Ruta | Descripción | Respuesta exitosa |
+| --- | --- | --- | --- |
+| POST | /categorias | Crear categoría | 201 |
+| GET | /categorias | Listar categorías | 200 |
+| GET | /categorias/:id | Consultar categoría | 200 |
+| PATCH | /categorias/:id | Actualizar categoría | 200 |
+| DELETE | /categorias/:id | Eliminar categoría | 200 |
+
+### Validaciones
+
+- Nombre obligatorio, único y máximo de 80 caracteres.
+- Descripción opcional de máximo 255 caracteres.
+- Rechazo de nombres vacíos o compuestos únicamente por espacios.
+- Rechazo de propiedades no autorizadas.
+- Rechazo de identificadores no numéricos.
+- Rechazo de nombres nulos durante la actualización.
+
+### Manejo de errores
+
+| Código HTTP | Descripción |
+| --- | --- |
+| 400 | Datos inválidos |
+| 404 | Registro no encontrado |
+| 409 | Conflicto de unicidad o integridad referencial |
+| 500 | Error interno no previsto |
+
+El filtro PrismaExceptionFilter transforma las excepciones conocidas P2002, P2003 y P2025 en respuestas HTTP controladas.
+
+La restricción de eliminación de categorías relacionadas con productos se verificará al implementar el módulo de productos.
+
+### Documentación Swagger
+
+Con la aplicación ejecutándose:
+
+- Swagger UI: http://localhost:3000/docs
+- Documento OpenAPI: http://localhost:3000/docs-json
+
+### Categorías iniciales
+
+| ID | Nombre |
+| --- | --- |
+| 1 | Computadoras |
+| 2 | Impresoras |
+| 3 | Monitores |
+| 4 | Almacenamiento |
+| 5 | Periféricos |
+
+### Pruebas automatizadas
+
+| Tipo | Pruebas aprobadas |
+| --- | --- |
+| Unitarias | 25 |
+| E2E | 23 |
+| Total | 48 |
+
+Comandos de ejecución:
+
+    npm test
+    npm run test:e2e
+    npm run build
+
+Las pruebas automatizadas utilizan simulaciones de Prisma para evitar modificaciones en la base de datos real.
+
+### Pruebas de integración con Bruno
+
+Abrir la colección ubicada en la carpeta bruno y seleccionar el entorno local.
+
+Ejecutar las solicitudes en el siguiente orden:
+
+1. Health Check.
+2. CategoriasController_create.
+3. CategoriasController_findAll.
+4. CategoriasController_findOne.
+5. CategoriasController_update.
+6. CategoriasController_remove.
+
+La solicitud POST genera un nombre temporal y almacena dinámicamente el identificador creado. Las solicitudes posteriores utilizan dicho identificador para consultar, actualizar y eliminar únicamente el registro de prueba.
+
+Se verificaron correctamente las seis solicitudes HTTP contra la base de datos real de Supabase, conservando las cinco categorías originales.
+
+### Archivos principales
+
+- src/categorias/categorias.module.ts
+- src/categorias/categorias.controller.ts
+- src/categorias/categorias.service.ts
+- src/categorias/dto/create-categoria.dto.ts
+- src/categorias/dto/update-categoria.dto.ts
+- src/categorias/categorias.service.spec.ts
+- src/categorias/categorias.controller.spec.ts
+- src/prisma-exception/prisma-exception.filter.ts
+- src/app.config.ts
+- test/categorias.e2e-spec.ts
+- bruno/Categorias/
+- bruno/environments/local.bru
+
+### Siguiente etapa
+
+Tarea 04 - CRUD de productos, relación con categorías, paginación y filtros.

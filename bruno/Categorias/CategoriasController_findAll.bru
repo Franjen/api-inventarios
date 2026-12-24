@@ -1,0 +1,21 @@
+meta {
+  name: CategoriasController_findAll
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/categorias
+  body: none
+  auth: none
+}
+
+tests {
+  test("El listado responde HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("La respuesta contiene un arreglo", function() {
+    expect(res.getBody()).to.be.an("array");
+  });
+}

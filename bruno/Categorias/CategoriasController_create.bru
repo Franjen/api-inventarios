@@ -1,0 +1,45 @@
+meta {
+  name: CategoriasController_create
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/categorias
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "{{nombrePrueba}}",
+    "descripcion": "Categoria temporal para pruebas Bruno"
+  }
+}
+
+script:pre-request {
+  // Genera un nombre diferente en cada ejecución.
+  bru.setVar("categoriaId", "");
+  bru.setVar("nombrePrueba", "Prueba Bruno " + Date.now());
+}
+
+script:post-response {
+  // Guarda el identificador del registro temporal.
+  if (res.getStatus() === 201) {
+    bru.setVar("categoriaId", String(res.getBody().id));
+  }
+}
+
+tests {
+  test("La categoria se crea correctamente", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("La categoria contiene un ID numerico", function() {
+    expect(res.getBody().id).to.be.a("number");
+  });
+
+  test("El nombre coincide con el enviado", function() {
+    expect(res.getBody().nombre).to.equal(bru.getVar("nombrePrueba"));
+  });
+}

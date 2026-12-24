@@ -1,0 +1,29 @@
+meta {
+  name: CategoriasController_remove
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/categorias/{{categoriaId}}
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  // Impide eliminar registros sin un ID temporal.
+  if (!bru.getVar("categoriaId")) {
+    throw new Error("Primero ejecuta la solicitud POST");
+  }
+}
+
+tests {
+  test("La eliminacion responde HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Se elimino la categoria temporal correcta", function() {
+    expect(res.getBody().id).to.equal(Number(bru.getVar("categoriaId")));
+    bru.setVar("categoriaId", "");
+  });
+}
