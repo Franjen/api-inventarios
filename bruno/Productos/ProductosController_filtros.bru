@@ -1,0 +1,36 @@
+meta {
+  name: ProductosController_filtros
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/productos?search={{productoSku}}&categoriaId=1&activo=false
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  // Requiere el producto temporal creado y actualizado.
+  if (!bru.getVar("productoId") || !bru.getVar("productoSku")) {
+    throw new Error("Primero ejecuta POST y PATCH");
+  }
+}
+
+tests {
+  test("Filtros combinados correctamente", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Encuentra el producto temporal", function() {
+    expect(res.getBody().data.length).to.equal(1);
+  });
+
+  test("El producto esta inactivo", function() {
+    expect(res.getBody().data[0].activo).to.equal(false);
+  });
+
+  test("El producto pertenece a la categoria solicitada", function() {
+    expect(res.getBody().data[0].categoriaId).to.equal(1);
+  });
+}

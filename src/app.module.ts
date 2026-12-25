@@ -7,6 +7,7 @@ import { AppService } from './app.service';
 import { HealthModule } from './health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { CategoriasModule } from './categorias/categorias.module';
+import { ProductosModule } from './productos/productos.module';
 
 /**
  * Módulo principal de la API de Inventario Tecnológico.
@@ -28,6 +29,8 @@ import { CategoriasModule } from './categorias/categorias.module';
     HealthModule,
 
     CategoriasModule,
+
+    ProductosModule,
   ],
 
   controllers: [AppController],

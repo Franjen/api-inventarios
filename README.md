@@ -406,3 +406,99 @@ Se verificaron correctamente las seis solicitudes HTTP contra la base de datos r
 ### Siguiente etapa
 
 Tarea 04 - CRUD de productos, relación con categorías, paginación y filtros.
+
+## Tarea 04 - CRUD de productos tecnológicos
+
+### Funcionalidades implementadas
+
+- Registro, consulta, actualización y eliminación de productos.
+- Relación entre productos y categorías.
+- SKU único y normalizado en mayúsculas.
+- Validación de precios y campos obligatorios.
+- Stock inicial de cero.
+- Protección contra modificaciones directas del stock.
+- Paginación con un máximo de 100 registros.
+- Búsqueda por nombre, SKU y marca.
+- Filtros por categoría y estado activo.
+- Protección de categorías con productos relacionados.
+- Documentación mediante Swagger y colección Bruno.
+
+### Endpoints
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| POST | /productos | Registrar producto |
+| GET | /productos | Listar productos |
+| GET | /productos/:id | Consultar producto |
+| PATCH | /productos/:id | Actualizar producto |
+| DELETE | /productos/:id | Eliminar producto |
+
+### Paginación y filtros
+
+GET /productos?page=1&limit=10
+
+GET /productos?search=Lenovo
+
+GET /productos?categoriaId=1
+
+GET /productos?activo=true
+
+La respuesta incluye los productos en data y los
+metadatos de paginación en meta.
+
+Se utiliza una transacción RepeatableRead para mantener
+la consistencia entre los registros y el total consultado.
+
+### Base de datos
+
+Se incorpora el modelo Producto mediante una segunda
+migración de Prisma.
+
+Los precios utilizan Decimal(12,2) para conservar
+la precisión monetaria.
+
+La API serializa los valores Decimal como cadenas JSON.
+La aplicación Flutter deberá considerar esta conversión.
+
+### Manejo de errores
+
+- HTTP 400: datos inválidos.
+- HTTP 404: registro inexistente.
+- HTTP 409: conflicto de integridad o duplicidad.
+- HTTP 503: manejo controlado del error Prisma P2028.
+
+Durante las pruebas reales se detectó un error
+transaccional intermitente P2028.
+
+Se mejoró el registro interno de excepciones y se
+implementó una respuesta HTTP 503 sin exponer
+información interna al cliente.
+
+Las consultas posteriores fueron exitosas.
+La causa original permanece pendiente de confirmación.
+
+### Pruebas automatizadas
+
+- 43 pruebas unitarias aprobadas.
+- 50 pruebas E2E aprobadas.
+- 93 pruebas automatizadas en total.
+- Compilación exitosa.
+
+Las pruebas automatizadas utilizan simulaciones de Prisma.
+La conexión real se verifica mediante consultas HTTP
+contra Supabase.
+
+### Siguiente tarea
+
+Tarea 05 - Movimientos de inventario.
+
+Implementación de entradas y salidas de productos
+mediante transacciones que garanticen la integridad
+del stock y eviten cantidades negativas.
+
+### Verificacion con Bruno
+
+- 8 peticiones ejecutadas correctamente.
+- 25 verificaciones aprobadas.
+- 0 peticiones fallidas y 0 omitidas.
+- Producto temporal eliminado correctamente.

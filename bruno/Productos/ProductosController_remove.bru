@@ -1,0 +1,35 @@
+meta {
+  name: ProductosController_remove
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/productos/{{productoId}}
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  // Solo permite continuar con las variables de prueba.
+  const id = bru.getVar("productoId");
+  const sku = bru.getVar("productoSku");
+
+  if (!id || !sku || !sku.startsWith("TEST-BRUNO-")) {
+    throw new Error("No existe un producto temporal valido");
+  }
+}
+
+tests {
+  test("Eliminacion correcta", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Se elimino el producto temporal", function() {
+    expect(res.getBody().id).to.equal(Number(bru.getVar("productoId")));
+    expect(res.getBody().sku).to.equal(bru.getVar("productoSku"));
+
+    bru.setVar("productoId", "");
+    bru.setVar("productoSku", "");
+  });
+}

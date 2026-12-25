@@ -1,0 +1,29 @@
+meta {
+  name: ProductosController_paginacion
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/productos?page=1&limit=2
+  body: none
+  auth: none
+}
+
+tests {
+  test("Paginacion correcta", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Pagina solicitada correctamente", function() {
+    expect(res.getBody().meta.page).to.equal(1);
+  });
+
+  test("Limite aplicado correctamente", function() {
+    expect(res.getBody().meta.limit).to.equal(2);
+  });
+
+  test("No supera dos registros", function() {
+    expect(res.getBody().data.length).to.be.at.most(2);
+  });
+}
