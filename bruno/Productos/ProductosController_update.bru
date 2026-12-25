@@ -1,0 +1,43 @@
+meta {
+  name: ProductosController_update
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/productos/{{productoId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "precio": 30.75,
+    "activo": false
+  }
+}
+
+script:pre-request {
+  // Evita actualizar productos sin un ID temporal.
+  if (!bru.getVar("productoId")) {
+    throw new Error("Primero ejecuta la solicitud POST");
+  }
+}
+
+tests {
+  test("Actualizacion correcta", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Precio actualizado correctamente", function() {
+    expect(Number(res.getBody().precio)).to.equal(30.75);
+  });
+
+  test("Producto desactivado correctamente", function() {
+    expect(res.getBody().activo).to.equal(false);
+  });
+
+  test("El stock permanece en cero", function() {
+    expect(res.getBody().stock).to.equal(0);
+  });
+}

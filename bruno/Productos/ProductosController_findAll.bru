@@ -1,0 +1,25 @@
+meta {
+  name: ProductosController_findAll
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/productos
+  body: none
+  auth: none
+}
+
+tests {
+  test("Listado correcto", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("La respuesta contiene productos", function() {
+    expect(res.getBody().data).to.be.an("array");
+  });
+
+  test("La respuesta contiene metadatos", function() {
+    expect(res.getBody().meta).to.be.an("object");
+  });
+}

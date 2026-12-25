@@ -11,39 +11,49 @@ import type { Response } from 'express';
 import { Prisma } from '../generated/prisma/client';
 
 /**
- * Relaciona los códigos de error de Prisma
- * con respuestas HTTP comprensibles para el cliente.
+ * Relaciona los errores conocidos de Prisma
+ * con los códigos de respuesta HTTP.
  */
 const erroresPrisma: Record<
   string,
   { status: number; message: string }
 > = {
-  // Violación de una restricción de valor único.
+  // Restricción de valores únicos.
   P2002: {
     status: HttpStatus.CONFLICT,
     message: 'Ya existe un registro con ese valor único',
   },
 
-  // Violación de una relación entre tablas.
+  // Restricción de claves foráneas.
   P2003: {
     status: HttpStatus.CONFLICT,
     message:
       'Operación no permitida: existen registros relacionados o la referencia no existe',
   },
 
-  // El registro solicitado no existe.
+  // Registro inexistente.
   P2025: {
     status: HttpStatus.NOT_FOUND,
     message: 'Registro no encontrado',
   },
+
+  // Error de la API de transacciones.
+  P2028: {
+    status: HttpStatus.SERVICE_UNAVAILABLE,
+    message:
+      'No fue posible completar la transacción. Intente nuevamente más tarde',
+  },
 };
 
 /**
- * Filtro global encargado de interceptar
- * los errores conocidos de Prisma ORM.
+ * Filtro global de excepciones conocidas de Prisma.
+ * Evita exponer información interna de la base de datos
+ * en las respuestas enviadas al cliente.
  */
 @Catch(Prisma.PrismaClientKnownRequestError)
-export class PrismaExceptionFilter implements ExceptionFilter {
+export class PrismaExceptionFilter
+  implements ExceptionFilter
+{
   private readonly logger = new Logger(
     PrismaExceptionFilter.name,
   );
@@ -52,26 +62,57 @@ export class PrismaExceptionFilter implements ExceptionFilter {
     exception: Prisma.PrismaClientKnownRequestError,
     host: ArgumentsHost,
   ): void {
-    // Obtiene la respuesta HTTP de Express.
-    const response = host.switchToHttp().getResponse<Response>();
+    const response = host
+      .switchToHttp()
+      .getResponse<Response>();
 
-    // Busca el código de error correspondiente.
     const error = erroresPrisma[exception.code];
 
-    // Controla errores de Prisma no contemplados.
-    if (!error) {
-      // Registra únicamente el código del error.
-      this.logger.error(`Error Prisma: ${exception.code}`);
+    // Registra información diagnóstica de la transacción.
+    // Solo se registra una descripción controlada.
+    if (exception.code === 'P2028') {
+      const detalle = String(
+        exception.meta?.error ?? exception.message,
+      ).toLowerCase();
 
-      response.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
-        statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
-        message: 'Error de base de datos',
-      });
+      let motivo = 'Causa transaccional no identificada';
+
+      if (
+        detalle.includes('expired') ||
+        detalle.includes('timeout') ||
+        detalle.includes('timed out')
+      ) {
+        motivo = 'Posible tiempo de espera agotado';
+      } else if (detalle.includes('closed')) {
+        motivo = 'Transacción cerrada';
+      } else if (detalle.includes('unable to start')) {
+        motivo = 'No se pudo iniciar la transacción';
+      } else if (detalle.includes('not found')) {
+        motivo = 'Transacción no encontrada';
+      }
+
+      this.logger.error(
+        `Error Prisma: P2028 | Motivo: ${motivo}`,
+      );
+    }
+
+    // Maneja los errores que todavía no están clasificados.
+    if (!error) {
+      this.logger.error(
+        `Error Prisma: ${exception.code}`,
+      );
+
+      response
+        .status(HttpStatus.INTERNAL_SERVER_ERROR)
+        .json({
+          statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
+          message: 'Error de base de datos',
+        });
 
       return;
     }
 
-    // Devuelve una respuesta HTTP controlada.
+    // Devuelve una respuesta controlada al cliente.
     response.status(error.status).json({
       statusCode: error.status,
       message: error.message,

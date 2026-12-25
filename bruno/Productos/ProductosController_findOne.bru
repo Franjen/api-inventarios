@@ -1,0 +1,28 @@
+meta {
+  name: ProductosController_findOne
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/productos/{{productoId}}
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  // Comprueba que existe un producto temporal.
+  if (!bru.getVar("productoId")) {
+    throw new Error("Primero ejecuta la solicitud POST");
+  }
+}
+
+tests {
+  test("Consulta correcta", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("El ID coincide con el producto temporal", function() {
+    expect(res.getBody().id).to.equal(Number(bru.getVar("productoId")));
+  });
+}
