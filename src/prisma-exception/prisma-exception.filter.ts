@@ -71,9 +71,15 @@ export class PrismaExceptionFilter
     // Registra información diagnóstica de la transacción.
     // Solo se registra una descripción controlada.
     if (exception.code === 'P2028') {
-      const detalle = String(
-        exception.meta?.error ?? exception.message,
-      ).toLowerCase();
+      // Obtiene el detalle del error sin convertir
+// objetos desconocidos directamente a texto.
+const errorMeta = exception.meta?.error;
+
+const detalle = (
+  typeof errorMeta === 'string'
+    ? errorMeta
+    : exception.message
+).toLowerCase();
 
       let motivo = 'Causa transaccional no identificada';
 

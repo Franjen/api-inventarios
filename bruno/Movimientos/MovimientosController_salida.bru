@@ -1,0 +1,44 @@
+meta {
+  name: MovimientosController_salida
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/movimientos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "productoId": {{movimientoProductoId}},
+    "tipo": "SALIDA",
+    "cantidad": 4,
+    "motivo": "Entrega de laptops Lenovo - Bruno"
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("movimientoProductoId") || !bru.getVar("movimientoId")) {
+    throw new Error("Primero ejecuta preparar y entrada");
+  }
+}
+
+tests {
+  test("Salida registrada", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("Tipo salida correcto", function() {
+    expect(res.getBody().tipo).to.equal("SALIDA");
+  });
+
+  test("Cantidad de salida correcta", function() {
+    expect(res.getBody().cantidad).to.equal(4);
+  });
+
+  test("Stock restante de seis unidades", function() {
+    expect(res.getBody().producto.stock).to.equal(6);
+  });
+}

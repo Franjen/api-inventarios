@@ -40,9 +40,18 @@ export class ProductosService {
   create(dto: CreateProductoDto) {
     return this.prisma.producto.create({
       data: {
-        ...dto,
-        stock: 0,
-      },
+  // Asigna explícitamente los campos autorizados.
+  sku: dto.sku,
+  nombre: dto.nombre,
+  descripcion: dto.descripcion,
+  marca: dto.marca,
+  precio: dto.precio,
+  activo: dto.activo,
+  categoriaId: dto.categoriaId,
+
+  // El stock inicial siempre será cero.
+  stock: 0,
+},
       include: incluirCategoria,
     });
   }
@@ -53,8 +62,8 @@ export class ProductosService {
    */
   async findAll(query: QueryProductoDto) {
     const {
-      page = 1,
-      limit = 10,
+      page,
+      limit,
       search,
       categoriaId,
       activo,

@@ -8,6 +8,7 @@ import { HealthModule } from './health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { CategoriasModule } from './categorias/categorias.module';
 import { ProductosModule } from './productos/productos.module';
+import { MovimientosModule } from './movimientos/movimientos.module';
 
 /**
  * Módulo principal de la API de Inventario Tecnológico.
@@ -31,6 +32,8 @@ import { ProductosModule } from './productos/productos.module';
     CategoriasModule,
 
     ProductosModule,
+
+    MovimientosModule,
   ],
 
   controllers: [AppController],

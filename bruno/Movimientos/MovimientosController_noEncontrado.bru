@@ -1,0 +1,21 @@
+meta {
+  name: MovimientosController_noEncontrado
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/movimientos/2147483647
+  body: none
+  auth: none
+}
+
+tests {
+  test("Movimiento inexistente rechazado", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+
+  test("Mensaje de movimiento no encontrado", function() {
+    expect(res.getBody().message).to.equal("Movimiento no encontrado");
+  });
+}

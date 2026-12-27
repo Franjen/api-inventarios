@@ -17,5 +17,9 @@ export default defineConfig({
 
     // Ejecuta únicamente las pruebas de extremo a extremo.
     include: ['**/*.e2e-spec.ts'],
+
+    // Limita la ejecución simultánea de las pruebas
+    // para reducir el consumo de recursos.
+    maxWorkers: 2,
   },
 });

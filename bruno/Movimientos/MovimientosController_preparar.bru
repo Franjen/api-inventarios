@@ -1,0 +1,48 @@
+meta {
+  name: MovimientosController_preparar
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/productos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "sku": "{{movimientoSku}}",
+    "nombre": "Laptop Lenovo temporal Bruno",
+    "marca": "Lenovo",
+    "precio": 450,
+    "categoriaId": 1
+  }
+}
+
+script:pre-request {
+  // Genera un producto exclusivo para esta ejecucion.
+  bru.setVar("movimientoProductoId", "");
+  bru.setVar("movimientoId", "");
+  bru.setVar("movimientoSku", "TEST-MOV-" + Date.now());
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("movimientoProductoId", String(res.getBody().id));
+  }
+}
+
+tests {
+  test("Producto temporal creado", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("Stock inicial cero", function() {
+    expect(res.getBody().stock).to.equal(0);
+  });
+
+  test("SKU temporal correcto", function() {
+    expect(res.getBody().sku).to.equal(bru.getVar("movimientoSku"));
+  });
+}

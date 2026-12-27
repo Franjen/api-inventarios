@@ -65,7 +65,18 @@ export class PrismaService
     });
 
     // Inicializa Prisma Client con el adaptador PostgreSQL.
-    super({ adapter });
+    // Inicializa Prisma con tiempos de espera adecuados
+// para las transacciones concurrentes en Supabase.
+super({
+  adapter,
+  transactionOptions: {
+    // Tiempo máximo para obtener una transacción.
+    maxWait: 10000,
+
+    // Tiempo máximo de ejecución de la transacción.
+    timeout: 20000,
+  },
+});
   }
 
   /**

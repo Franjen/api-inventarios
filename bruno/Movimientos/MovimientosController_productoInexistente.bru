@@ -1,0 +1,29 @@
+meta {
+  name: MovimientosController_productoInexistente
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/movimientos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "productoId": 2147483647,
+    "tipo": "ENTRADA",
+    "cantidad": 1
+  }
+}
+
+tests {
+  test("Rechaza producto inexistente", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+
+  test("Mensaje de producto no encontrado", function() {
+    expect(res.getBody().message).to.equal("Producto no encontrado");
+  });
+}
