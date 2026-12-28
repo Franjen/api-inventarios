@@ -1,0 +1,51 @@
+meta {
+  name: MovimientosController_entrada
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/movimientos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "productoId": {{movimientoProductoId}},
+    "tipo": "ENTRADA",
+    "cantidad": 10,
+    "motivo": "Ingreso de laptops Lenovo - Bruno"
+  }
+}
+
+script:pre-request {
+  // Requiere el producto temporal.
+  if (!bru.getVar("movimientoProductoId")) {
+    throw new Error("Primero ejecuta preparar");
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("movimientoId", String(res.getBody().id));
+  }
+}
+
+tests {
+  test("Entrada registrada", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("Tipo de movimiento correcto", function() {
+    expect(res.getBody().tipo).to.equal("ENTRADA");
+  });
+
+  test("Cantidad registrada correctamente", function() {
+    expect(res.getBody().cantidad).to.equal(10);
+  });
+
+  test("Stock actualizado a diez", function() {
+    expect(res.getBody().producto.stock).to.equal(10);
+  });
+}

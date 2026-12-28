@@ -4,7 +4,7 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
-// Motor de base de datos PostgreSQL alojado en Supabase.
+// Motor PostgreSQL alojado en Supabase.
 datasource db {
   provider = "postgresql"
 }
@@ -17,16 +17,14 @@ model Categoria {
   // Nombre único para evitar categorías duplicadas.
   nombre String @unique
 
-  // Descripción opcional de la categoría.
+  // Descripción opcional.
   descripcion String?
 
   // Relación de uno a muchos con los productos.
   productos Producto[]
 
-  // Fecha de creación automática.
+  // Fechas de creación y actualización.
   createdAt DateTime @default(now())
-
-  // Fecha de actualización automática.
   updatedAt DateTime @updatedAt
 }
 
@@ -35,23 +33,23 @@ model Producto {
   // Identificador único autoincremental.
   id Int @id @default(autoincrement())
 
-  // Código único de identificación comercial del producto.
+  // Código único de identificación comercial.
   sku String @unique
 
   // Nombre del producto tecnológico.
   nombre String
 
-  // Descripción opcional del producto.
+  // Descripción opcional.
   descripcion String?
 
-  // Marca o fabricante del producto.
+  // Marca o fabricante.
   marca String?
 
   // Precio unitario con precisión de dos decimales.
   precio Decimal @db.Decimal(12, 2)
 
   // Cantidad disponible, inicialmente en cero.
-  // Se modificará mediante movimientos de inventario.
+  // Solo se modifica mediante movimientos de inventario.
   stock Int @default(0)
 
   // Indica si el producto se encuentra activo.
@@ -60,17 +58,60 @@ model Producto {
   // Identificador de la categoría relacionada.
   categoriaId Int
 
-  // Impide eliminar una categoría que tenga productos.
+  // Protege las categorías con productos relacionados.
   categoria Categoria @relation(fields: [categoriaId], references: [id], onDelete: Restrict)
 
-  // Fecha de creación automática.
-  createdAt DateTime @default(now())
+  // NUEVO: historial de movimientos del producto.
+  movimientos Movimiento[]
 
-  // Fecha de actualización automática.
+  // Fechas de creación y actualización.
+  createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   // Índices para optimizar consultas y filtros.
   @@index([categoriaId])
   @@index([nombre])
   @@index([activo])
+}
+
+// Define los tipos de movimientos permitidos.
+enum TipoMovimiento {
+  // Incrementa el stock disponible.
+  ENTRADA
+
+  // Disminuye el stock disponible.
+  SALIDA
+}
+
+// Registra el historial de entradas y salidas.
+// Registra el historial de entradas y salidas.
+model Movimiento {
+  // Identificador único autoincremental.
+  id Int @id @default(autoincrement())
+
+  // Identificador del producto relacionado.
+  productoId Int
+
+  // Impide eliminar productos con movimientos registrados.
+  producto Producto @relation(fields: [productoId], references: [id], onDelete: Restrict)
+
+  // Tipo de movimiento: ENTRADA o SALIDA.
+  tipo TipoMovimiento
+
+  // Número de unidades del movimiento.
+  cantidad Int
+
+  // Justificación opcional del movimiento.
+  motivo String?
+
+  // Fecha en la que se realiza el movimiento.
+  fecha DateTime @default(now())
+
+  // Fecha y hora de creación del registro.
+  createdAt DateTime @default(now())
+
+  // Índices para optimizar el historial y los filtros.
+  @@index([productoId])
+  @@index([tipo])
+  @@index([createdAt])
 }

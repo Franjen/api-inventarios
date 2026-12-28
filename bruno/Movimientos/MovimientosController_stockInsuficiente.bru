@@ -1,0 +1,36 @@
+meta {
+  name: MovimientosController_stockInsuficiente
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/movimientos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "productoId": {{movimientoProductoId}},
+    "tipo": "SALIDA",
+    "cantidad": 7,
+    "motivo": "Prueba de stock insuficiente"
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("movimientoProductoId")) {
+    throw new Error("Primero ejecuta preparar");
+  }
+}
+
+tests {
+  test("Rechaza stock insuficiente", function() {
+    expect(res.getStatus()).to.equal(409);
+  });
+
+  test("Mensaje de conflicto correcto", function() {
+    expect(res.getBody().message).to.include("Stock insuficiente");
+  });
+}

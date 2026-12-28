@@ -1,0 +1,29 @@
+meta {
+  name: MovimientosController_validaciones
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/movimientos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "productoId": {{movimientoProductoId}},
+    "tipo": "ENTRADA",
+    "cantidad": 0
+  }
+}
+
+tests {
+  test("Rechaza cantidad igual a cero", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("Devuelve error de validacion", function() {
+    expect(res.getBody().statusCode).to.equal(400);
+  });
+}

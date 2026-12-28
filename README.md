@@ -23,12 +23,13 @@ Francisco Ismael Zamora Toaza
 - Supabase
 - Vitest 4.1.12
 - Supertest
+- Swagger / OpenAPI
 - Bruno
 - Git y GitHub
 
 ## Tecnologías previstas
 
-- Swagger / OpenAPI
+
 - JWT
 - GitHub Actions
 - Render
@@ -99,7 +100,7 @@ La primera migración crea la tabla Categoria.
 | createdAt | DateTime | Fecha de creación |
 | updatedAt | DateTime | Fecha de actualización |
 
-Las tablas Producto, Movimiento y Usuario serán incorporadas mediante migraciones posteriores.
+Las tablas Producto y Movimiento fueron incorporadas mediante la segunda y tercera migración. La tabla Usuario será incorporada en la tarea 06.
 
 ## Conexión segura mediante SSL
 
@@ -207,11 +208,11 @@ Compilación:
 npm run build
 ```
 
-Las pruebas automatizadas utilizan una implementación simulada de PrismaService para evitar depender de una conexión externa.
+Las pruebas unitarias y E2E utilizan simulaciones de PrismaService cuando corresponde. Las pruebas de integración real utilizan PostgreSQL en Supabase.
 
 La conexión real con Supabase se verifica mediante Health Check y Bruno.
 
-## Resultados de las pruebas
+## Resultados históricos de las pruebas - Tarea 02
 
 | Tipo | Pruebas aprobadas |
 |---|---|
@@ -502,3 +503,205 @@ del stock y eviten cantidades negativas.
 - 25 verificaciones aprobadas.
 - 0 peticiones fallidas y 0 omitidas.
 - Producto temporal eliminado correctamente.
+
+
+## Tarea 05 - Movimientos transaccionales de inventario
+
+### Objetivo
+
+Administrar las entradas y salidas de productos tecnológicos,
+garantizando la integridad de las existencias mediante
+transacciones de base de datos.
+
+### Funcionalidades implementadas
+
+- Modelo Movimiento y tercera migración de Prisma.
+- Enumeración TipoMovimiento con ENTRADA y SALIDA.
+- Relación entre productos y movimientos.
+- Registro de entradas de inventario.
+- Registro de salidas de inventario.
+- Actualización automática del stock.
+- Validación de cantidades y productos.
+- Protección contra existencias negativas.
+- Control de operaciones concurrentes.
+- Historial de movimientos.
+- Protección de la integridad referencial.
+- Documentación mediante Swagger y Bruno.
+
+### Lógica transaccional
+
+El registro de movimientos utiliza transacciones de Prisma
+para garantizar que la actualización del stock y la creación
+del movimiento formen parte de una misma operación.
+
+Si una operación falla, los cambios realizados dentro de
+la transacción se revierten mediante rollback.
+
+Las salidas utilizan una actualización condicional para
+impedir que dos solicitudes concurrentes produzcan
+existencias negativas.
+
+### Reglas de negocio
+
+- Todo producto comienza con stock igual a cero.
+- Una entrada incrementa las existencias.
+- Una salida disminuye las existencias.
+- La cantidad del movimiento debe ser positiva.
+- El producto debe existir.
+- No se permiten salidas superiores al stock disponible.
+- El stock no puede modificarse directamente mediante
+  los endpoints de productos.
+- Los movimientos históricos no pueden modificarse
+  ni eliminarse mediante la API.
+- No se permite eliminar productos con movimientos asociados.
+
+### Manejo de errores
+
+| Código HTTP | Descripción |
+|---|---|
+| 400 | Datos de entrada inválidos |
+| 404 | Producto o registro inexistente |
+| 409 | Stock insuficiente o conflicto de integridad |
+| 503 | Error transaccional controlado, cuando corresponda |
+
+### Pruebas de rollback
+
+Se realizaron pruebas de integración contra PostgreSQL
+para verificar que una operación fallida no deje cambios
+parciales en las existencias ni en el historial.
+
+### Pruebas de concurrencia
+
+Se realizaron pruebas con solicitudes concurrentes para
+comprobar que las salidas respeten el stock disponible
+y no generen existencias negativas.
+
+### Resultados acumulados del testing
+
+| Tipo de prueba | Aprobadas | Fallidas |
+|---|---:|---:|
+| Unitarias | 124 | 0 |
+| E2E | 80 | 0 |
+| Integración real | 7 | 0 |
+| Total automatizadas | 211 | 0 |
+| Verificaciones Bruno de la tarea 05 | 35 | 0 |
+
+- 12 solicitudes Bruno ejecutadas correctamente.
+- Cobertura reportada del módulo Movimientos: 100 %.
+- Compilación exitosa.
+- Lint sin errores ni advertencias.
+
+Las pruebas unitarias y E2E utilizan simulaciones de
+Prisma cuando corresponde. Las pruebas de integración
+real verifican el comportamiento de PostgreSQL.
+
+### Evidencias de testing
+
+Las evidencias se encuentran en:
+
+docs/evidencias/testing/tarea-05/
+
+- unitarias.txt
+- e2e.txt
+- integracion.txt
+- cobertura.txt
+- lint.txt
+- build.txt
+- bruno.md
+
+Los archivos de texto utilizan codificación UTF-8
+para facilitar su revisión desde GitHub.
+
+### Verificación real mediante Bruno
+
+Se registró un producto temporal con stock inicial cero.
+
+| Operación | Cantidad | Stock resultante |
+|---|---:|---:|
+| Stock inicial | 0 | 0 |
+| Entrada | 10 | 10 |
+| Salida | 4 | 6 |
+
+El stock final de seis unidades coincidió con el valor
+almacenado en PostgreSQL.
+
+### Limpieza de datos de prueba
+
+Los registros temporales generados durante las pruebas
+fueron eliminados mediante una transacción administrativa
+controlada en Supabase.
+
+Esta limpieza es exclusiva del entorno académico de pruebas
+y no constituye una funcionalidad pública de la API.
+
+Estado de la base de datos después de la limpieza:
+
+| Tabla | Registros |
+|---|---:|
+| Categoria | 5 |
+| Producto | 5 |
+| Movimiento | 0 |
+| _prisma_migrations | 3 |
+
+Los cinco productos originales permanecen activos
+y conservan su stock inicial de cero.
+
+### Ejecución de pruebas de integración real
+
+Las pruebas de integración utilizan una configuración independiente
+de Vitest y una conexión real con PostgreSQL en Supabase.
+
+Para ejecutarlas desde PowerShell:
+
+```powershell
+$env:RUN_DB_INTEGRATION="true"; try { npm run test:integration } finally { Remove-Item Env:RUN_DB_INTEGRATION -ErrorAction SilentlyContinue }
+```
+
+Si la variable RUN_DB_INTEGRATION no está habilitada,
+las pruebas se omiten para evitar ejecuciones accidentales.
+
+Las pruebas crean categorías y productos temporales con
+identificadores únicos y eliminan exclusivamente sus propios
+registros al finalizar.
+
+Estas pruebas deben ejecutarse únicamente contra una base
+de datos autorizada para testing.
+
+### Resultados de atomicidad y concurrencia
+
+- Rollback: stock inicial de 10 y stock final de 10.
+- Concurrencia: seis solicitudes simultáneas de salida.
+- Cinco solicitudes exitosas con HTTP 201.
+- Una solicitud rechazada con HTTP 409.
+- Stock final de cero unidades.
+- PostgreSQL impide almacenar stock negativo.
+- PostgreSQL impide registrar movimientos con cantidad cero.
+
+### Complemento del modelo Movimiento
+
+Se incorporó el campo fecha mediante una migración
+independiente para cumplir con el modelo solicitado
+en la guía académica.
+
+- fecha: fecha de realización del movimiento.
+- createdAt: fecha de creación del registro.
+- Ambos campos se generan automáticamente.
+
+Migración adicional:
+
+20261228020224_movimientos_fecha
+
+La migración fue aplicada correctamente en Supabase,
+sin modificar las migraciones anteriores ni eliminar
+los datos existentes.
+
+El proyecto cuenta actualmente con cuatro migraciones
+aplicadas y sincronizadas con PostgreSQL.
+
+### Siguiente tarea
+
+Tarea 06 - Autenticación y autorización.
+
+Se incorporará el modelo Usuario, almacenamiento seguro
+de contraseñas, autenticación JWT, protección de endpoints
+y autorización mediante roles ADMIN y BODEGUERO.

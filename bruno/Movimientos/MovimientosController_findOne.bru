@@ -1,0 +1,31 @@
+meta {
+  name: MovimientosController_findOne
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/movimientos/{{movimientoId}}
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  if (!bru.getVar("movimientoId")) {
+    throw new Error("Primero ejecuta entrada");
+  }
+}
+
+tests {
+  test("Consulta correcta", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("ID del movimiento correcto", function() {
+    expect(res.getBody().id).to.equal(Number(bru.getVar("movimientoId")));
+  });
+
+  test("Producto relacionado correcto", function() {
+    expect(res.getBody().productoId).to.equal(Number(bru.getVar("movimientoProductoId")));
+  });
+}

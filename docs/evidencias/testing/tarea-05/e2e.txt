@@ -1,0 +1,30 @@
+
+> api-inventarios@0.0.1 test:e2e
+> vitest run --config ./vitest.config.e2e.mts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+
+npm.cmd : [31m[Nest] 4980  - [39m27/12/2026, 18:39:50 [31m  ERROR[39m
+[38;5;3m[PrismaExceptionFilter] [39m[31mError Prisma: P2028 | Motivo: Posible tiempo de espera
+agotado[39m
+En línea: 1 Carácter: 1
++ npm.cmd run test:e2e 2>&1 | Tee-Object -FilePath docs/evidencias/test ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m[Nest] 498...ra agotado[39m:String) [], RemoteExce
+   ption
+    + FullyQualifiedErrorId : NativeCommandError
+
+ [32mÔ£ô[39m test/productos.e2e-spec.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 647[2mms[22m[39m
+[31m[Nest] 5188  - [39m27/12/2026, 18:39:50 [31m  ERROR[39m [38;5;3m[PrismaExceptionFilter]
+[39m[31mError Prisma: P2028 | Motivo: Posible tiempo de espera agotado[39m
+ [32mÔ£ô[39m test/movimientos.e2e-spec.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 683[2mms[22m[39m
+[31m[Nest] 4544  - [39m27/12/2026, 18:39:53 [31m  ERROR[39m [38;5;3m[HealthService]
+[39m[31mError PostgreSQL: Error | C├│digo: No disponible[39m
+ [32mÔ£ô[39m test/app.e2e-spec.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 404[2mms[22m[39m
+ [32mÔ£ô[39m test/categorias.e2e-spec.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 505[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m80 passed[39m[22m[90m (80)[39m
+[2m   Start at [22m 18:39:46
+[2m   Duration [22m 7.66s[2m (transform 1.27s, setup 0ms, import 11.41s, tests 2.24s, environment 1ms)[22m
