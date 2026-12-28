@@ -1,4 +1,3 @@
-
 import {
   ArgumentsHost,
   Catch,
@@ -14,10 +13,7 @@ import { Prisma } from '../generated/prisma/client';
  * Relaciona los errores conocidos de Prisma
  * con los códigos de respuesta HTTP.
  */
-const erroresPrisma: Record<
-  string,
-  { status: number; message: string }
-> = {
+const erroresPrisma: Record<string, { status: number; message: string }> = {
   // Restricción de valores únicos.
   P2002: {
     status: HttpStatus.CONFLICT,
@@ -51,20 +47,14 @@ const erroresPrisma: Record<
  * en las respuestas enviadas al cliente.
  */
 @Catch(Prisma.PrismaClientKnownRequestError)
-export class PrismaExceptionFilter
-  implements ExceptionFilter
-{
-  private readonly logger = new Logger(
-    PrismaExceptionFilter.name,
-  );
+export class PrismaExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger(PrismaExceptionFilter.name);
 
   catch(
     exception: Prisma.PrismaClientKnownRequestError,
     host: ArgumentsHost,
   ): void {
-    const response = host
-      .switchToHttp()
-      .getResponse<Response>();
+    const response = host.switchToHttp().getResponse<Response>();
 
     const error = erroresPrisma[exception.code];
 
@@ -72,14 +62,12 @@ export class PrismaExceptionFilter
     // Solo se registra una descripción controlada.
     if (exception.code === 'P2028') {
       // Obtiene el detalle del error sin convertir
-// objetos desconocidos directamente a texto.
-const errorMeta = exception.meta?.error;
+      // objetos desconocidos directamente a texto.
+      const errorMeta = exception.meta?.error;
 
-const detalle = (
-  typeof errorMeta === 'string'
-    ? errorMeta
-    : exception.message
-).toLowerCase();
+      const detalle = (
+        typeof errorMeta === 'string' ? errorMeta : exception.message
+      ).toLowerCase();
 
       let motivo = 'Causa transaccional no identificada';
 
@@ -97,23 +85,17 @@ const detalle = (
         motivo = 'Transacción no encontrada';
       }
 
-      this.logger.error(
-        `Error Prisma: P2028 | Motivo: ${motivo}`,
-      );
+      this.logger.error(`Error Prisma: P2028 | Motivo: ${motivo}`);
     }
 
     // Maneja los errores que todavía no están clasificados.
     if (!error) {
-      this.logger.error(
-        `Error Prisma: ${exception.code}`,
-      );
+      this.logger.error(`Error Prisma: ${exception.code}`);
 
-      response
-        .status(HttpStatus.INTERNAL_SERVER_ERROR)
-        .json({
-          statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
-          message: 'Error de base de datos',
-        });
+      response.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
+        statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
+        message: 'Error de base de datos',
+      });
 
       return;
     }

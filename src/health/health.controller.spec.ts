@@ -26,19 +26,17 @@ describe('HealthController', () => {
   beforeEach(async () => {
     vi.clearAllMocks();
 
-    const module: TestingModule =
-      await Test.createTestingModule({
-        controllers: [HealthController],
-        providers: [
-          {
-            provide: HealthService,
-            useValue: healthServiceMock,
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [HealthController],
+      providers: [
+        {
+          provide: HealthService,
+          useValue: healthServiceMock,
+        },
+      ],
+    }).compile();
 
-    controller =
-      module.get<HealthController>(HealthController);
+    controller = module.get<HealthController>(HealthController);
   });
 
   // Comprueba que el controlador exista.
@@ -55,7 +53,6 @@ describe('HealthController', () => {
   it('debe llamar al método check del servicio', async () => {
     await controller.check();
 
-    expect(healthServiceMock.check)
-      .toHaveBeenCalledTimes(1);
+    expect(healthServiceMock.check).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,4 +1,3 @@
-
 import { Test, TestingModule } from '@nestjs/testing';
 
 import {
@@ -7,13 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 
-import {
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MovimientosController } from './movimientos.controller';
 import { MovimientosService } from './movimientos.service';
@@ -60,20 +53,17 @@ describe('MovimientosController', () => {
   beforeEach(async () => {
     vi.resetAllMocks();
 
-    const module: TestingModule =
-      await Test.createTestingModule({
-        controllers: [MovimientosController],
-        providers: [
-          {
-            provide: MovimientosService,
-            useValue: serviceMock,
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [MovimientosController],
+      providers: [
+        {
+          provide: MovimientosService,
+          useValue: serviceMock,
+        },
+      ],
+    }).compile();
 
-    controller = module.get<MovimientosController>(
-      MovimientosController,
-    );
+    controller = module.get<MovimientosController>(MovimientosController);
   });
 
   // Prueba 1: verifica el registro de una entrada.
@@ -202,18 +192,14 @@ describe('MovimientosController', () => {
       new NotFoundException('Movimiento no encontrado'),
     );
 
-    await expect(
-      controller.findOne(999),
-    ).rejects.toThrow(NotFoundException);
+    await expect(controller.findOne(999)).rejects.toThrow(NotFoundException);
   });
 
   // Pruebas 9, 10 y 11: identificadores fuera del rango válido.
   it.each([0, -1, 2147483648])(
     'debe rechazar el identificador invalido %i',
     (id) => {
-      expect(() => controller.findOne(id)).toThrow(
-        BadRequestException,
-      );
+      expect(() => controller.findOne(id)).toThrow(BadRequestException);
 
       expect(serviceMock.findOne).not.toHaveBeenCalled();
     },

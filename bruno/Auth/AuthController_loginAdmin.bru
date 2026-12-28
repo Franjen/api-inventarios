@@ -1,0 +1,53 @@
+meta {
+  name: Login ADMIN
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{adminEmail}}",
+    "password": "{{adminPassword}}"
+  }
+}
+
+script:pre-request {
+  // Evita reutilizar un token anterior.
+  bru.setVar("accessToken", "");
+}
+
+script:post-response {
+  // Guarda temporalmente el JWT obtenido.
+  if (res.getStatus() === 200) {
+    bru.setVar("accessToken", res.getBody().accessToken);
+  }
+}
+
+tests {
+  test("Inicio de sesion correcto", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("El servidor devuelve un JWT", function() {
+    expect(res.getBody().accessToken).to.be.a("string");
+    expect(res.getBody().accessToken.split(".").length).to.equal(3);
+  });
+
+  test("El tipo de token es Bearer", function() {
+    expect(res.getBody().tokenType).to.equal("Bearer");
+  });
+
+  test("El usuario tiene rol ADMIN", function() {
+    expect(res.getBody().usuario.rol).to.equal("ADMIN");
+  });
+
+  test("La respuesta no expone el hash", function() {
+    expect(res.getBody().usuario).not.to.have.property("passwordHash");
+  });
+}

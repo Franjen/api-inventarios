@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from 'vitest';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
@@ -23,10 +22,7 @@ describe('CreateMovimientoDto', () => {
 
   // Convierte los datos y aplica las validaciones.
   async function validar(datos: Record<string, unknown>) {
-    const dto = plainToInstance(
-      CreateMovimientoDto,
-      datos,
-    );
+    const dto = plainToInstance(CreateMovimientoDto, datos);
 
     return validate(dto, {
       whitelist: true,
@@ -69,11 +65,9 @@ describe('CreateMovimientoDto', () => {
         productoId,
       });
 
-      expect(
-        errores.some(
-          (error) => error.property === 'productoId',
-        ),
-      ).toBe(true);
+      expect(errores.some((error) => error.property === 'productoId')).toBe(
+        true,
+      );
     },
   );
 
@@ -86,11 +80,7 @@ describe('CreateMovimientoDto', () => {
         cantidad,
       });
 
-      expect(
-        errores.some(
-          (error) => error.property === 'cantidad',
-        ),
-      ).toBe(true);
+      expect(errores.some((error) => error.property === 'cantidad')).toBe(true);
     },
   );
 
@@ -103,11 +93,7 @@ describe('CreateMovimientoDto', () => {
         tipo,
       });
 
-      expect(
-        errores.some(
-          (error) => error.property === 'tipo',
-        ),
-      ).toBe(true);
+      expect(errores.some((error) => error.property === 'tipo')).toBe(true);
     },
   );
 
@@ -118,11 +104,7 @@ describe('CreateMovimientoDto', () => {
       motivo: 'A'.repeat(256),
     });
 
-    expect(
-      errores.some(
-        (error) => error.property === 'motivo',
-      ),
-    ).toBe(true);
+    expect(errores.some((error) => error.property === 'motivo')).toBe(true);
   });
 
   // Comprueba que el motivo sea una cadena.
@@ -132,22 +114,15 @@ describe('CreateMovimientoDto', () => {
       motivo: 123,
     });
 
-    expect(
-      errores.some(
-        (error) => error.property === 'motivo',
-      ),
-    ).toBe(true);
+    expect(errores.some((error) => error.property === 'motivo')).toBe(true);
   });
 
   // Comprueba la transformación del texto.
   it('debe eliminar espacios externos del motivo', () => {
-    const dto = plainToInstance(
-      CreateMovimientoDto,
-      {
-        ...datosValidos,
-        motivo: '  Ingreso de monitores  ',
-      },
-    );
+    const dto = plainToInstance(CreateMovimientoDto, {
+      ...datosValidos,
+      motivo: '  Ingreso de monitores  ',
+    });
 
     expect(dto.motivo).toBe('Ingreso de monitores');
   });
@@ -159,25 +134,15 @@ describe('CreateMovimientoDto', () => {
       stock: 500,
     });
 
-    expect(
-      errores.some(
-        (error) => error.property === 'stock',
-      ),
-    ).toBe(true);
+    expect(errores.some((error) => error.property === 'stock')).toBe(true);
   });
 
   // Comprueba los campos obligatorios.
   it('debe rechazar un objeto vacio', async () => {
     const errores = await validar({});
 
-    expect(
-      errores.map((error) => error.property),
-    ).toEqual(
-      expect.arrayContaining([
-        'productoId',
-        'tipo',
-        'cantidad',
-      ]),
+    expect(errores.map((error) => error.property)).toEqual(
+      expect.arrayContaining(['productoId', 'tipo', 'cantidad']),
     );
   });
 });

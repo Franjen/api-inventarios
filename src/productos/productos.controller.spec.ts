@@ -1,4 +1,3 @@
-
 import { Test, TestingModule } from '@nestjs/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -17,7 +16,7 @@ describe('ProductosController', () => {
   const dto = {
     sku: 'LAP-001',
     nombre: 'Laptop Lenovo V15',
-    precio: 450.50,
+    precio: 450.5,
     categoriaId: 1,
   };
 
@@ -42,20 +41,17 @@ describe('ProductosController', () => {
   beforeEach(async () => {
     vi.resetAllMocks();
 
-    const module: TestingModule =
-      await Test.createTestingModule({
-        controllers: [ProductosController],
-        providers: [
-          {
-            provide: ProductosService,
-            useValue: serviceMock,
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [ProductosController],
+      providers: [
+        {
+          provide: ProductosService,
+          useValue: serviceMock,
+        },
+      ],
+    }).compile();
 
-    controller = module.get<ProductosController>(
-      ProductosController,
-    );
+    controller = module.get<ProductosController>(ProductosController);
   });
 
   // Prueba 1: verifica que el controlador exista.
@@ -119,14 +115,9 @@ describe('ProductosController', () => {
 
     serviceMock.update.mockResolvedValue(actualizado);
 
-    expect(await controller.update(1, cambios)).toEqual(
-      actualizado,
-    );
+    expect(await controller.update(1, cambios)).toEqual(actualizado);
 
-    expect(serviceMock.update).toHaveBeenCalledWith(
-      1,
-      cambios,
-    );
+    expect(serviceMock.update).toHaveBeenCalledWith(1, cambios);
   });
 
   // Prueba 6: verifica la eliminación de un producto.

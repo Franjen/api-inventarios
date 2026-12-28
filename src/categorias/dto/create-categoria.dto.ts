@@ -1,15 +1,6 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
-import {
-  ApiProperty,
-  ApiPropertyOptional,
-} from '@nestjs/swagger';
-
-import {
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  MaxLength,
-} from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 import { Transform } from 'class-transformer';
 
@@ -24,9 +15,7 @@ export class CreateCategoriaDto {
     description: 'Nombre de la categoría tecnológica',
     maxLength: 80,
   })
-  @Transform(({ value }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(80)

@@ -1,9 +1,4 @@
-
-import {
-  Inject,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -38,47 +33,41 @@ export class ProductosService {
    * El stock inicial es cero y se gestionará mediante movimientos.
    */
   /**
- * Registra un nuevo producto tecnológico.
- * El stock inicial siempre será cero.
- * El stock mínimo permite configurar alertas de inventario
- * para la aplicación móvil Flutter.
- */
-create(dto: CreateProductoDto) {
-  return this.prisma.producto.create({
-    data: {
-      // Asigna explícitamente los campos autorizados.
-      sku: dto.sku,
-      nombre: dto.nombre,
-      descripcion: dto.descripcion,
-      marca: dto.marca,
-      precio: dto.precio,
-      activo: dto.activo,
-      categoriaId: dto.categoriaId,
+   * Registra un nuevo producto tecnológico.
+   * El stock inicial siempre será cero.
+   * El stock mínimo permite configurar alertas de inventario
+   * para la aplicación móvil Flutter.
+   */
+  create(dto: CreateProductoDto) {
+    return this.prisma.producto.create({
+      data: {
+        // Asigna explícitamente los campos autorizados.
+        sku: dto.sku,
+        nombre: dto.nombre,
+        descripcion: dto.descripcion,
+        marca: dto.marca,
+        precio: dto.precio,
+        activo: dto.activo,
+        categoriaId: dto.categoriaId,
 
-      // Umbral configurable para las alertas de inventario.
-      // Si se omite, Prisma utiliza el valor predeterminado.
-      stockMinimo: dto.stockMinimo,
+        // Umbral configurable para las alertas de inventario.
+        // Si se omite, Prisma utiliza el valor predeterminado.
+        stockMinimo: dto.stockMinimo,
 
-      // El stock inicial siempre será cero.
-      // Solo podrá modificarse mediante movimientos.
-      stock: 0,
-    },
-    include: incluirCategoria,
-  });
-}
+        // El stock inicial siempre será cero.
+        // Solo podrá modificarse mediante movimientos.
+        stock: 0,
+      },
+      include: incluirCategoria,
+    });
+  }
 
   /**
    * Consulta productos utilizando paginación,
    * búsqueda por texto y filtros opcionales.
    */
   async findAll(query: QueryProductoDto) {
-    const {
-      page,
-      limit,
-      search,
-      categoriaId,
-      activo,
-    } = query;
+    const { page, limit, search, categoriaId, activo } = query;
 
     // Construye dinámicamente los filtros de búsqueda.
     const where: Prisma.ProductoWhereInput = {
@@ -133,8 +122,7 @@ create(dto: CreateProductoDto) {
         }),
       ],
       {
-        isolationLevel:
-          Prisma.TransactionIsolationLevel.RepeatableRead,
+        isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead,
       },
     );
 
@@ -163,9 +151,7 @@ create(dto: CreateProductoDto) {
     });
 
     if (!producto) {
-      throw new NotFoundException(
-        `El producto ${id} no existe`,
-      );
+      throw new NotFoundException(`El producto ${id} no existe`);
     }
 
     return producto;

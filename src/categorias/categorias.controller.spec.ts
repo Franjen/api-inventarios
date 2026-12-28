@@ -1,4 +1,3 @@
-
 import { Test, TestingModule } from '@nestjs/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
@@ -36,20 +35,17 @@ describe('CategoriasController', () => {
   beforeEach(async () => {
     vi.resetAllMocks();
 
-    const module: TestingModule =
-      await Test.createTestingModule({
-        controllers: [CategoriasController],
-        providers: [
-          {
-            provide: CategoriasService,
-            useValue: serviceMock,
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [CategoriasController],
+      providers: [
+        {
+          provide: CategoriasService,
+          useValue: serviceMock,
+        },
+      ],
+    }).compile();
 
-    controller = module.get<CategoriasController>(
-      CategoriasController,
-    );
+    controller = module.get<CategoriasController>(CategoriasController);
   });
 
   // Verifica la inicialización del controlador.

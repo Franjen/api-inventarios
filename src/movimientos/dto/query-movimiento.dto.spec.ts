@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from 'vitest';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
@@ -15,10 +14,7 @@ import { TipoMovimiento } from '../../generated/prisma/enums';
 describe('QueryMovimientoDto', () => {
   // Convierte los parámetros y ejecuta las validaciones.
   async function validar(datos: Record<string, unknown>) {
-    const dto = plainToInstance(
-      QueryMovimientoDto,
-      datos,
-    );
+    const dto = plainToInstance(QueryMovimientoDto, datos);
 
     return validate(dto, {
       whitelist: true,
@@ -28,10 +24,7 @@ describe('QueryMovimientoDto', () => {
 
   // Comprueba la paginación predeterminada.
   it('debe establecer los valores predeterminados', async () => {
-    const dto = plainToInstance(
-      QueryMovimientoDto,
-      {},
-    );
+    const dto = plainToInstance(QueryMovimientoDto, {});
 
     expect(dto.page).toBe(1);
     expect(dto.limit).toBe(10);
@@ -40,14 +33,11 @@ describe('QueryMovimientoDto', () => {
 
   // Comprueba la conversión de parámetros HTTP.
   it('debe transformar parametros numericos', async () => {
-    const dto = plainToInstance(
-      QueryMovimientoDto,
-      {
-        page: '2',
-        limit: '20',
-        productoId: '5',
-      },
-    );
+    const dto = plainToInstance(QueryMovimientoDto, {
+      page: '2',
+      limit: '20',
+      productoId: '5',
+    });
 
     expect(dto.page).toBe(2);
     expect(dto.limit).toBe(20);
@@ -91,11 +81,7 @@ describe('QueryMovimientoDto', () => {
     async (page) => {
       const errores = await validar({ page });
 
-      expect(
-        errores.some(
-          (error) => error.property === 'page',
-        ),
-      ).toBe(true);
+      expect(errores.some((error) => error.property === 'page')).toBe(true);
     },
   );
 
@@ -105,19 +91,13 @@ describe('QueryMovimientoDto', () => {
     async (limit) => {
       const errores = await validar({ limit });
 
-      expect(
-        errores.some(
-          (error) => error.property === 'limit',
-        ),
-      ).toBe(true);
+      expect(errores.some((error) => error.property === 'limit')).toBe(true);
     },
   );
 
   // Comprueba el máximo de registros por página.
   it('debe aceptar un limite de 100 registros', async () => {
-    expect(
-      await validar({ limit: '100' }),
-    ).toHaveLength(0);
+    expect(await validar({ limit: '100' })).toHaveLength(0);
   });
 
   // Rechaza identificadores incorrectos.
@@ -128,11 +108,9 @@ describe('QueryMovimientoDto', () => {
         productoId,
       });
 
-      expect(
-        errores.some(
-          (error) => error.property === 'productoId',
-        ),
-      ).toBe(true);
+      expect(errores.some((error) => error.property === 'productoId')).toBe(
+        true,
+      );
     },
   );
 
@@ -142,11 +120,7 @@ describe('QueryMovimientoDto', () => {
     async (tipo) => {
       const errores = await validar({ tipo });
 
-      expect(
-        errores.some(
-          (error) => error.property === 'tipo',
-        ),
-      ).toBe(true);
+      expect(errores.some((error) => error.property === 'tipo')).toBe(true);
     },
   );
 
@@ -156,10 +130,8 @@ describe('QueryMovimientoDto', () => {
       desconocido: 'valor',
     });
 
-    expect(
-      errores.some(
-        (error) => error.property === 'desconocido',
-      ),
-    ).toBe(true);
+    expect(errores.some((error) => error.property === 'desconocido')).toBe(
+      true,
+    );
   });
 });

@@ -1,4 +1,3 @@
-
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException } from '@nestjs/common';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,7 +19,7 @@ describe('ProductosService', () => {
     sku: 'LAP-001',
     nombre: 'Laptop Lenovo V15',
     marca: 'Lenovo',
-    precio: 450.50,
+    precio: 450.5,
     categoriaId: 1,
   };
 
@@ -28,11 +27,11 @@ describe('ProductosService', () => {
   const producto = {
     id: 1,
     ...dto,
-    precio: new Prisma.Decimal(450.50),
+    precio: new Prisma.Decimal(450.5),
     descripcion: null,
     stock: 0,
-stockMinimo: 5,
-activo: true,
+    stockMinimo: 5,
+    activo: true,
     createdAt: new Date(),
     updatedAt: new Date(),
     categoria: {
@@ -58,25 +57,21 @@ activo: true,
   beforeEach(async () => {
     vi.resetAllMocks();
 
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          ProductosService,
-          {
-            provide: PrismaService,
-            useValue: prismaMock,
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        ProductosService,
+        {
+          provide: PrismaService,
+          useValue: prismaMock,
+        },
+      ],
+    }).compile();
 
-    service = module.get<ProductosService>(
-      ProductosService,
-    );
+    service = module.get<ProductosService>(ProductosService);
 
     // Simula la ejecución de una transacción de consultas.
     prismaMock.$transaction.mockImplementation(
-      (operaciones: Promise<unknown>[]) =>
-        Promise.all(operaciones),
+      (operaciones: Promise<unknown>[]) => Promise.all(operaciones),
     );
   });
 
@@ -235,13 +230,9 @@ activo: true,
       limit: 10,
     });
 
-    expect(prismaMock.$transaction).toHaveBeenCalledWith(
-      expect.any(Array),
-      {
-        isolationLevel:
-          Prisma.TransactionIsolationLevel.RepeatableRead,
-      },
-    );
+    expect(prismaMock.$transaction).toHaveBeenCalledWith(expect.any(Array), {
+      isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead,
+    });
   });
 
   // Prueba 9: consulta un producto existente.
@@ -255,9 +246,7 @@ activo: true,
   it('debe lanzar NotFoundException si no existe', async () => {
     prismaMock.producto.findUnique.mockResolvedValue(null);
 
-    await expect(service.findOne(999)).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(service.findOne(999)).rejects.toThrow(NotFoundException);
   });
 
   // Prueba 11: comprueba la actualización de un producto.
@@ -294,7 +283,7 @@ activo: true,
       where: { id: 1 },
     });
   });
-    // Prueba 13: permite utilizar el valor predeterminado de Prisma.
+  // Prueba 13: permite utilizar el valor predeterminado de Prisma.
   it('debe permitir omitir el stock minimo', async () => {
     prismaMock.producto.create.mockResolvedValue(producto);
 
