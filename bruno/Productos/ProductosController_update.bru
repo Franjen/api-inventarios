@@ -13,7 +13,8 @@ patch {
 body:json {
   {
     "precio": 30.75,
-    "activo": false
+    "activo": false,
+    "stockMinimo": 12
   }
 }
 
@@ -39,5 +40,9 @@ tests {
 
   test("El stock permanece en cero", function() {
     expect(res.getBody().stock).to.equal(0);
+  });
+
+    test("Stock minimo actualizado correctamente", function() {
+    expect(res.getBody().stockMinimo).to.equal(12);
   });
 }

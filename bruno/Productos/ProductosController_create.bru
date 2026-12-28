@@ -49,4 +49,8 @@ tests {
   test("El SKU coincide con el enviado", function() {
     expect(res.getBody().sku).to.equal(bru.getVar("productoSku"));
   });
+
+    test("El stock minimo predeterminado es cinco", function() {
+    expect(res.getBody().stockMinimo).to.equal(5);
+  });
 }

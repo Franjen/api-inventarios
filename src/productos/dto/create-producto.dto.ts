@@ -72,6 +72,23 @@ export class CreateProductoDto {
   @Max(9999999999.99)
   precio: number;
 
+  // Cantidad mínima de existencias para generar alertas.
+// Este valor será utilizado por Flutter para determinar
+// si un producto está disponible, tiene stock bajo o está agotado.
+@ApiPropertyOptional({
+  example: 5,
+  default: 5,
+  minimum: 0,
+  maximum: 2147483647,
+  type: 'integer',
+  description: 'Cantidad mínima para generar alertas de inventario',
+})
+@ValidateIf((_, value) => value !== undefined)
+@IsInt()
+@Min(0)
+@Max(2147483647)
+stockMinimo?: number;
+
   // Estado del producto dentro del inventario.
   @ApiPropertyOptional({ example: true, default: true })
   @ValidateIf((_, value) => value !== undefined)

@@ -46,7 +46,8 @@ describe('ProductosController (e2e)', () => {
     precio: new Prisma.Decimal(450.50),
     descripcion: null,
     stock: 0,
-    activo: true,
+stockMinimo: 5,
+activo: true,
     createdAt: new Date('2026-12-24T00:00:00.000Z'),
     updatedAt: new Date('2026-12-24T00:00:00.000Z'),
     categoria: {
@@ -544,5 +545,169 @@ describe('ProductosController (e2e)', () => {
     // Verifica que no se exponen detalles internos.
     expect(respuesta.body.message).not.toContain('P2028');
     expect(respuesta.body.message).not.toContain('Transaction expired');
+  });
+    // PRUEBA 28: verifica el contrato de respuesta predeterminado.
+  it('POST /productos - debe devolver stock minimo predeterminado (201)', async () => {
+    prismaMock.producto.create.mockResolvedValue(producto);
+
+    const respuesta = await request(app.getHttpServer())
+      .post('/productos')
+      .send(dto)
+      .expect(201);
+
+    expect(respuesta.body.stockMinimo).toBe(5);
+    expect(respuesta.body.stock).toBe(0);
+  });
+
+  // PRUEBA 29: permite configurar el umbral desde Flutter.
+  it('POST /productos - debe aceptar stock minimo personalizado (201)', async () => {
+    prismaMock.producto.create.mockResolvedValue({
+      ...producto,
+      stockMinimo: 10,
+    });
+
+    const respuesta = await request(app.getHttpServer())
+      .post('/productos')
+      .send({
+        ...dto,
+        stockMinimo: 10,
+      })
+      .expect(201);
+
+    expect(respuesta.body.stockMinimo).toBe(10);
+    expect(respuesta.body.stock).toBe(0);
+
+    expect(prismaMock.producto.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          stockMinimo: 10,
+          stock: 0,
+        }),
+      }),
+    );
+  });
+
+  // PRUEBA 30: permite utilizar cero como umbral.
+  it('POST /productos - debe aceptar stock minimo cero (201)', async () => {
+    prismaMock.producto.create.mockResolvedValue({
+      ...producto,
+      stockMinimo: 0,
+    });
+
+    const respuesta = await request(app.getHttpServer())
+      .post('/productos')
+      .send({
+        ...dto,
+        stockMinimo: 0,
+      })
+      .expect(201);
+
+    expect(respuesta.body.stockMinimo).toBe(0);
+  });
+
+  // PRUEBAS 31 A 36: rechaza valores incompatibles.
+  it.each([
+    -1,
+    2.5,
+    '5',
+    null,
+    true,
+    2147483648,
+  ])(
+    'POST /productos - debe rechazar stock minimo invalido %s (400)',
+    async (stockMinimo) => {
+      await request(app.getHttpServer())
+        .post('/productos')
+        .send({
+          ...dto,
+          stockMinimo,
+        })
+        .expect(400);
+
+      expect(
+        prismaMock.producto.create,
+      ).not.toHaveBeenCalled();
+    },
+  );
+
+  // PRUEBA 37: actualiza el umbral sin modificar existencias.
+  it('PATCH /productos/1 - debe actualizar stock minimo (200)', async () => {
+    prismaMock.producto.update.mockResolvedValue({
+      ...producto,
+      stock: 20,
+      stockMinimo: 15,
+    });
+
+    const respuesta = await request(app.getHttpServer())
+      .patch('/productos/1')
+      .send({
+        stockMinimo: 15,
+      })
+      .expect(200);
+
+    expect(respuesta.body.stockMinimo).toBe(15);
+    expect(respuesta.body.stock).toBe(20);
+
+    expect(prismaMock.producto.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 1 },
+        data: {
+          stockMinimo: 15,
+        },
+      }),
+    );
+  });
+
+  // PRUEBAS 38 A 43: protege la actualización del umbral.
+  it.each([
+    -1,
+    2.5,
+    '5',
+    null,
+    true,
+    2147483648,
+  ])(
+    'PATCH /productos/1 - debe rechazar stock minimo invalido %s (400)',
+    async (stockMinimo) => {
+      await request(app.getHttpServer())
+        .patch('/productos/1')
+        .send({
+          stockMinimo,
+        })
+        .expect(400);
+
+      expect(
+        prismaMock.producto.update,
+      ).not.toHaveBeenCalled();
+    },
+  );
+
+  // PRUEBA 44: verifica los datos que recibirá Flutter.
+  it('GET /productos - debe incluir stock y stock minimo (200)', async () => {
+    prismaMock.producto.findMany.mockResolvedValue([
+      producto,
+    ]);
+
+    prismaMock.producto.count.mockResolvedValue(1);
+
+    const respuesta = await request(app.getHttpServer())
+      .get('/productos')
+      .expect(200);
+
+    expect(respuesta.body.data[0]).toMatchObject({
+      stock: 0,
+      stockMinimo: 5,
+    });
+  });
+
+  // PRUEBA 45: verifica el detalle individual del producto.
+  it('GET /productos/1 - debe incluir stock minimo (200)', async () => {
+    prismaMock.producto.findUnique.mockResolvedValue(producto);
+
+    const respuesta = await request(app.getHttpServer())
+      .get('/productos/1')
+      .expect(200);
+
+    expect(respuesta.body.stockMinimo).toBe(5);
   });
 });

@@ -25,4 +25,9 @@ tests {
   test("El ID coincide con el producto temporal", function() {
     expect(res.getBody().id).to.equal(Number(bru.getVar("productoId")));
   });
+
+    test("El producto contiene un stock minimo valido", function() {
+    expect(res.getBody().stockMinimo).to.be.a("number");
+    expect(res.getBody().stockMinimo).to.be.at.least(0);
+  });
 }

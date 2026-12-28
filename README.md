@@ -705,3 +705,173 @@ Tarea 06 - Autenticación y autorización.
 Se incorporará el modelo Usuario, almacenamiento seguro
 de contraseñas, autenticación JWT, protección de endpoints
 y autorización mediante roles ADMIN y BODEGUERO.
+
+
+## Complemento - Compatibilidad con la aplicación móvil Flutter
+
+### Objetivo
+
+Garantizar la compatibilidad del backend de Inventario Tecnológico
+con la aplicación móvil desarrollada en Flutter.
+
+Rama de desarrollo: fix-compatibilidad-flutter.
+
+### Mejoras implementadas
+
+- Incorporación del campo stockMinimo en el modelo Producto.
+- Valor predeterminado de cinco unidades.
+- Validación del stock mínimo mediante DTO.
+- Configuración del stock mínimo al registrar un producto.
+- Actualización del stock mínimo mediante PATCH.
+- Conservación de la protección contra modificaciones directas del stock.
+- Actualización de las pruebas unitarias y E2E.
+- Actualización de la documentación Swagger.
+- Actualización de las solicitudes y pruebas Bruno.
+
+### Diferencia entre stock y stockMinimo
+
+| Campo | Descripción |
+|---|---|
+| stock | Cantidad actual disponible del producto |
+| stockMinimo | Umbral de existencias para alertas de inventario |
+
+El stock se modifica exclusivamente mediante movimientos
+transaccionales de entrada y salida.
+
+El stockMinimo es un parámetro configurable del producto
+que permitirá implementar alertas de existencias bajas
+en la aplicación móvil Flutter.
+
+El stock mínimo no impide realizar una salida cuando
+existen suficientes unidades disponibles.
+
+### Migración de base de datos
+
+Se incorporó la migración:
+
+20261228022141_productos_stock_minimo
+
+La migración fue aplicada correctamente en PostgreSQL
+mediante Prisma ORM, conservando los registros existentes.
+
+El proyecto cuenta con cinco migraciones sincronizadas
+con Supabase.
+
+### Compatibilidad con Flutter
+
+La aplicación móvil podrá consumir los campos stock y
+stockMinimo para mostrar las existencias actuales y
+generar indicadores de inventario bajo.
+
+La lógica transaccional permanece centralizada en el
+backend, evitando que el cliente modifique directamente
+las existencias.
+
+La integración efectiva con Flutter será verificada
+durante el desarrollo de la aplicación móvil.
+
+### Verificación mediante Bruno
+
+- 8 solicitudes de productos ejecutadas correctamente.
+- 8 solicitudes aprobadas.
+- 0 solicitudes fallidas.
+- 0 solicitudes omitidas.
+- Stock inicial de cero verificado.
+- Stock mínimo predeterminado de cinco verificado.
+- Actualización del stock mínimo verificada.
+- Protección del stock actual verificada.
+- Paginación y filtros verificados.
+- Eliminación del producto temporal verificada.
+
+### Pruebas de integración real
+
+| Prueba | Resultado |
+|---|---|
+| Entrada de inventario | Aprobada |
+| Salida de inventario | Aprobada |
+| Stock insuficiente | Aprobada |
+| Rollback transaccional | Aprobada |
+| Concurrencia | Aprobada |
+| Restricción de stock negativo | Aprobada |
+| Restricción de cantidad cero | Aprobada |
+
+Total: 7 pruebas aprobadas, 0 fallidas y 0 omitidas.
+
+Tiempo de ejecución: 18.85 segundos.
+
+La prueba de concurrencia procesó seis solicitudes
+simultáneas, obteniendo cinco respuestas HTTP 201
+y una respuesta HTTP 409, con stock final de cero.
+
+La prueba de rollback conservó el stock inicial
+de diez unidades después del fallo provocado.
+
+### Estado final de PostgreSQL
+
+| Tabla | Registros |
+|---|---:|
+| Categoria | 5 |
+| Producto | 5 |
+| Movimiento | 0 |
+| _prisma_migrations | 5 |
+
+Los registros originales permanecen disponibles.
+
+### Siguiente etapa
+
+Tarea 06 - Autenticación y autorización mediante JWT,
+almacenamiento seguro de contraseñas y control de acceso
+mediante los roles ADMIN y BODEGUERO.
+
+
+### Resultados finales del testing - Compatibilidad Flutter
+
+| Tipo de prueba | Aprobadas | Fallidas | Omitidas |
+|---|---:|---:|---:|
+| Unitarias | 145 | 0 | 0 |
+| E2E | 98 | 0 | 0 |
+| Integracion real | 7 | 0 | 0 |
+| Total | 250 | 0 | 0 |
+
+### Cobertura global del codigo
+
+| Indicador | Cobertura |
+|---|---:|
+| Sentencias | 65.43 % |
+| Ramas condicionales | 55.71 % |
+| Funciones | 78.68 % |
+| Lineas | 66.25 % |
+
+Los controladores y servicios de Categorias, Productos
+y Movimientos mantienen una cobertura del 100 %.
+
+El DTO de creacion de productos alcanza una cobertura
+del 100 % de lineas.
+
+### Verificaciones adicionales
+
+- Compilacion exitosa.
+- Lint: cero errores y cero advertencias.
+- Cinco migraciones sincronizadas con PostgreSQL.
+- Ocho solicitudes Bruno de productos aprobadas.
+- Siete pruebas de integracion real aprobadas.
+- Sin errores de espacios en blanco mediante git diff --check.
+
+### Evidencias
+
+docs/evidencias/testing/fix-compatibilidad-flutter/
+
+- unitarias.txt
+- e2e.txt
+- integracion.txt
+- cobertura.txt
+- lint.txt
+- build.txt
+- migraciones.txt
+
+La ejecucion de cobertura repite las pruebas unitarias,
+por lo que no se contabiliza como un conjunto adicional
+de pruebas.
+
+La compatibilidad efectiva con la aplicacion Flutter
+sera comprobada durante la integracion de ambos proyectos.
