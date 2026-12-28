@@ -19,7 +19,8 @@
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.mts",
-    "postinstall": "prisma generate --config prisma7.config.ts"
+    "postinstall": "prisma generate --config prisma7.config.ts",
+    "test:integration": "vitest run --config ./vitest.config.integration.mts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

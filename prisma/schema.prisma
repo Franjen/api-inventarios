@@ -84,6 +84,7 @@ enum TipoMovimiento {
 }
 
 // Registra el historial de entradas y salidas.
+// Registra el historial de entradas y salidas.
 model Movimiento {
   // Identificador único autoincremental.
   id Int @id @default(autoincrement())
@@ -103,7 +104,10 @@ model Movimiento {
   // Justificación opcional del movimiento.
   motivo String?
 
-  // Fecha y hora automática del registro.
+  // Fecha en la que se realiza el movimiento.
+  fecha DateTime @default(now())
+
+  // Fecha y hora de creación del registro.
   createdAt DateTime @default(now())
 
   // Índices para optimizar el historial y los filtros.
