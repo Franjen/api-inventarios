@@ -1,0 +1,35 @@
+
+> api-inventarios@0.0.1 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+
+ [32mÔ£ô[39m src/movimientos/movimientos.service.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 3471[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe estar definido [33m 3391[2mms[22m[39m
+ [32mÔ£ô[39m src/productos/productos.service.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 265[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/movimientos.controller.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 318[2mms[22m[39m
+ [32mÔ£ô[39m src/categorias/categorias.service.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 269[2mms[22m[39m
+node.exe : [31m[Nest] 15292  - [39m27/12/2026, 22:14:41 [31m  ERROR[39m 
+[38;5;3m[HealthService] [39m[31mError PostgreSQL: Error | C├│digo: No disponible[39m
+En línea: 1 Carácter: 1
++ & "D:\Framework\NodeJS/node.exe" "D:\Framework\NodeJS/node_modules/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m[Nest] 152...disponible[39m:String)  
+   [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ [32mÔ£ô[39m src/health/health.service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 250[2mms[22m[39m
+ [32mÔ£ô[39m src/categorias/categorias.controller.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32mÔ£ô[39m src/app.controller.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 226[2mms[22m[39m
+ [32mÔ£ô[39m src/health/health.controller.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 235[2mms[22m[39m
+ [32mÔ£ô[39m src/productos/productos.controller.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 262[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/dto/create-movimiento.dto.spec.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32mÔ£ô[39m src/productos/dto/create-producto.dto.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/dto/query-movimiento.dto.spec.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m145 passed[39m[22m[90m (145)[39m
+[2m   Start at [22m 22:14:22
+[2m   Duration [22m 24.25s[2m (transform 1.87s, setup 0ms, import 36.84s, tests 5.60s, environment 2ms)[22m
+

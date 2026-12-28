@@ -31,7 +31,8 @@ describe('ProductosService', () => {
     precio: new Prisma.Decimal(450.50),
     descripcion: null,
     stock: 0,
-    activo: true,
+stockMinimo: 5,
+activo: true,
     createdAt: new Date(),
     updatedAt: new Date(),
     categoria: {
@@ -292,5 +293,98 @@ describe('ProductosService', () => {
     expect(prismaMock.producto.delete).toHaveBeenCalledWith({
       where: { id: 1 },
     });
+  });
+    // Prueba 13: permite utilizar el valor predeterminado de Prisma.
+  it('debe permitir omitir el stock minimo', async () => {
+    prismaMock.producto.create.mockResolvedValue(producto);
+
+    const resultado = await service.create(dto);
+
+    expect(resultado.stockMinimo).toBe(5);
+
+    expect(prismaMock.producto.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          stockMinimo: undefined,
+          stock: 0,
+        }),
+      }),
+    );
+  });
+
+  // Prueba 14: permite configurar el umbral de alerta.
+  it('debe crear un producto con stock minimo personalizado', async () => {
+    const datos = {
+      ...dto,
+      stockMinimo: 10,
+    };
+
+    prismaMock.producto.create.mockResolvedValue({
+      ...producto,
+      stockMinimo: 10,
+    });
+
+    const resultado = await service.create(datos);
+
+    expect(resultado.stockMinimo).toBe(10);
+    expect(resultado.stock).toBe(0);
+
+    expect(prismaMock.producto.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          stockMinimo: 10,
+          stock: 0,
+        }),
+      }),
+    );
+  });
+
+  // Prueba 15: permite configurar un umbral de cero unidades.
+  it('debe respetar un stock minimo igual a cero', async () => {
+    prismaMock.producto.create.mockResolvedValue({
+      ...producto,
+      stockMinimo: 0,
+    });
+
+    const resultado = await service.create({
+      ...dto,
+      stockMinimo: 0,
+    });
+
+    expect(resultado.stockMinimo).toBe(0);
+
+    expect(prismaMock.producto.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          stockMinimo: 0,
+          stock: 0,
+        }),
+      }),
+    );
+  });
+
+  // Prueba 16: modifica el umbral sin alterar las existencias.
+  it('debe actualizar el stock minimo sin modificar el stock', async () => {
+    prismaMock.producto.update.mockResolvedValue({
+      ...producto,
+      stock: 20,
+      stockMinimo: 15,
+    });
+
+    const resultado = await service.update(1, {
+      stockMinimo: 15,
+    });
+
+    expect(resultado.stockMinimo).toBe(15);
+    expect(resultado.stock).toBe(20);
+
+    expect(prismaMock.producto.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 1 },
+        data: {
+          stockMinimo: 15,
+        },
+      }),
+    );
   });
 });

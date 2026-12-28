@@ -52,6 +52,10 @@ model Producto {
   // Solo se modifica mediante movimientos de inventario.
   stock Int @default(0)
 
+  // Cantidad mínima de existencias para generar alertas.
+  // Permite identificar productos con stock bajo en Flutter.
+  stockMinimo Int @default(5)
+
   // Indica si el producto se encuentra activo.
   activo Boolean @default(true)
 

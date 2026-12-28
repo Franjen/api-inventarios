@@ -37,24 +37,35 @@ export class ProductosService {
    * Registra un nuevo producto.
    * El stock inicial es cero y se gestionará mediante movimientos.
    */
-  create(dto: CreateProductoDto) {
-    return this.prisma.producto.create({
-      data: {
-  // Asigna explícitamente los campos autorizados.
-  sku: dto.sku,
-  nombre: dto.nombre,
-  descripcion: dto.descripcion,
-  marca: dto.marca,
-  precio: dto.precio,
-  activo: dto.activo,
-  categoriaId: dto.categoriaId,
+  /**
+ * Registra un nuevo producto tecnológico.
+ * El stock inicial siempre será cero.
+ * El stock mínimo permite configurar alertas de inventario
+ * para la aplicación móvil Flutter.
+ */
+create(dto: CreateProductoDto) {
+  return this.prisma.producto.create({
+    data: {
+      // Asigna explícitamente los campos autorizados.
+      sku: dto.sku,
+      nombre: dto.nombre,
+      descripcion: dto.descripcion,
+      marca: dto.marca,
+      precio: dto.precio,
+      activo: dto.activo,
+      categoriaId: dto.categoriaId,
 
-  // El stock inicial siempre será cero.
-  stock: 0,
-},
-      include: incluirCategoria,
-    });
-  }
+      // Umbral configurable para las alertas de inventario.
+      // Si se omite, Prisma utiliza el valor predeterminado.
+      stockMinimo: dto.stockMinimo,
+
+      // El stock inicial siempre será cero.
+      // Solo podrá modificarse mediante movimientos.
+      stock: 0,
+    },
+    include: incluirCategoria,
+  });
+}
 
   /**
    * Consulta productos utilizando paginación,
