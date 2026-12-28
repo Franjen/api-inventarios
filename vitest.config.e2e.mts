@@ -1,25 +1,37 @@
-
-// Importa la configuración de Vitest.
 import { defineConfig } from 'vitest/config';
 
+/**
+ * Configuración de las pruebas de extremo a extremo.
+ * Utiliza credenciales ficticias independientes del entorno real.
+ */
 export default defineConfig({
-  // Resuelve las rutas configuradas en TypeScript.
   resolve: {
     tsconfigPaths: true,
   },
 
   test: {
-    // Habilita las funciones globales de pruebas.
     globals: true,
-
-    // Define la raíz del proyecto.
     root: './',
 
-    // Ejecuta únicamente las pruebas de extremo a extremo.
+    // Ejecuta únicamente pruebas E2E.
     include: ['**/*.e2e-spec.ts'],
 
-    // Limita la ejecución simultánea de las pruebas
-    // para reducir el consumo de recursos.
+    // Evita saturar los recursos del equipo.
     maxWorkers: 2,
+
+    // Variables exclusivas para testing.
+    env: {
+      NODE_ENV: 'test',
+
+      DATABASE_URL: 'postgresql://test:test@localhost:5432/inventario_test',
+
+      JWT_SECRET: 'clave-ficticia-exclusiva-para-testing-e2e-inventario',
+
+      JWT_EXPIRES_IN_SECONDS: '3600',
+
+      // Evita crear administradores durante las pruebas.
+      ADMIN_EMAIL: '',
+      ADMIN_PASSWORD: '',
+    },
   },
 });

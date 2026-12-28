@@ -1,4 +1,3 @@
-
 import { PartialType } from '@nestjs/swagger';
 import { CreateCategoriaDto } from './create-categoria.dto';
 
@@ -12,7 +11,6 @@ import { CreateCategoriaDto } from './create-categoria.dto';
  * Se omiten los campos ausentes, pero se mantienen
  * las validaciones de los campos proporcionados.
  */
-export class UpdateCategoriaDto extends PartialType(
-  CreateCategoriaDto,
-  { skipNullProperties: false },
-) {}
+export class UpdateCategoriaDto extends PartialType(CreateCategoriaDto, {
+  skipNullProperties: false,
+}) {}

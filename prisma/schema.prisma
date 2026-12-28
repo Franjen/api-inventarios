@@ -88,7 +88,6 @@ enum TipoMovimiento {
 }
 
 // Registra el historial de entradas y salidas.
-// Registra el historial de entradas y salidas.
 model Movimiento {
   // Identificador único autoincremental.
   id Int @id @default(autoincrement())
@@ -118,4 +117,38 @@ model Movimiento {
   @@index([productoId])
   @@index([tipo])
   @@index([createdAt])
+}
+
+// Define los roles permitidos dentro del inventario tecnológico.
+enum Rol {
+  // Administrador con permisos de gestión del inventario.
+  ADMIN
+
+  // Usuario encargado de consultar y registrar movimientos.
+  BODEGUERO
+}
+
+// Representa los usuarios autorizados para acceder al sistema.
+model Usuario {
+  // Identificador único autoincremental.
+  id Int @id @default(autoincrement())
+
+  // Correo electrónico único utilizado para iniciar sesión.
+  email String @unique
+
+  // Nombre del usuario.
+  nombre String
+
+  // Hash de la contraseña generado mediante bcrypt.
+  // Nunca se almacena la contraseña original.
+  passwordHash String
+
+  // Los usuarios registrados reciben el rol BODEGUERO.
+  rol Rol @default(BODEGUERO)
+
+  // Fecha y hora de creación del usuario.
+  createdAt DateTime @default(now())
+
+  // Fecha y hora de la última actualización.
+  updatedAt DateTime @updatedAt
 }

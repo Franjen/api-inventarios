@@ -44,7 +44,7 @@ export class HealthService {
 
       this.logger.error(
         `Error PostgreSQL: ${detalle?.name ?? 'Desconocido'} | ` +
-        `Código: ${detalle?.code ?? detalle?.cause?.code ?? 'No disponible'}`,
+          `Código: ${detalle?.code ?? detalle?.cause?.code ?? 'No disponible'}`,
       );
 
       // Protege la información interna de la aplicación.

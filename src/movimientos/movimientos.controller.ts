@@ -1,4 +1,3 @@
-
 import {
   BadRequestException,
   Body,
@@ -11,16 +10,13 @@ import {
   Query,
 } from '@nestjs/common';
 
-import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
-  ApiParam,
-} from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 
 import { MovimientosService } from './movimientos.service';
 import { CreateMovimientoDto } from './dto/create-movimiento.dto';
 import { QueryMovimientoDto } from './dto/query-movimiento.dto';
+
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 /**
  * Controlador REST encargado de registrar y consultar
@@ -30,6 +26,7 @@ import { QueryMovimientoDto } from './dto/query-movimiento.dto';
  * Por seguridad, no pueden modificarse ni eliminarse.
  */
 @ApiTags('Movimientos')
+@ApiBearerAuth()
 @Controller('movimientos')
 export class MovimientosController {
   constructor(

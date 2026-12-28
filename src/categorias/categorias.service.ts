@@ -1,9 +1,4 @@
-
-import {
-  Inject,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCategoriaDto } from './dto/create-categoria.dto';
@@ -52,9 +47,7 @@ export class CategoriasService {
     });
 
     if (!categoria) {
-      throw new NotFoundException(
-        `La categoría ${id} no existe`,
-      );
+      throw new NotFoundException(`La categoría ${id} no existe`);
     }
 
     return categoria;

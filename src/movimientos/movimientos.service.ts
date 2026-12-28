@@ -1,4 +1,3 @@
-
 import {
   ConflictException,
   Inject,
@@ -22,11 +21,11 @@ import { QueryMovimientoDto } from './dto/query-movimiento.dto';
  */
 @Injectable()
 export class MovimientosService {
- // Inyecta explícitamente el servicio de acceso a PostgreSQL.
-constructor(
-  @Inject(PrismaService)
-  private readonly prisma: PrismaService,
-) {}
+  // Inyecta explícitamente el servicio de acceso a PostgreSQL.
+  constructor(
+    @Inject(PrismaService)
+    private readonly prisma: PrismaService,
+  ) {}
 
   /**
    * Registra un movimiento y actualiza el stock.
@@ -64,9 +63,7 @@ constructor(
           });
 
           if (!producto) {
-            throw new NotFoundException(
-              'Producto no encontrado',
-            );
+            throw new NotFoundException('Producto no encontrado');
           }
 
           throw new ConflictException(
@@ -99,9 +96,7 @@ constructor(
           });
 
           if (!producto) {
-            throw new NotFoundException(
-              'Producto no encontrado',
-            );
+            throw new NotFoundException('Producto no encontrado');
           }
 
           throw new ConflictException(
@@ -166,10 +161,7 @@ constructor(
           take: limit,
 
           // Orden descendente y determinista.
-          orderBy: [
-            { createdAt: 'desc' },
-            { id: 'desc' },
-          ],
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
 
           include: {
             producto: {
@@ -185,8 +177,7 @@ constructor(
         this.prisma.movimiento.count({ where }),
       ],
       {
-        isolationLevel:
-          Prisma.TransactionIsolationLevel.RepeatableRead,
+        isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead,
       },
     );
 
@@ -206,25 +197,22 @@ constructor(
    * Consulta un movimiento específico por su ID.
    */
   async findOne(id: number) {
-    const movimiento =
-      await this.prisma.movimiento.findUnique({
-        where: { id },
-        include: {
-          producto: {
-            select: {
-              id: true,
-              sku: true,
-              nombre: true,
-            },
+    const movimiento = await this.prisma.movimiento.findUnique({
+      where: { id },
+      include: {
+        producto: {
+          select: {
+            id: true,
+            sku: true,
+            nombre: true,
           },
         },
-      });
+      },
+    });
 
     // Devuelve HTTP 404 cuando el movimiento no existe.
     if (!movimiento) {
-      throw new NotFoundException(
-        'Movimiento no encontrado',
-      );
+      throw new NotFoundException('Movimiento no encontrado');
     }
 
     return movimiento;

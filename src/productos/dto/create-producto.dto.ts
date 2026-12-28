@@ -1,4 +1,3 @@
-
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
@@ -31,9 +30,7 @@ export class CreateProductoDto {
 
   // Nombre comercial del producto.
   @ApiProperty({ example: 'Laptop Lenovo V15', maxLength: 120 })
-  @Transform(({ value }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(120)
@@ -62,7 +59,7 @@ export class CreateProductoDto {
   marca?: string | null;
 
   // Precio unitario positivo con máximo dos decimales.
-  @ApiProperty({ example: 450.50, minimum: 0.01 })
+  @ApiProperty({ example: 450.5, minimum: 0.01 })
   @IsNumber({
     maxDecimalPlaces: 2,
     allowNaN: false,
@@ -73,21 +70,21 @@ export class CreateProductoDto {
   precio: number;
 
   // Cantidad mínima de existencias para generar alertas.
-// Este valor será utilizado por Flutter para determinar
-// si un producto está disponible, tiene stock bajo o está agotado.
-@ApiPropertyOptional({
-  example: 5,
-  default: 5,
-  minimum: 0,
-  maximum: 2147483647,
-  type: 'integer',
-  description: 'Cantidad mínima para generar alertas de inventario',
-})
-@ValidateIf((_, value) => value !== undefined)
-@IsInt()
-@Min(0)
-@Max(2147483647)
-stockMinimo?: number;
+  // Este valor será utilizado por Flutter para determinar
+  // si un producto está disponible, tiene stock bajo o está agotado.
+  @ApiPropertyOptional({
+    example: 5,
+    default: 5,
+    minimum: 0,
+    maximum: 2147483647,
+    type: 'integer',
+    description: 'Cantidad mínima para generar alertas de inventario',
+  })
+  @ValidateIf((_, value) => value !== undefined)
+  @IsInt()
+  @Min(0)
+  @Max(2147483647)
+  stockMinimo?: number;
 
   // Estado del producto dentro del inventario.
   @ApiPropertyOptional({ example: true, default: true })

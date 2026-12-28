@@ -24,16 +24,15 @@ describe('HealthService', () => {
     // Simula una consulta exitosa a PostgreSQL.
     prismaMock.$queryRaw.mockResolvedValue([{ result: 1 }]);
 
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          HealthService,
-          {
-            provide: PrismaService,
-            useValue: prismaMock,
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        HealthService,
+        {
+          provide: PrismaService,
+          useValue: prismaMock,
+        },
+      ],
+    }).compile();
 
     service = module.get<HealthService>(HealthService);
   });

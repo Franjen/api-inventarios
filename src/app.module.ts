@@ -9,6 +9,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { CategoriasModule } from './categorias/categorias.module';
 import { ProductosModule } from './productos/productos.module';
 import { MovimientosModule } from './movimientos/movimientos.module';
+import { AuthModule } from './auth/auth.module';
 
 /**
  * Módulo principal de la API de Inventario Tecnológico.
@@ -34,6 +35,8 @@ import { MovimientosModule } from './movimientos/movimientos.module';
     ProductosModule,
 
     MovimientosModule,
+
+    AuthModule,
   ],
 
   controllers: [AppController],

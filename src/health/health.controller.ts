@@ -1,4 +1,5 @@
 import { Controller, Get, Inject } from '@nestjs/common';
+import { Public } from '../auth/decorators/public.decorator';
 import { HealthService } from './health.service';
 
 /**
@@ -11,6 +12,9 @@ export class HealthController {
     @Inject(HealthService)
     private readonly healthService: HealthService,
   ) {}
+
+  @Public()
+  @Get()
 
   /**
    * GET /health

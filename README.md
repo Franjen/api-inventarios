@@ -875,3 +875,95 @@ de pruebas.
 
 La compatibilidad efectiva con la aplicacion Flutter
 sera comprobada durante la integracion de ambos proyectos.
+
+## Tarea 06 — Autenticación y control de acceso por roles
+
+Se implementó un sistema de autenticación mediante JSON Web Tokens (JWT), almacenamiento seguro de contraseñas mediante bcrypt y autorización basada en roles.
+
+### Funcionalidades implementadas
+
+- Modelo Usuario mediante Prisma ORM.
+- Roles ADMIN y BODEGUERO.
+- Registro público exclusivamente con rol BODEGUERO.
+- Creación del administrador inicial mediante variables de entorno.
+- Inicio de sesión con credenciales verificadas.
+- Generación de JWT con tiempo de expiración.
+- Protección global de rutas mediante JwtAuthGuard.
+- Autorización mediante RolesGuard.
+- Decoradores Public, Roles y CurrentUser.
+- Exclusión de contraseñas y hashes de las respuestas HTTP.
+- Autenticación Bearer en Swagger y Bruno.
+
+### Endpoints de autenticación
+
+| Método | Ruta | Acceso |
+|---|---|---|
+| POST | /auth/register | Público |
+| POST | /auth/login | Público |
+| GET | /auth/me | Autenticado |
+| GET | /health | Público |
+
+### Matriz de permisos
+
+| Operación | ADMIN | BODEGUERO |
+|---|---|---|
+| Consultar categorías | Sí | Sí |
+| Crear, actualizar y eliminar categorías | Sí | No |
+| Consultar productos | Sí | Sí |
+| Crear, actualizar y eliminar productos | Sí | No |
+| Consultar movimientos | Sí | Sí |
+| Registrar entradas y salidas | Sí | Sí |
+| Consultar perfil propio | Sí | Sí |
+
+### Variables de entorno
+
+- JWT_SECRET: clave privada utilizada para firmar los tokens.
+- JWT_EXPIRES_IN_SECONDS: duración del token en segundos.
+- ADMIN_EMAIL: correo del administrador inicial.
+- ADMIN_PASSWORD: contraseña del administrador inicial.
+
+Las credenciales reales deben configurarse en el archivo .env, excluido del control de versiones.
+
+### Resultados del testing
+
+| Tipo de prueba | Aprobadas | Fallidas |
+|---|---:|---:|
+| Unitarias | 186 | 0 |
+| E2E | 126 | 0 |
+| Integración real con PostgreSQL | 8 | 0 |
+| Total | 320 | 0 |
+
+### Cobertura de código
+
+| Métrica | Cobertura |
+|---|---:|
+| Sentencias | 76,53 % |
+| Ramas lógicas | 71,75 % |
+| Funciones | 79,01 % |
+| Líneas | 76,95 % |
+
+AuthService, AuthController, JwtAuthGuard y RolesGuard alcanzaron el 100 % de cobertura de líneas.
+
+Las pruebas unitarias y E2E utilizan dependencias simuladas cuando corresponde. Las pruebas de integración comprueban operaciones reales sobre PostgreSQL en Supabase.
+
+### Validaciones adicionales
+
+- Rechazo de solicitudes sin token mediante HTTP 401.
+- Rechazo de operaciones no autorizadas mediante HTTP 403.
+- Rechazo de tokens manipulados.
+- Rechazo de credenciales incorrectas.
+- Rechazo de registros duplicados.
+- Prevención de asignación pública del rol ADMIN.
+- Registro de movimientos autorizado para BODEGUERO.
+- Verificación de rollback y concurrencia.
+- Compilación correcta.
+- Lint sin errores ni advertencias.
+- Seis migraciones aplicadas correctamente.
+
+### Evidencias
+
+Los resultados se encuentran en `docs/evidencias/testing/tarea-06/`.
+
+Para ejecutar las solicitudes protegidas en Bruno, seleccionar el entorno local, configurar la variable secreta adminPassword y ejecutar primero Login ADMIN. El token se almacena temporalmente y se hereda en las solicitudes protegidas.
+
+La siguiente etapa corresponde a seguridad y optimización de la API.

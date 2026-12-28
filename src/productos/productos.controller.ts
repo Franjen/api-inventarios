@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -17,6 +16,7 @@ import {
   ApiOperation,
   ApiResponse,
   ApiParam,
+  ApiBearerAuth,
 } from '@nestjs/swagger';
 
 import { ProductosService } from './productos.service';
@@ -24,11 +24,15 @@ import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
 import { QueryProductoDto } from './dto/query-producto.dto';
 
+import { Roles } from '../auth/decorators/roles.decorator';
+import { Rol } from '../generated/prisma/enums';
+
 /**
  * Controlador REST encargado de exponer
  * las operaciones del inventario de productos tecnológicos.
  */
 @ApiTags('Productos')
+@ApiBearerAuth()
 @Controller('productos')
 export class ProductosController {
   constructor(
@@ -37,6 +41,7 @@ export class ProductosController {
   ) {}
 
   // POST /productos: registra un producto nuevo.
+  @Roles(Rol.ADMIN)
   @Post()
   @ApiOperation({
     summary: 'Registrar un producto tecnológico',
@@ -101,6 +106,7 @@ export class ProductosController {
   }
 
   // PATCH /productos/:id: actualiza los datos de un producto.
+  @Roles(Rol.ADMIN)
   @Patch(':id')
   @ApiOperation({
     summary: 'Actualizar un producto tecnológico',
@@ -134,6 +140,7 @@ export class ProductosController {
   }
 
   // DELETE /productos/:id: elimina un producto.
+  @Roles(Rol.ADMIN)
   @Delete(':id')
   @ApiOperation({
     summary: 'Eliminar un producto tecnológico',

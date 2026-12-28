@@ -1,4 +1,3 @@
-
 import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 
@@ -12,7 +11,7 @@ import {
   vi,
 } from 'vitest';
 
-import request from 'supertest';
+import { peticionAutenticada } from './helpers/auth.helper';
 
 import { AppModule } from '../src/app.module';
 import { configurarApp } from '../src/app.config';
@@ -86,13 +85,12 @@ describe('Movimientos (e2e)', () => {
 
   // Inicializa NestJS con los módulos reales.
   beforeAll(async () => {
-    const moduleFixture: TestingModule =
-      await Test.createTestingModule({
-        imports: [AppModule],
-      })
-        .overrideProvider(PrismaService)
-        .useValue(prismaMock)
-        .compile();
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [AppModule],
+    })
+      .overrideProvider(PrismaService)
+      .useValue(prismaMock)
+      .compile();
 
     app = moduleFixture.createNestApplication();
 
@@ -106,16 +104,13 @@ describe('Movimientos (e2e)', () => {
   beforeEach(() => {
     vi.resetAllMocks();
 
-    prismaMock.$queryRaw.mockResolvedValue([
-      { resultado: 1 },
-    ]);
+    prismaMock.$queryRaw.mockResolvedValue([{ resultado: 1 }]);
 
     // Simula transacciones interactivas y por arreglos.
     prismaMock.$transaction.mockImplementation(
       async (
         operaciones:
-          | ((tx: typeof txMock) => Promise<unknown>)
-          | Promise<unknown>[],
+          ((tx: typeof txMock) => Promise<unknown>) | Promise<unknown>[],
       ) => {
         if (typeof operaciones === 'function') {
           return operaciones(txMock);
@@ -129,13 +124,9 @@ describe('Movimientos (e2e)', () => {
       count: 1,
     });
 
-    txMock.movimiento.create.mockResolvedValue(
-      movimiento,
-    );
+    txMock.movimiento.create.mockResolvedValue(movimiento);
 
-    prismaMock.movimiento.findMany.mockResolvedValue([
-      movimiento,
-    ]);
+    prismaMock.movimiento.findMany.mockResolvedValue([movimiento]);
 
     prismaMock.movimiento.count.mockResolvedValue(1);
   });
@@ -147,7 +138,7 @@ describe('Movimientos (e2e)', () => {
 
   // PRUEBA 1: registra una entrada correctamente.
   it('POST /movimientos - entrada valida (201)', async () => {
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/movimientos')
       .send(entrada)
       .expect(201);
@@ -156,9 +147,7 @@ describe('Movimientos (e2e)', () => {
     expect(respuesta.body.cantidad).toBe(10);
     expect(respuesta.body.producto.stock).toBe(10);
 
-    expect(
-      txMock.producto.updateMany,
-    ).toHaveBeenCalledWith({
+    expect(txMock.producto.updateMany).toHaveBeenCalledWith({
       where: {
         id: 1,
         stock: {
@@ -184,7 +173,7 @@ describe('Movimientos (e2e)', () => {
       },
     });
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/movimientos')
       .send(salida)
       .expect(201);
@@ -192,9 +181,7 @@ describe('Movimientos (e2e)', () => {
     expect(respuesta.body.tipo).toBe('SALIDA');
     expect(respuesta.body.producto.stock).toBe(5);
 
-    expect(
-      txMock.producto.updateMany,
-    ).toHaveBeenCalledWith({
+    expect(txMock.producto.updateMany).toHaveBeenCalledWith({
       where: {
         id: 1,
         stock: {
@@ -211,7 +198,7 @@ describe('Movimientos (e2e)', () => {
 
   // PRUEBA 3: permite movimientos sin motivo.
   it('POST /movimientos - motivo opcional (201)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/movimientos')
       .send({
         productoId: 1,
@@ -220,9 +207,7 @@ describe('Movimientos (e2e)', () => {
       })
       .expect(201);
 
-    expect(
-      txMock.movimiento.create,
-    ).toHaveBeenCalledWith(
+    expect(txMock.movimiento.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
           productoId: 1,
@@ -235,7 +220,7 @@ describe('Movimientos (e2e)', () => {
 
   // PRUEBA 4: normaliza los espacios del motivo.
   it('POST /movimientos - normaliza motivo (201)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/movimientos')
       .send({
         ...entrada,
@@ -243,9 +228,7 @@ describe('Movimientos (e2e)', () => {
       })
       .expect(201);
 
-    expect(
-      txMock.movimiento.create,
-    ).toHaveBeenCalledWith(
+    expect(txMock.movimiento.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
           motivo: 'Ingreso de monitores',
@@ -262,7 +245,7 @@ describe('Movimientos (e2e)', () => {
 
     txMock.producto.findUnique.mockResolvedValue(null);
 
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/movimientos')
       .send({
         ...entrada,
@@ -270,9 +253,7 @@ describe('Movimientos (e2e)', () => {
       })
       .expect(404);
 
-    expect(
-      txMock.movimiento.create,
-    ).not.toHaveBeenCalled();
+    expect(txMock.movimiento.create).not.toHaveBeenCalled();
   });
 
   // PRUEBA 6: producto inexistente en una salida.
@@ -283,7 +264,7 @@ describe('Movimientos (e2e)', () => {
 
     txMock.producto.findUnique.mockResolvedValue(null);
 
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/movimientos')
       .send({
         ...salida,
@@ -291,9 +272,7 @@ describe('Movimientos (e2e)', () => {
       })
       .expect(404);
 
-    expect(
-      txMock.movimiento.create,
-    ).not.toHaveBeenCalled();
+    expect(txMock.movimiento.create).not.toHaveBeenCalled();
   });
 
   // PRUEBA 7: protege el stock disponible.
@@ -306,7 +285,7 @@ describe('Movimientos (e2e)', () => {
       id: 1,
     });
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/movimientos')
       .send(salida)
       .expect(409);
@@ -315,9 +294,7 @@ describe('Movimientos (e2e)', () => {
       'Stock insuficiente para realizar la salida',
     );
 
-    expect(
-      txMock.movimiento.create,
-    ).not.toHaveBeenCalled();
+    expect(txMock.movimiento.create).not.toHaveBeenCalled();
   });
 
   // PRUEBA 8: evita el desbordamiento del stock.
@@ -330,7 +307,7 @@ describe('Movimientos (e2e)', () => {
       id: 1,
     });
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/movimientos')
       .send(entrada)
       .expect(409);
@@ -339,16 +316,14 @@ describe('Movimientos (e2e)', () => {
       'La entrada supera el stock máximo permitido',
     );
 
-    expect(
-      txMock.movimiento.create,
-    ).not.toHaveBeenCalled();
+    expect(txMock.movimiento.create).not.toHaveBeenCalled();
   });
 
   // PRUEBAS 9 A 12: rechaza cantidades inválidas.
   it.each([-5, 0, 2.5, '10'])(
     'POST /movimientos - cantidad invalida %s (400)',
     async (cantidad) => {
-      await request(app.getHttpServer())
+      await peticionAutenticada(app)
         .post('/movimientos')
         .send({
           ...entrada,
@@ -356,15 +331,13 @@ describe('Movimientos (e2e)', () => {
         })
         .expect(400);
 
-      expect(
-        prismaMock.$transaction,
-      ).not.toHaveBeenCalled();
+      expect(prismaMock.$transaction).not.toHaveBeenCalled();
     },
   );
 
   // PRUEBA 13: rechaza tipos no autorizados.
   it('POST /movimientos - tipo invalido (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/movimientos')
       .send({
         ...entrada,
@@ -372,14 +345,12 @@ describe('Movimientos (e2e)', () => {
       })
       .expect(400);
 
-    expect(
-      prismaMock.$transaction,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
   // PRUEBA 14: rechaza identificadores incorrectos.
   it('POST /movimientos - productoId invalido (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/movimientos')
       .send({
         ...entrada,
@@ -387,14 +358,12 @@ describe('Movimientos (e2e)', () => {
       })
       .expect(400);
 
-    expect(
-      prismaMock.$transaction,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
   // PRUEBA 15: protege los campos no autorizados.
   it('POST /movimientos - campo stock prohibido (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/movimientos')
       .send({
         ...entrada,
@@ -402,26 +371,19 @@ describe('Movimientos (e2e)', () => {
       })
       .expect(400);
 
-    expect(
-      prismaMock.$transaction,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
   // PRUEBA 16: verifica los campos obligatorios.
   it('POST /movimientos - cuerpo vacio (400)', async () => {
-    await request(app.getHttpServer())
-      .post('/movimientos')
-      .send({})
-      .expect(400);
+    await peticionAutenticada(app).post('/movimientos').send({}).expect(400);
 
-    expect(
-      prismaMock.$transaction,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
   // PRUEBA 17: verifica la longitud del motivo.
   it('POST /movimientos - motivo demasiado largo (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/movimientos')
       .send({
         ...entrada,
@@ -429,14 +391,12 @@ describe('Movimientos (e2e)', () => {
       })
       .expect(400);
 
-    expect(
-      prismaMock.$transaction,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
   // PRUEBA 18: listado paginado predeterminado.
   it('GET /movimientos - listado (200)', async () => {
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/movimientos')
       .expect(200);
 
@@ -454,7 +414,7 @@ describe('Movimientos (e2e)', () => {
   it('GET /movimientos - paginacion (200)', async () => {
     prismaMock.movimiento.count.mockResolvedValue(5);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/movimientos?page=2&limit=2')
       .expect(200);
 
@@ -465,9 +425,7 @@ describe('Movimientos (e2e)', () => {
       totalPages: 3,
     });
 
-    expect(
-      prismaMock.movimiento.findMany,
-    ).toHaveBeenCalledWith(
+    expect(prismaMock.movimiento.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         skip: 2,
         take: 2,
@@ -477,13 +435,9 @@ describe('Movimientos (e2e)', () => {
 
   // PRUEBA 20: comprueba el filtro por producto.
   it('GET /movimientos - filtro por producto (200)', async () => {
-    await request(app.getHttpServer())
-      .get('/movimientos?productoId=1')
-      .expect(200);
+    await peticionAutenticada(app).get('/movimientos?productoId=1').expect(200);
 
-    expect(
-      prismaMock.movimiento.findMany,
-    ).toHaveBeenCalledWith(
+    expect(prismaMock.movimiento.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
           productoId: 1,
@@ -494,13 +448,9 @@ describe('Movimientos (e2e)', () => {
 
   // PRUEBA 21: comprueba el filtro por tipo.
   it('GET /movimientos - filtro por tipo (200)', async () => {
-    await request(app.getHttpServer())
-      .get('/movimientos?tipo=ENTRADA')
-      .expect(200);
+    await peticionAutenticada(app).get('/movimientos?tipo=ENTRADA').expect(200);
 
-    expect(
-      prismaMock.movimiento.findMany,
-    ).toHaveBeenCalledWith(
+    expect(prismaMock.movimiento.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
           tipo: TipoMovimiento.ENTRADA,
@@ -511,7 +461,7 @@ describe('Movimientos (e2e)', () => {
 
   // PRUEBA 22: combina los filtros disponibles.
   it('GET /movimientos - filtros combinados (200)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .get('/movimientos?productoId=1&tipo=ENTRADA')
       .expect(200);
 
@@ -520,46 +470,32 @@ describe('Movimientos (e2e)', () => {
       tipo: TipoMovimiento.ENTRADA,
     };
 
-    expect(
-      prismaMock.movimiento.findMany,
-    ).toHaveBeenCalledWith(
+    expect(prismaMock.movimiento.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ where }),
     );
 
-    expect(
-      prismaMock.movimiento.count,
-    ).toHaveBeenCalledWith({ where });
+    expect(prismaMock.movimiento.count).toHaveBeenCalledWith({ where });
   });
 
   // PRUEBA 23: protege el límite de paginación.
   it('GET /movimientos - limite mayor a 100 (400)', async () => {
-    await request(app.getHttpServer())
-      .get('/movimientos?limit=101')
-      .expect(400);
+    await peticionAutenticada(app).get('/movimientos?limit=101').expect(400);
 
-    expect(
-      prismaMock.movimiento.findMany,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.movimiento.findMany).not.toHaveBeenCalled();
   });
 
   // PRUEBA 24: rechaza filtros inválidos.
   it('GET /movimientos - tipo invalido (400)', async () => {
-    await request(app.getHttpServer())
-      .get('/movimientos?tipo=COMPRA')
-      .expect(400);
+    await peticionAutenticada(app).get('/movimientos?tipo=COMPRA').expect(400);
 
-    expect(
-      prismaMock.movimiento.findMany,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.movimiento.findMany).not.toHaveBeenCalled();
   });
 
   // PRUEBA 25: consulta un movimiento existente.
   it('GET /movimientos/1 - consulta por ID (200)', async () => {
-    prismaMock.movimiento.findUnique.mockResolvedValue(
-      movimiento,
-    );
+    prismaMock.movimiento.findUnique.mockResolvedValue(movimiento);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/movimientos/1')
       .expect(200);
 
@@ -569,49 +505,35 @@ describe('Movimientos (e2e)', () => {
 
   // PRUEBA 26: consulta un movimiento inexistente.
   it('GET /movimientos/999 - no encontrado (404)', async () => {
-    prismaMock.movimiento.findUnique.mockResolvedValue(
-      null,
-    );
+    prismaMock.movimiento.findUnique.mockResolvedValue(null);
 
-    await request(app.getHttpServer())
-      .get('/movimientos/999')
-      .expect(404);
+    await peticionAutenticada(app).get('/movimientos/999').expect(404);
   });
 
   // PRUEBA 27: verifica el funcionamiento de ParseIntPipe.
   it('GET /movimientos/abc - ID invalido (400)', async () => {
-    await request(app.getHttpServer())
-      .get('/movimientos/abc')
-      .expect(400);
+    await peticionAutenticada(app).get('/movimientos/abc').expect(400);
 
-    expect(
-      prismaMock.movimiento.findUnique,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.movimiento.findUnique).not.toHaveBeenCalled();
   });
 
   // PRUEBA 28: protege el historial de modificaciones.
   it('PATCH /movimientos/1 - ruta no disponible (404)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .patch('/movimientos/1')
       .send({
         cantidad: 100,
       })
       .expect(404);
 
-    expect(
-      prismaMock.$transaction,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
   // PRUEBA 29: protege el historial de eliminaciones.
   it('DELETE /movimientos/1 - ruta no disponible (404)', async () => {
-    await request(app.getHttpServer())
-      .delete('/movimientos/1')
-      .expect(404);
+    await peticionAutenticada(app).delete('/movimientos/1').expect(404);
 
-    expect(
-      prismaMock.$transaction,
-    ).not.toHaveBeenCalled();
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
   // PRUEBA 30: maneja errores transaccionales de Prisma.
@@ -629,7 +551,7 @@ describe('Movimientos (e2e)', () => {
       ),
     );
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/movimientos')
       .send(entrada)
       .expect(503);
@@ -643,8 +565,6 @@ describe('Movimientos (e2e)', () => {
     // Comprueba que no se exponen detalles internos.
     expect(respuesta.body.message).not.toContain('P2028');
 
-    expect(respuesta.body.message).not.toContain(
-      'Transaction expired',
-    );
+    expect(respuesta.body.message).not.toContain('Transaction expired');
   });
 });

@@ -1,8 +1,4 @@
-
-import {
-  INestApplication,
-  ValidationPipe,
-} from '@nestjs/common';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 
 import { PrismaExceptionFilter } from './prisma-exception/prisma-exception.filter';
 

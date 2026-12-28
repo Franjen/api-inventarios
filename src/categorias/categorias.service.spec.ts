@@ -1,4 +1,3 @@
-
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException } from '@nestjs/common';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -39,20 +38,17 @@ describe('CategoriasService', () => {
   beforeEach(async () => {
     vi.resetAllMocks();
 
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          CategoriasService,
-          {
-            provide: PrismaService,
-            useValue: prismaMock,
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        CategoriasService,
+        {
+          provide: PrismaService,
+          useValue: prismaMock,
+        },
+      ],
+    }).compile();
 
-    service = module.get<CategoriasService>(
-      CategoriasService,
-    );
+    service = module.get<CategoriasService>(CategoriasService);
   });
 
   // Verifica que el servicio pueda inicializarse.
@@ -79,9 +75,7 @@ describe('CategoriasService', () => {
 
   // Verifica el listado ordenado por nombre.
   it('debe listar las categorías alfabéticamente', async () => {
-    prismaMock.categoria.findMany.mockResolvedValue([
-      categoria,
-    ]);
+    prismaMock.categoria.findMany.mockResolvedValue([categoria]);
 
     const resultado = await service.findAll();
 
@@ -100,15 +94,11 @@ describe('CategoriasService', () => {
 
   // Verifica la búsqueda por identificador.
   it('debe encontrar una categoría por ID', async () => {
-    prismaMock.categoria.findUnique.mockResolvedValue(
-      categoria,
-    );
+    prismaMock.categoria.findUnique.mockResolvedValue(categoria);
 
     expect(await service.findOne(1)).toEqual(categoria);
 
-    expect(
-      prismaMock.categoria.findUnique,
-    ).toHaveBeenCalledWith({
+    expect(prismaMock.categoria.findUnique).toHaveBeenCalledWith({
       where: { id: 1 },
     });
   });
@@ -117,9 +107,7 @@ describe('CategoriasService', () => {
   it('debe lanzar NotFoundException si no existe', async () => {
     prismaMock.categoria.findUnique.mockResolvedValue(null);
 
-    await expect(service.findOne(999)).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(service.findOne(999)).rejects.toThrow(NotFoundException);
   });
 
   // Verifica la actualización parcial de una categoría.

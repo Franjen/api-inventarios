@@ -26,18 +26,11 @@ export class PrismaService
     config: ConfigService,
   ) {
     // Obtiene la cadena de conexión desde las variables de entorno.
-    const databaseUrl = new URL(
-      config.getOrThrow<string>('DATABASE_URL'),
-    );
+    const databaseUrl = new URL(config.getOrThrow<string>('DATABASE_URL'));
 
     // Evita que los parámetros SSL de la URL
     // sobrescriban la configuración explícita del certificado.
-    for (const parametro of [
-      'sslmode',
-      'sslcert',
-      'sslkey',
-      'sslrootcert',
-    ]) {
+    for (const parametro of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert']) {
       databaseUrl.searchParams.delete(parametro);
     }
 
@@ -49,10 +42,7 @@ export class PrismaService
     );
 
     // Lee el certificado público de la autoridad certificadora.
-    const certificate = readFileSync(
-      certificatePath,
-      'utf8',
-    );
+    const certificate = readFileSync(certificatePath, 'utf8');
 
     // Configura una conexión cifrada y validada.
     const adapter = new PrismaPg({
@@ -66,17 +56,17 @@ export class PrismaService
 
     // Inicializa Prisma Client con el adaptador PostgreSQL.
     // Inicializa Prisma con tiempos de espera adecuados
-// para las transacciones concurrentes en Supabase.
-super({
-  adapter,
-  transactionOptions: {
-    // Tiempo máximo para obtener una transacción.
-    maxWait: 10000,
+    // para las transacciones concurrentes en Supabase.
+    super({
+      adapter,
+      transactionOptions: {
+        // Tiempo máximo para obtener una transacción.
+        maxWait: 10000,
 
-    // Tiempo máximo de ejecución de la transacción.
-    timeout: 20000,
-  },
-});
+        // Tiempo máximo de ejecución de la transacción.
+        timeout: 20000,
+      },
+    });
   }
 
   /**

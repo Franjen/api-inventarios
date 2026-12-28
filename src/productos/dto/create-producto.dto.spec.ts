@@ -21,9 +21,7 @@ describe('Producto DTO - Compatibilidad Flutter', () => {
    * Convierte los datos recibidos en una instancia del DTO
    * y ejecuta las mismas validaciones utilizadas por la API.
    */
-  async function validarCreacion(
-    datos: Record<string, unknown>,
-  ) {
+  async function validarCreacion(datos: Record<string, unknown>) {
     const dto = plainToInstance(CreateProductoDto, datos);
 
     return validate(dto, {
@@ -53,15 +51,7 @@ describe('Producto DTO - Compatibilidad Flutter', () => {
   );
 
   // Rechaza valores incompatibles con el modelo PostgreSQL.
-  it.each([
-    -1,
-    -10,
-    2.5,
-    '5',
-    null,
-    true,
-    2147483648,
-  ])(
+  it.each([-1, -10, 2.5, '5', null, true, 2147483648])(
     'rechaza stock minimo invalido: %s',
     async (stockMinimo) => {
       const errores = await validarCreacion({
@@ -69,11 +59,9 @@ describe('Producto DTO - Compatibilidad Flutter', () => {
         stockMinimo,
       });
 
-      expect(
-        errores.some(
-          (error) => error.property === 'stockMinimo',
-        ),
-      ).toBe(true);
+      expect(errores.some((error) => error.property === 'stockMinimo')).toBe(
+        true,
+      );
     },
   );
 
@@ -84,11 +72,7 @@ describe('Producto DTO - Compatibilidad Flutter', () => {
       stock: 100,
     });
 
-    expect(
-      errores.some(
-        (error) => error.property === 'stock',
-      ),
-    ).toBe(true);
+    expect(errores.some((error) => error.property === 'stock')).toBe(true);
   });
 
   // Permite actualizar solamente el umbral de alerta.
@@ -116,11 +100,9 @@ describe('Producto DTO - Compatibilidad Flutter', () => {
       forbidNonWhitelisted: true,
     });
 
-    expect(
-      errores.some(
-        (error) => error.property === 'stockMinimo',
-      ),
-    ).toBe(true);
+    expect(errores.some((error) => error.property === 'stockMinimo')).toBe(
+      true,
+    );
   });
 
   // Impide modificar existencias mediante PATCH.
@@ -134,10 +116,6 @@ describe('Producto DTO - Compatibilidad Flutter', () => {
       forbidNonWhitelisted: true,
     });
 
-    expect(
-      errores.some(
-        (error) => error.property === 'stock',
-      ),
-    ).toBe(true);
+    expect(errores.some((error) => error.property === 'stock')).toBe(true);
   });
 });

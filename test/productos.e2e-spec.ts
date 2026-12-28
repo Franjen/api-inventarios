@@ -1,4 +1,3 @@
-
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import {
@@ -11,7 +10,7 @@ import {
   vi,
 } from 'vitest';
 
-import request from 'supertest';
+import { peticionAutenticada } from './helpers/auth.helper';
 
 import { AppModule } from '../src/app.module';
 import { configurarApp } from '../src/app.config';
@@ -35,7 +34,7 @@ describe('ProductosController (e2e)', () => {
     sku: 'LAP-001',
     nombre: 'Laptop Lenovo V15',
     marca: 'Lenovo',
-    precio: 450.50,
+    precio: 450.5,
     categoriaId: 1,
   };
 
@@ -43,11 +42,11 @@ describe('ProductosController (e2e)', () => {
   const producto = {
     id: 1,
     ...dto,
-    precio: new Prisma.Decimal(450.50),
+    precio: new Prisma.Decimal(450.5),
     descripcion: null,
     stock: 0,
-stockMinimo: 5,
-activo: true,
+    stockMinimo: 5,
+    activo: true,
     createdAt: new Date('2026-12-24T00:00:00.000Z'),
     updatedAt: new Date('2026-12-24T00:00:00.000Z'),
     categoria: {
@@ -91,13 +90,12 @@ activo: true,
 
   // Inicializa la aplicación antes de ejecutar las pruebas.
   beforeAll(async () => {
-    const moduleFixture: TestingModule =
-      await Test.createTestingModule({
-        imports: [AppModule],
-      })
-        .overrideProvider(PrismaService)
-        .useValue(prismaMock)
-        .compile();
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [AppModule],
+    })
+      .overrideProvider(PrismaService)
+      .useValue(prismaMock)
+      .compile();
 
     app = moduleFixture.createNestApplication();
 
@@ -111,13 +109,10 @@ activo: true,
   beforeEach(() => {
     vi.resetAllMocks();
 
-    prismaMock.$queryRaw.mockResolvedValue([
-      { resultado: 1 },
-    ]);
+    prismaMock.$queryRaw.mockResolvedValue([{ resultado: 1 }]);
 
     prismaMock.$transaction.mockImplementation(
-      (operaciones: Promise<unknown>[]) =>
-        Promise.all(operaciones),
+      (operaciones: Promise<unknown>[]) => Promise.all(operaciones),
     );
   });
 
@@ -130,7 +125,7 @@ activo: true,
   it('POST /productos - debe crear un producto (201)', async () => {
     prismaMock.producto.create.mockResolvedValue(producto);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/productos')
       .send(dto)
       .expect(201);
@@ -154,7 +149,7 @@ activo: true,
     prismaMock.producto.findMany.mockResolvedValue([producto]);
     prismaMock.producto.count.mockResolvedValue(1);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/productos')
       .expect(200);
 
@@ -173,7 +168,7 @@ activo: true,
     prismaMock.producto.findMany.mockResolvedValue([producto]);
     prismaMock.producto.count.mockResolvedValue(5);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/productos?page=2&limit=2')
       .expect(200);
 
@@ -194,9 +189,7 @@ activo: true,
     prismaMock.producto.findMany.mockResolvedValue([producto]);
     prismaMock.producto.count.mockResolvedValue(1);
 
-    await request(app.getHttpServer())
-      .get('/productos?search=lenovo')
-      .expect(200);
+    await peticionAutenticada(app).get('/productos?search=lenovo').expect(200);
 
     expect(prismaMock.producto.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -231,9 +224,7 @@ activo: true,
     prismaMock.producto.findMany.mockResolvedValue([producto]);
     prismaMock.producto.count.mockResolvedValue(1);
 
-    await request(app.getHttpServer())
-      .get('/productos?categoriaId=1')
-      .expect(200);
+    await peticionAutenticada(app).get('/productos?categoriaId=1').expect(200);
 
     expect(prismaMock.producto.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -249,9 +240,7 @@ activo: true,
     prismaMock.producto.findMany.mockResolvedValue([]);
     prismaMock.producto.count.mockResolvedValue(0);
 
-    await request(app.getHttpServer())
-      .get('/productos?activo=false')
-      .expect(200);
+    await peticionAutenticada(app).get('/productos?activo=false').expect(200);
 
     expect(prismaMock.producto.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -267,7 +256,7 @@ activo: true,
     prismaMock.producto.findMany.mockResolvedValue([producto]);
     prismaMock.producto.count.mockResolvedValue(1);
 
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .get('/productos?categoriaId=1&activo=true')
       .expect(200);
 
@@ -285,7 +274,7 @@ activo: true,
   it('GET /productos/1 - debe consultar un producto (200)', async () => {
     prismaMock.producto.findUnique.mockResolvedValue(producto);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/productos/1')
       .expect(200);
 
@@ -301,7 +290,7 @@ activo: true,
       activo: false,
     });
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .patch('/productos/1')
       .send({
         precio: 500,
@@ -317,9 +306,7 @@ activo: true,
   it('DELETE /productos/1 - debe eliminar un producto (200)', async () => {
     prismaMock.producto.delete.mockResolvedValue(producto);
 
-    await request(app.getHttpServer())
-      .delete('/productos/1')
-      .expect(200);
+    await peticionAutenticada(app).delete('/productos/1').expect(200);
 
     expect(prismaMock.producto.delete).toHaveBeenCalledWith({
       where: { id: 1 },
@@ -328,23 +315,16 @@ activo: true,
 
   // PRUEBA 11: rechazo de SKU duplicado.
   it('POST /productos - debe rechazar SKU duplicado (409)', async () => {
-    prismaMock.producto.create.mockRejectedValue(
-      errorPrisma('P2002'),
-    );
+    prismaMock.producto.create.mockRejectedValue(errorPrisma('P2002'));
 
-    await request(app.getHttpServer())
-      .post('/productos')
-      .send(dto)
-      .expect(409);
+    await peticionAutenticada(app).post('/productos').send(dto).expect(409);
   });
 
   // PRUEBA 12: rechazo de categoría inexistente.
   it('POST /productos - debe rechazar categoria inexistente (409)', async () => {
-    prismaMock.producto.create.mockRejectedValue(
-      errorPrisma('P2003'),
-    );
+    prismaMock.producto.create.mockRejectedValue(errorPrisma('P2003'));
 
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/productos')
       .send({
         ...dto,
@@ -355,7 +335,7 @@ activo: true,
 
   // PRUEBA 13: rechazo de precios negativos.
   it('POST /productos - debe rechazar precio negativo (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/productos')
       .send({
         ...dto,
@@ -368,7 +348,7 @@ activo: true,
 
   // PRUEBA 14: rechazo de más de dos decimales.
   it('POST /productos - debe rechazar precio con tres decimales (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/productos')
       .send({
         ...dto,
@@ -381,7 +361,7 @@ activo: true,
 
   // PRUEBA 15: protege el stock durante la creación.
   it('POST /productos - debe rechazar stock directo (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/productos')
       .send({
         ...dto,
@@ -394,7 +374,7 @@ activo: true,
 
   // PRUEBA 16: protege el stock durante la actualización.
   it('PATCH /productos/1 - debe rechazar cambio directo de stock (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .patch('/productos/1')
       .send({
         stock: 500,
@@ -406,50 +386,38 @@ activo: true,
 
   // PRUEBA 17: límite máximo de paginación.
   it('GET /productos - debe rechazar limit mayor a 100 (400)', async () => {
-    await request(app.getHttpServer())
-      .get('/productos?limit=101')
-      .expect(400);
+    await peticionAutenticada(app).get('/productos?limit=101').expect(400);
 
     expect(prismaMock.producto.findMany).not.toHaveBeenCalled();
   });
 
   // PRUEBA 18: rechazo de página inválida.
   it('GET /productos - debe rechazar page igual a cero (400)', async () => {
-    await request(app.getHttpServer())
-      .get('/productos?page=0')
-      .expect(400);
+    await peticionAutenticada(app).get('/productos?page=0').expect(400);
   });
 
   // PRUEBA 19: rechazo de filtro booleano inválido.
   it('GET /productos - debe rechazar activo invalido (400)', async () => {
-    await request(app.getHttpServer())
-      .get('/productos?activo=abc')
-      .expect(400);
+    await peticionAutenticada(app).get('/productos?activo=abc').expect(400);
   });
 
   // PRUEBA 20: validación del identificador.
   it('GET /productos/abc - debe rechazar ID invalido (400)', async () => {
-    await request(app.getHttpServer())
-      .get('/productos/abc')
-      .expect(400);
+    await peticionAutenticada(app).get('/productos/abc').expect(400);
   });
 
   // PRUEBA 21: consulta de producto inexistente.
   it('GET /productos/999 - debe responder no encontrado (404)', async () => {
     prismaMock.producto.findUnique.mockResolvedValue(null);
 
-    await request(app.getHttpServer())
-      .get('/productos/999')
-      .expect(404);
+    await peticionAutenticada(app).get('/productos/999').expect(404);
   });
 
   // PRUEBA 22: actualización de producto inexistente.
   it('PATCH /productos/999 - debe responder no encontrado (404)', async () => {
-    prismaMock.producto.update.mockRejectedValue(
-      errorPrisma('P2025'),
-    );
+    prismaMock.producto.update.mockRejectedValue(errorPrisma('P2025'));
 
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .patch('/productos/999')
       .send({
         precio: 100,
@@ -459,29 +427,21 @@ activo: true,
 
   // PRUEBA 23: eliminación de producto inexistente.
   it('DELETE /productos/999 - debe responder no encontrado (404)', async () => {
-    prismaMock.producto.delete.mockRejectedValue(
-      errorPrisma('P2025'),
-    );
+    prismaMock.producto.delete.mockRejectedValue(errorPrisma('P2025'));
 
-    await request(app.getHttpServer())
-      .delete('/productos/999')
-      .expect(404);
+    await peticionAutenticada(app).delete('/productos/999').expect(404);
   });
 
   // PRUEBA 24: protección de categorías relacionadas.
   it('DELETE /categorias/1 - debe proteger categorias relacionadas (409)', async () => {
-    prismaMock.categoria.delete.mockRejectedValue(
-      errorPrisma('P2003'),
-    );
+    prismaMock.categoria.delete.mockRejectedValue(errorPrisma('P2003'));
 
-    await request(app.getHttpServer())
-      .delete('/categorias/1')
-      .expect(409);
+    await peticionAutenticada(app).delete('/categorias/1').expect(409);
   });
 
   // PRUEBA 25: rechazo de nombres vacíos.
   it('POST /productos - debe rechazar nombre vacio (400)', async () => {
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/productos')
       .send({
         ...dto,
@@ -496,7 +456,7 @@ activo: true,
   it('POST /productos - debe normalizar el SKU (201)', async () => {
     prismaMock.producto.create.mockResolvedValue(producto);
 
-    await request(app.getHttpServer())
+    await peticionAutenticada(app)
       .post('/productos')
       .send({
         ...dto,
@@ -512,7 +472,7 @@ activo: true,
         }),
       }),
     );
-  });  // PRUEBA 27: manejo controlado de errores transaccionales.
+  }); // PRUEBA 27: manejo controlado de errores transaccionales.
   it('GET /productos - debe manejar el error P2028 (503)', async () => {
     // Simula un fallo en la transacción de Prisma.
     prismaMock.producto.findMany.mockResolvedValue([]);
@@ -532,7 +492,7 @@ activo: true,
     );
 
     // Comprueba que la API responde de forma controlada.
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/productos')
       .expect(503);
 
@@ -546,11 +506,11 @@ activo: true,
     expect(respuesta.body.message).not.toContain('P2028');
     expect(respuesta.body.message).not.toContain('Transaction expired');
   });
-    // PRUEBA 28: verifica el contrato de respuesta predeterminado.
+  // PRUEBA 28: verifica el contrato de respuesta predeterminado.
   it('POST /productos - debe devolver stock minimo predeterminado (201)', async () => {
     prismaMock.producto.create.mockResolvedValue(producto);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/productos')
       .send(dto)
       .expect(201);
@@ -566,7 +526,7 @@ activo: true,
       stockMinimo: 10,
     });
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/productos')
       .send({
         ...dto,
@@ -594,7 +554,7 @@ activo: true,
       stockMinimo: 0,
     });
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .post('/productos')
       .send({
         ...dto,
@@ -606,17 +566,10 @@ activo: true,
   });
 
   // PRUEBAS 31 A 36: rechaza valores incompatibles.
-  it.each([
-    -1,
-    2.5,
-    '5',
-    null,
-    true,
-    2147483648,
-  ])(
+  it.each([-1, 2.5, '5', null, true, 2147483648])(
     'POST /productos - debe rechazar stock minimo invalido %s (400)',
     async (stockMinimo) => {
-      await request(app.getHttpServer())
+      await peticionAutenticada(app)
         .post('/productos')
         .send({
           ...dto,
@@ -624,9 +577,7 @@ activo: true,
         })
         .expect(400);
 
-      expect(
-        prismaMock.producto.create,
-      ).not.toHaveBeenCalled();
+      expect(prismaMock.producto.create).not.toHaveBeenCalled();
     },
   );
 
@@ -638,7 +589,7 @@ activo: true,
       stockMinimo: 15,
     });
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .patch('/productos/1')
       .send({
         stockMinimo: 15,
@@ -659,38 +610,27 @@ activo: true,
   });
 
   // PRUEBAS 38 A 43: protege la actualización del umbral.
-  it.each([
-    -1,
-    2.5,
-    '5',
-    null,
-    true,
-    2147483648,
-  ])(
+  it.each([-1, 2.5, '5', null, true, 2147483648])(
     'PATCH /productos/1 - debe rechazar stock minimo invalido %s (400)',
     async (stockMinimo) => {
-      await request(app.getHttpServer())
+      await peticionAutenticada(app)
         .patch('/productos/1')
         .send({
           stockMinimo,
         })
         .expect(400);
 
-      expect(
-        prismaMock.producto.update,
-      ).not.toHaveBeenCalled();
+      expect(prismaMock.producto.update).not.toHaveBeenCalled();
     },
   );
 
   // PRUEBA 44: verifica los datos que recibirá Flutter.
   it('GET /productos - debe incluir stock y stock minimo (200)', async () => {
-    prismaMock.producto.findMany.mockResolvedValue([
-      producto,
-    ]);
+    prismaMock.producto.findMany.mockResolvedValue([producto]);
 
     prismaMock.producto.count.mockResolvedValue(1);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/productos')
       .expect(200);
 
@@ -704,7 +644,7 @@ activo: true,
   it('GET /productos/1 - debe incluir stock minimo (200)', async () => {
     prismaMock.producto.findUnique.mockResolvedValue(producto);
 
-    const respuesta = await request(app.getHttpServer())
+    const respuesta = await peticionAutenticada(app)
       .get('/productos/1')
       .expect(200);
 

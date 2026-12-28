@@ -1,4 +1,3 @@
-
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
@@ -26,6 +25,7 @@ async function bootstrap() {
       'API para gestionar categorías, productos, movimientos y usuarios del inventario tecnológico',
     )
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
 
   // Publica la documentación interactiva en /docs.
