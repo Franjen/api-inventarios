@@ -1,0 +1,15 @@
+HTTP/1.1 403 Forbidden
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Content-Length: 84
+ETag: W/"54-LS21bHSim50HsA3yT44wNQZDt9k"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 03:41:24 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"statusCode":403,"message":"Origen de solicitud no autorizado","error":"Forbidden"}

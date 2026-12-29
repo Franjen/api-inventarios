@@ -18,6 +18,7 @@ import {
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { Throttle } from '@nestjs/throttler';
 
 import { Public } from './decorators/public.decorator';
 import { CurrentUser } from './decorators/current-user.decorator';
@@ -38,7 +39,13 @@ export class AuthController {
    * Registro público de usuarios BODEGUERO.
    */
   @Public()
+  // Limita los registros para prevenir la creación masiva de cuentas.
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   @Post('register')
+  @ApiResponse({
+    status: 429,
+    description: 'Demasiadas solicitudes de registro',
+  })
   @ApiOperation({ summary: 'Registrar un usuario' })
   @ApiResponse({ status: 201, description: 'Usuario registrado' })
   @ApiResponse({ status: 400, description: 'Datos inválidos' })
@@ -51,7 +58,13 @@ export class AuthController {
    * Inicio de sesión y generación del token JWT.
    */
   @Public()
+  // Limita los intentos de inicio de sesión.
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   @Post('login')
+  @ApiResponse({
+    status: 429,
+    description: 'Demasiados intentos de inicio de sesión',
+  })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Iniciar sesión' })
   @ApiResponse({ status: 200, description: 'Autenticación correcta' })

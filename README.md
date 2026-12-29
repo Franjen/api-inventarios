@@ -967,3 +967,106 @@ Los resultados se encuentran en `docs/evidencias/testing/tarea-06/`.
 Para ejecutar las solicitudes protegidas en Bruno, seleccionar el entorno local, configurar la variable secreta adminPassword y ejecutar primero Login ADMIN. El token se almacena temporalmente y se hereda en las solicitudes protegidas.
 
 La siguiente etapa corresponde a seguridad y optimización de la API.
+
+## Tarea 07 — Seguridad y optimización
+
+### Seguridad implementada
+
+- Cabeceras HTTP de seguridad mediante `useSecurityHeaders`.
+- Protección CSRF mediante `enableCsrfProtection`.
+- Configuración de orígenes autorizados mediante `CORS_ORIGIN`.
+- Configuración de proxy inverso mediante `TRUST_PROXY`.
+- Compresión de respuestas HTTP mediante gzip.
+- Rate limiting global de 100 solicitudes por minuto.
+- Límite de 5 solicitudes por minuto para cada endpoint de inicio de sesión y registro.
+- Respuesta HTTP 429 al superar el límite permitido.
+- Protección de endpoints mediante JWT y roles.
+- Row Level Security (RLS) en las cuatro tablas del inventario y en `_prisma_migrations`.
+- Consultas parametrizadas mediante Prisma ORM.
+
+### Experimentos de optimización
+
+#### Índices en PostgreSQL
+
+| Indicador | Sin índice | Con índice |
+|---|---:|---:|
+| Tipo de búsqueda | Seq Scan | Index Scan |
+| Planificación | 0.097 ms | 0.122 ms |
+| Ejecución | 23.116 ms | 0.048 ms |
+| Registros encontrados | 1 | 1 |
+
+La reducción observada del tiempo de ejecución fue del 99.79 %. El experimento se realizó utilizando datos temporales y se revirtieron los cambios mediante ROLLBACK.
+
+#### Problema N+1
+
+| Indicador | Sin optimización | Con include |
+|---|---:|---:|
+| Productos consultados | 5 | 5 |
+| Consultas SELECT | 6 | 2 |
+| Tiempo | 2802.85 ms | 409.95 ms |
+
+La utilización de include de Prisma permitió reducir el número de consultas en un 66.67 % y el tiempo observado en un 85.37 %.
+
+Los tiempos corresponden a las ejecuciones experimentales y pueden variar según las condiciones de la base de datos y la conexión.
+
+#### Prevención de inyección SQL
+
+La consulta insegura del experimento devolvió tres registros, mientras que la consulta parametrizada devolvió cero registros.
+
+El resultado demuestra la importancia de separar los parámetros proporcionados por el usuario de las instrucciones SQL.
+
+Los cambios temporales del experimento fueron revertidos.
+
+### Pruebas y evidencias
+
+| Tipo de prueba | Aprobadas | Fallidas |
+|---|---:|---:|
+| Unitarias | 186 | 0 |
+| E2E | 138 | 0 |
+| Integración real PostgreSQL | 8 | 0 |
+| Total | 332 | 0 |
+
+Las pruebas E2E incluyen 12 casos específicos de seguridad.
+
+La integración real comprobó entradas, salidas, stock insuficiente, rollback, concurrencia, restricciones de PostgreSQL y permisos del rol BODEGUERO.
+
+En la prueba de concurrencia se realizaron seis solicitudes simultáneas, obteniendo cinco respuestas exitosas y una rechazada por stock insuficiente. El stock final fue cero.
+
+### Cobertura
+
+| Indicador | Cobertura |
+|---|---:|
+| Instrucciones unitarias globales | 68.51 % |
+| Ramas condicionales unitarias | 65.49 % |
+| Funciones unitarias | 74.41 % |
+| Líneas unitarias | 68.77 % |
+| Cabeceras de seguridad mediante E2E | 100 % |
+| Protección CSRF mediante E2E | 100 % |
+| Líneas de configuración de aplicación mediante E2E | 100 % |
+| Ramas condicionales de configuración mediante E2E | 50 % |
+
+### Comprobaciones adicionales
+
+- Lint: cero errores y cero advertencias.
+- Compilación: exitosa.
+- Compresión HTTP: verificada mediante Content-Encoding gzip.
+- Rate limiting: cinco respuestas HTTP 401 y bloqueo HTTP 429 desde el sexto intento de inicio de sesión.
+- Health check: API operativa y conexión a PostgreSQL disponible.
+- Limpieza de tablas experimentales: verificada.
+- Scripts experimentales temporales: eliminados.
+
+### Auditoría de dependencias
+
+La auditoría de npm identificó cuatro vulnerabilidades de severidad alta relacionadas con dependencias transitivas de Prisma, incluyendo effect y mysql2.
+
+No se aplicó npm audit fix --force porque la actualización propuesta introduce una versión mayor de Prisma con cambios incompatibles.
+
+El proyecto utiliza PostgreSQL mediante PrismaPg. Las vulnerabilidades permanecen documentadas y deberán reevaluarse antes del despliegue definitivo.
+
+### Evidencias
+
+Las evidencias de ejecución, seguridad, optimización, cobertura, auditoría y testing se encuentran en:
+
+`docs/evidencias/testing/tarea-07/`
+
+Las pruebas de integración se habilitan explícitamente mediante la variable RUN_DB_INTEGRATION=true para evitar ejecuciones accidentales contra la base de datos real.

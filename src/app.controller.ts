@@ -2,7 +2,6 @@ import { Controller, Get } from '@nestjs/common';
 import { ApiBearerAuth, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import { AppService } from './app.service';
 
-
 // Documenta que la ruta requiere autenticación JWT.
 @ApiBearerAuth()
 @ApiUnauthorizedResponse({
