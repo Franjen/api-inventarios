@@ -1,0 +1,80 @@
+
+> api-inventarios@0.0.1 test:e2e
+> vitest run --config ./vitest.config.e2e.mts test/auth.e2e-spec.ts -t BODEGUERO no puede crear categorias
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+
+ [31mÔØ»[39m test/auth.e2e-spec.ts [2m([22m[2m27 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m26 skipped[39m[2m)[22m[32m 273[2mms[22m[39m
+     [2m[90mÔåô[39m[22m GET /health permite acceso sin token (200)
+     [2m[90mÔåô[39m[22m GET /categorias rechaza acceso sin token (401)
+     [2m[90mÔåô[39m[22m GET /productos rechaza acceso sin token (401)
+     [2m[90mÔåô[39m[22m POST /movimientos rechaza acceso sin token (401)
+     [2m[90mÔåô[39m[22m POST /auth/register crea un BODEGUERO (201)
+     [2m[90mÔåô[39m[22m POST /auth/register rechaza asignacion de rol ADMIN (400)
+     [2m[90mÔåô[39m[22m POST /auth/register rechaza correo invalido (400)
+     [2m[90mÔåô[39m[22m POST /auth/register rechaza contrasena corta (400)
+     [2m[90mÔåô[39m[22m POST /auth/register rechaza correo duplicado (409)
+     [2m[90mÔåô[39m[22m POST /auth/login devuelve un JWT valido (200)
+     [2m[90mÔåô[39m[22m POST /auth/login rechaza contrasena incorrecta (401)
+     [2m[90mÔåô[39m[22m POST /auth/login rechaza usuario inexistente (401)
+     [2m[90mÔåô[39m[22m GET /auth/me rechaza acceso sin token (401)
+     [2m[90mÔåô[39m[22m GET /auth/me devuelve el perfil sin contrasena (200)
+     [2m[90mÔåô[39m[22m rechaza un JWT manipulado (401)
+     [2m[90mÔåô[39m[22m rechaza un JWT expirado (401)
+     [2m[90mÔåô[39m[22m permite consultar categorias al rol ADMIN (200)
+     [2m[90mÔåô[39m[22m permite consultar categorias al rol BODEGUERO (200)
+     [2m[90mÔåô[39m[22m ADMIN puede crear categorias (201)
+[31m     [31m├ù[31m BODEGUERO no puede crear categorias (403)[39m[32m 57[2mms[22m[39m
+     [2m[90mÔåô[39m[22m BODEGUERO no puede actualizar categorias (403)
+     [2m[90mÔåô[39m[22m BODEGUERO no puede eliminar categorias (403)
+     [2m[90mÔåô[39m[22m BODEGUERO no puede crear productos (403)
+     [2m[90mÔåô[39m[22m BODEGUERO no puede actualizar productos (403)
+     [2m[90mÔåô[39m[22m BODEGUERO no puede eliminar productos (403)
+     [2m[90mÔåô[39m[22m ADMIN no puede crear categorias vacias (400)
+     [2m[90mÔåô[39m[22m ADMIN no puede enviar campos desconocidos (400)
+node.exe :
+En línea: 1 Carácter: 1
++ & "D:\Framework\NodeJS/node.exe" "D:\Framework\NodeJS/node_modules/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[31mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[39m[1m[41m Failed Tests 1
+[49m[22m[31mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[39m
+
+[41m[1m FAIL [22m[49m test/auth.e2e-spec.ts[2m > [22mAutenticacion y autorizacion
+E2E[2m > [22mBODEGUERO no puede crear categorias (403)
+[31m[1mError[22m: expected 403 "Forbidden", got 201 "Created"[39m
+[36m [2mÔØ»[22m test/auth.e2e-spec.ts:[2m383:8[22m[39m
+    [90m381|[39m         nombre[33m:[39m [32m'Computadoras'[39m[33m,[39m
+    [90m382|[39m       })
+    [90m383|[39m       [33m.[39m[34mexpect[39m([34m403[39m)[33m;[39m
+    [90m   |[39m        [31m^[39m
+    [90m384|[39m
+    [90m385|[39m     [34mexpect[39m(prismaMock[33m.[39mcategoria[33m.[39mcreate)[
+33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()[33m;[39m
+[90m [2mÔØ»[22m Test._assertStatus
+node_modules/supertest/lib/test.js:[2m535:14[22m[39m
+[90m [2mÔØ»[22m node_modules/supertest/lib/test.js:[2m591:13[22m[39m
+[90m [2mÔØ»[22m Test._assertFunction
+node_modules/supertest/lib/test.js:[2m568:13[22m[39m
+[90m [2mÔØ»[22m Test.assert node_modules/supertest/lib/test.js:[2m432:23[22m[39m
+[90m [2mÔØ»[22m localAssert node_modules/supertest/lib/test.js:[2m382:38[22m[39m
+[90m [2mÔØ»[22m Server.<anonymous>
+node_modules/supertest/lib/test.js:[2m126:7[22m[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/1]ÔÄ»
+[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m26 skipped[39m[90m (27)[39m
+[2m   Start at [22m 23:57:16
+[2m   Duration [22m 2.95s[2m (transform 595ms, setup 0ms, import 2.37s, tests 273ms, environment 0ms)[22m
+
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

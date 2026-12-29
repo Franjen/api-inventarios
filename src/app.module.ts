@@ -14,6 +14,8 @@ import { ProductosModule } from './productos/productos.module';
 import { MovimientosModule } from './movimientos/movimientos.module';
 import { AuthModule } from './auth/auth.module';
 
+import { validarEntorno } from './config/env.validation';
+
 /**
  * Módulo principal de la API de Inventario Tecnológico.
  *
@@ -22,18 +24,16 @@ import { AuthModule } from './auth/auth.module';
  */
 @Module({
   imports: [
-    // Carga las variables de entorno.
+    // Carga y valida las variables antes de iniciar la API.
     ConfigModule.forRoot({
       isGlobal: true,
+      validate: validarEntorno,
     }),
 
     // Limita las solicitudes para prevenir abusos.
     ThrottlerModule.forRoot([
       {
-        // Ventana de tiempo de 60 segundos.
         ttl: 60000,
-
-        // Máximo de 100 solicitudes por ventana.
         limit: 100,
       },
     ]),

@@ -1,0 +1,119 @@
+
+> api-inventarios@0.0.1 test
+> vitest run src/movimientos/movimientos.service.spec.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+
+ [31mÔØ»[39m src/movimientos/movimientos.service.spec.ts [2m([22m[2m20 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 299[2mms[22m[39m
+     [32mÔ£ô[39m debe estar definido[32m 224[2mms[22m[39m
+     [32mÔ£ô[39m debe incrementar el stock al registrar una entrada[32m 8[2mms[22m[39m
+[31m     [31m├ù[31m debe disminuir el stock al registrar una salida[39m[32m 12[2mms[22m[39m
+[31m     [31m├ù[31m debe permitir una salida de todo el stock disponible[39m[32m 4[2mms[22m[39m
+     [32mÔ£ô[39m debe rechazar una entrada de un producto inexistente[32m 5[2mms[22m[39m
+     [32mÔ£ô[39m debe rechazar una salida de un producto inexistente[32m 3[2mms[22m[39m
+     [32mÔ£ô[39m debe rechazar una salida por stock insuficiente[32m 3[2mms[22m[39m
+     [32mÔ£ô[39m debe rechazar una entrada que supere el stock maximo[32m 7[2mms[22m[39m
+     [32mÔ£ô[39m debe utilizar exclusivamente el cliente tx para escribir[32m 3[2mms[22m[39m
+     [32mÔ£ô[39m debe actualizar el stock antes de registrar el movimiento[32m 3[2mms[22m[39m
+     [32mÔ£ô[39m debe propagar un error al registrar el movimiento[32m 3[2mms[22m[39m
+     [32mÔ£ô[39m debe propagar un error al actualizar el stock[32m 2[2mms[22m[39m
+     [32mÔ£ô[39m debe listar movimientos con paginacion[32m 3[2mms[22m[39m
+     [32mÔ£ô[39m debe calcular correctamente la segunda pagina[32m 2[2mms[22m[39m
+     [32mÔ£ô[39m debe filtrar movimientos por producto[32m 2[2mms[22m[39m
+     [32mÔ£ô[39m debe filtrar movimientos por tipo[32m 2[2mms[22m[39m
+     [32mÔ£ô[39m debe combinar filtros de producto y tipo[32m 2[2mms[22m[39m
+     [32mÔ£ô[39m debe utilizar el aislamiento RepeatableRead[32m 2[2mms[22m[39m
+     [32mÔ£ô[39m debe encontrar un movimiento por ID[32m 2[2mms[22m[39m
+     [32mÔ£ô[39m debe rechazar la consulta de un movimiento inexistente[32m 2[2mms[22m[39m
+node.exe :
+En línea: 1 Carácter: 1
++ & "D:\Framework\NodeJS/node.exe" "D:\Framework\NodeJS/node_modules/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[31mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[39m[1m[41m Failed Tests 2
+[49m[22m[31mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[39m
+
+[41m[1m FAIL [22m[49m src/movimientos/movimientos.service.spec.ts[2m >
+[22mMovimientosService[2m > [22mdebe disminuir el stock al registrar una salida
+[31m[1mAssertionError[22m: expected "vi.fn()" to be called with arguments: [ { where:
+{ id: 1, ÔÇª(1) }, ÔÇª(1) } ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[33m@@ -6,10 +6,10 @@[90m
+[2m        },[22m
+[2m      },[22m
+[2m      "where": {[22m
+[2m        "id": 1,[22m
+[2m        "stock": {[22m
+[32m-         "gte": 5,[90m
+[31m+         "gte": 0,[90m
+[2m        },[22m
+[2m      },[22m
+[2m    },[22m
+[2m  ][22m
+[31m[90m
+
+Number of calls: [1m1[22m
+[31m[39m
+[36m [2mÔØ»[22m src/movimientos/movimientos.service.spec.ts:[2m170:40[22m[39m
+    [90m168|[39m     [35mconst[39m resultado [33m=[39m [35mawait[39m
+service[33m.[39m[34mcreate[39m(salida)[33m;[39m
+    [90m169|[39m
+    [90m170|[39m     [34mexpect[39m(txMock[33m.[39mproducto[33m.[39mupdateMany)[3
+3m.[39m[34mtoHaveBeenCalledWith[39m({
+    [90m   |[39m                                        [31m^[39m
+    [90m171|[39m       where[33m:[39m {
+    [90m172|[39m         id[33m:[39m salida[33m.[39mproductoId[33m,[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/2]ÔÄ»
+[22m[39m
+
+[41m[1m FAIL [22m[49m src/movimientos/movimientos.service.spec.ts[2m >
+[22mMovimientosService[2m > [22mdebe permitir una salida de todo el stock disponible
+[31m[1mAssertionError[22m: expected "vi.fn()" to be called with arguments: [ { where:
+{ id: 1, ÔÇª(1) }, ÔÇª(1) } ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[33m@@ -6,10 +6,10 @@[90m
+[2m        },[22m
+[2m      },[22m
+[2m      "where": {[22m
+[2m        "id": 1,[22m
+[2m        "stock": {[22m
+[32m-         "gte": 10,[90m
+[31m+         "gte": 0,[90m
+[2m        },[22m
+[2m      },[22m
+[2m    },[22m
+[2m  ][22m
+[31m[90m
+
+Number of calls: [1m1[22m
+[31m[39m
+[36m [2mÔØ»[22m src/movimientos/movimientos.service.spec.ts:[2m211:40[22m[39m
+    [90m209|[39m     [35mconst[39m resultado [33m=[39m [35mawait[39m
+service[33m.[39m[34mcreate[39m(salidaTotal)[33m;[39m
+    [90m210|[39m
+    [90m211|[39m     [34mexpect[39m(txMock[33m.[39mproducto[33m.[39mupdateMany)[3
+3m.[39m[34mtoHaveBeenCalledWith[39m({
+    [90m   |[39m                                        [31m^[39m
+    [90m212|[39m       where[33m:[39m {
+    [90m213|[39m         id[33m:[39m [34m1[39m[33m,[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[2/2]ÔÄ»
+[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m18 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 00:00:35
+[2m   Duration [22m 1.66s[2m (transform 166ms, setup 0ms, import 1.06s, tests 299ms, environment 0ms)[22m
