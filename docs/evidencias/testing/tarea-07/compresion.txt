@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store
+Vary: Origin, Accept-Encoding
+Content-Type: application/json; charset=utf-8
+ETag: W/"32b9-QKolUxXbhNHTof9suE7Q2SEdaq0"
+Content-Encoding: gzip
+Date: Tue, 29 Dec 2026 04:18:29 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked

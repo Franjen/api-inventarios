@@ -1,0 +1,13 @@
+HTTP/1.1 204 No Content
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store
+Vary: Origin
+Access-Control-Allow-Methods: GET,HEAD,POST,PATCH,DELETE,OPTIONS
+Access-Control-Allow-Headers: Content-Type,Authorization
+Content-Length: 0
+Date: Tue, 29 Dec 2026 03:41:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5

@@ -1,0 +1,41 @@
+
+> api-inventarios@0.0.1 test
+> vitest run --maxWorkers=4
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+
+ [32mÔ£ô[39m src/productos/productos.service.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 325[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/movimientos.service.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 338[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/movimientos.controller.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 299[2mms[22m[39m
+ [32mÔ£ô[39m src/categorias/categorias.service.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 269[2mms[22m[39m
+node.exe : [31m[Nest] 15772  - [39m28/12/2026, 23:02:17 [31m  ERROR[39m 
+[38;5;3m[HealthService] [39m[31mError PostgreSQL: Error | C├│digo: No disponible[39m
+En línea: 1 Carácter: 1
++ & "D:\Framework\NodeJS/node.exe" "D:\Framework\NodeJS/node_modules/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m[Nest] 157...disponible[39m:String) [] 
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ [32mÔ£ô[39m src/health/health.service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 302[2mms[22m[39m
+ [32mÔ£ô[39m src/categorias/categorias.controller.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 286[2mms[22m[39m
+ [32mÔ£ô[39m src/auth/auth.service.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 3525[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe registrar un usuario con rol BODEGUERO y contrase├▒a cifrada mediante hash [33m 1054[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe rechazar un correo duplicado con ConflictException [33m 548[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe propagar errores inesperados de Prisma [33m 532[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe crear el administrador inicial con rol ADMIN [33m 1051[2mms[22m[39m
+ [32mÔ£ô[39m src/productos/productos.controller.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 300[2mms[22m[39m
+ [32mÔ£ô[39m src/auth/auth.controller.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 284[2mms[22m[39m
+ [32mÔ£ô[39m src/health/health.controller.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 261[2mms[22m[39m
+ [32mÔ£ô[39m src/auth/guards/jwt-auth.guard.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32mÔ£ô[39m src/app.controller.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 280[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/dto/query-movimiento.dto.spec.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/dto/create-movimiento.dto.spec.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32mÔ£ô[39m src/auth/guards/roles.guard.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32mÔ£ô[39m src/productos/dto/create-producto.dto.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m186 passed[39m[22m[90m (186)[39m
+[2m   Start at [22m 23:02:13
+[2m   Duration [22m 8.37s[2m (transform 1.05s, setup 0ms, import 20.62s, tests 6.57s, environment 3ms)[22m

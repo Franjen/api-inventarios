@@ -1,0 +1,35 @@
+
+> api-inventarios@0.0.1 test:e2e
+> vitest run --config ./vitest.config.e2e.mts --maxWorkers=2
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+
+node.exe : [31m[Nest] 7952  - [39m28/12/2026, 23:02:41 [31m  ERROR[39m 
+[38;5;3m[PrismaExceptionFilter] [39m[31mError Prisma: P2028 | Motivo: Posible tiempo 
+de espera agotado[39m
+En línea: 1 Carácter: 1
++ & "D:\Framework\NodeJS/node.exe" "D:\Framework\NodeJS/node_modules/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m[Nest] 795...ra agotado[39m:String) [] 
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ [32mÔ£ô[39m test/productos.e2e-spec.ts [2m([22m[2m45 tests[22m[2m)[22m[33m 554[2mms[22m[39m
+ [32mÔ£ô[39m test/auth.e2e-spec.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 2004[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m POST /auth/register crea un BODEGUERO (201) [33m 1051[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m POST /auth/register rechaza correo duplicado (409) [33m 523[2mms[22m[39m
+[31m[Nest] 18664  - [39m28/12/2026, 23:02:43 [31m  ERROR[39m 
+[38;5;3m[PrismaExceptionFilter] [39m[31mError Prisma: P2028 | Motivo: Posible tiempo 
+de espera agotado[39m
+ [32mÔ£ô[39m test/movimientos.e2e-spec.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 465[2mms[22m[39m
+ [32mÔ£ô[39m test/categorias.e2e-spec.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+ [32mÔ£ô[39m test/seguridad.e2e-spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 510[2mms[22m[39m
+[31m[Nest] 11272  - [39m28/12/2026, 23:02:47 [31m  ERROR[39m [38;5;3m[HealthService] 
+[39m[31mError PostgreSQL: Error | C├│digo: No disponible[39m
+ [32mÔ£ô[39m test/app.e2e-spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 287[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m138 passed[39m[22m[90m (138)[39m
+[2m   Start at [22m 23:02:38
+[2m   Duration [22m 9.44s[2m (transform 1.38s, setup 0ms, import 11.83s, tests 4.19s, environment 1ms)[22m
