@@ -1,0 +1,25 @@
+[32m[Nest] 18712  - [39m28/12/2026, 23:51:36 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+cmd.exe : [31m[Nest] 18712  - [39m28/12/2026, 23:51:36 [31m  ERROR[39m
+[38;5;3m[ExceptionHandler] [39mError: Configuraci├│n de entorno inv├ílida: PORT,
+ADMIN_EMAIL
+En línea: 1 Carácter: 1
++ cmd.exe /d /c 'set "ADMIN_EMAIL=no-es-correo" && set "PORT=99999" &&  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m[Nest] 187...RT, ADMIN_EMAIL:String) []
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    at Object.validarEntorno [as validate] [90m(D:\Framework\Proyectos\api-inventarios\[
+39mdist\config\env.validation.js:110:15[90m)[39m
+    at ConfigModule.loadEnv [90m(file:///D:/Framework/Proyectos/api-inventarios/[39mnode
+_modules/[4m@nestjs/config[24m/dist/config.module.js:135:48[90m)[39m
+    at ConfigModule.forRoot [90m(file:///D:/Framework/Proyectos/api-inventarios/[39mnode
+_modules/[4m@nestjs/config[24m/dist/config.module.js:47:33[90m)[39m
+    at Object.<anonymous>
+[90m(D:\Framework\Proyectos\api-inventarios\[39mdist\app.module.js:29:35[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1968:14)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:2108:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1690:32)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1480:12)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1713:12)[39m

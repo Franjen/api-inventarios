@@ -1,35 +1,46 @@
 
-// Importa la función de configuración de Vitest.
 import { defineConfig } from 'vitest/config';
 
+/**
+ * Configuración de pruebas unitarias
+ * de la API de Inventario Tecnológico.
+ */
 export default defineConfig({
-  // Permite resolver las rutas definidas en TypeScript.
   resolve: {
     tsconfigPaths: true,
   },
 
   test: {
-    // Habilita describe, it, expect y otros métodos globales.
     globals: true,
-
-    // Establece la raíz del proyecto.
     root: './',
 
     // Ejecuta únicamente las pruebas unitarias.
     include: ['**/*.spec.ts'],
 
-    // Limita los procesos simultáneos para evitar
-    // la saturación de recursos del equipo.
     maxWorkers: 2,
+
+    // Utiliza variables ficticias para evitar depender
+    // de las credenciales reales de Supabase.
+    env: {
+      NODE_ENV: 'test',
+      DATABASE_URL:
+        'postgresql://test:test@localhost:5432/inventario_test',
+      JWT_SECRET:
+        'clave-ficticia-exclusiva-para-testing-unitario',
+      JWT_EXPIRES_IN_SECONDS: '3600',
+      ADMIN_EMAIL: '',
+      ADMIN_PASSWORD: '',
+      PORT: '3000',
+      CORS_ORIGIN: '',
+      TRUST_PROXY: '0',
+    },
 
     // Configuración de cobertura del código.
     coverage: {
       provider: 'v8',
 
-      // Genera resultados en terminal, HTML y LCOV.
       reporter: ['text', 'html', 'lcov'],
 
-      // Incluye el código fuente desarrollado.
       include: ['src/**/*.ts'],
 
       // Excluye pruebas y código generado automáticamente.

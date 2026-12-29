@@ -1070,3 +1070,40 @@ Las evidencias de ejecución, seguridad, optimización, cobertura, auditoría y 
 `docs/evidencias/testing/tarea-07/`
 
 Las pruebas de integración se habilitan explícitamente mediante la variable RUN_DB_INTEGRATION=true para evitar ejecuciones accidentales contra la base de datos real.
+
+## Tarea 08 — Configuración y testing
+
+Se implementó la validación centralizada de variables de entorno para impedir el arranque de la aplicación con configuraciones incorrectas.
+
+La configuración compartida permite aplicar las mismas reglas de seguridad y validación tanto en producción como en las pruebas E2E.
+
+### Resultados de testing
+
+| Tipo de prueba | Aprobadas |
+|---|---:|
+| Unitarias | 219 |
+| E2E | 138 |
+| Integración real con PostgreSQL | 8 |
+| Total | 365 |
+
+### Cobertura
+
+| Métrica | Unitarias | E2E |
+|---|---:|---:|
+| Sentencias | 71,11 % | 83,80 % |
+| Ramas de código | 68,58 % | 69,23 % |
+| Funciones | 76,08 % | 93,47 % |
+| Líneas | 71,29 % | 83,87 % |
+
+Los porcentajes corresponden a ejecuciones independientes y no deben sumarse.
+
+### Experimentos de detección de fallos
+
+1. Eliminación temporal de la restricción ADMIN: una prueba E2E detectó el acceso no autorizado.
+2. Modificación temporal de la condición atómica del stock: dos pruebas unitarias y una E2E detectaron la condición incorrecta.
+
+Después de restaurar el código, todas las pruebas seleccionadas volvieron a aprobarse. La restauración fue verificada mediante hashes SHA-256.
+
+Las pruebas unitarias y E2E utilizan mocks para aislar dependencias. Las pruebas de integración real complementan la verificación mediante una conexión a Supabase.
+
+Las evidencias se encuentran en [docs/evidencias/testing/tarea-08](docs/evidencias/testing/tarea-08).
