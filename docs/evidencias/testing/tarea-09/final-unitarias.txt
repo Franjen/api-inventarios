@@ -1,0 +1,104 @@
+
+> api-inventarios@0.0.1 test:cov
+> vitest run --coverage
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32mÔ£ô[39m src/movimientos/movimientos.service.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 323[2mms[22m[39m
+ [32mÔ£ô[39m src/productos/productos.service.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 298[2mms[22m[39m
+ [32mÔ£ô[39m src/categorias/categorias.service.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 277[2mms[22m[39m
+ [32mÔ£ô[39m src/auth/auth.service.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 4658[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe registrar un usuario con rol BODEGUERO y contrase├▒a cifrada mediante hash [33m 1448[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe rechazar un correo duplicado con ConflictException [33m 724[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe propagar errores inesperados de Prisma [33m 721[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m debe crear el administrador inicial con rol ADMIN [33m 1445[2mms[22m[39m
+node.exe : [31m[Nest] 7436  - [39m29/12/2026, 22:56:52 [31m  ERROR[39m
+[38;5;3m[HealthService] [39m[31mError PostgreSQL: Error | C├│digo: No disponible[39m
+En línea: 1 Carácter: 1
++ & "D:\Framework\NodeJS/node.exe" "D:\Framework\NodeJS/node_modules/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m[Nest] 743...disponible[39m:String) [],
+    RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ [32mÔ£ô[39m src/health/health.service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 285[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/movimientos.controller.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 277[2mms[22m[39m
+ [32mÔ£ô[39m src/productos/productos.controller.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 261[2mms[22m[39m
+ [32mÔ£ô[39m src/app.controller.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 252[2mms[22m[39m
+ [32mÔ£ô[39m src/auth/auth.controller.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 274[2mms[22m[39m
+ [32mÔ£ô[39m src/health/health.controller.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 271[2mms[22m[39m
+ [32mÔ£ô[39m src/categorias/categorias.controller.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 276[2mms[22m[39m
+ [32mÔ£ô[39m src/config/env.validation.spec.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32mÔ£ô[39m src/common/interceptors/logging.interceptor.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32mÔ£ô[39m src/auth/guards/jwt-auth.guard.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/dto/create-movimiento.dto.spec.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32mÔ£ô[39m src/movimientos/dto/query-movimiento.dto.spec.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32mÔ£ô[39m src/productos/dto/create-producto.dto.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32mÔ£ô[39m src/auth/guards/roles.guard.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m      Tests [22m [1m[32m240 passed[39m[22m[90m (240)[39m
+[2m   Start at [22m 22:56:46
+[2m   Duration [22m 17.34s[2m (transform 871ms, setup 0ms, import 19.90s, tests 7.62s, environment 3ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   72.67 |    69.37 |   76.59 |   72.86 |
+ src               |   23.07 |        0 |   42.85 |   23.07 |
+  app.config.ts    |       0 |        0 |       0 |       0 | 16-67
+  ...controller.ts |     100 |      100 |     100 |     100 |
+  app.service.ts   |     100 |      100 |     100 |     100 |
+  main.ts          |       0 |        0 |       0 |       0 | 13-44
+ src/auth          |     100 |      100 |     100 |     100 |
+  ...controller.ts |     100 |      100 |     100 |     100 |
+  auth.service.ts  |     100 |      100 |     100 |     100 |
+ ...uth/decorators |   77.77 |      100 |   66.66 |   71.42 |
+  ....decorator.ts |   33.33 |      100 |       0 |   33.33 | 10-14
+  ....decorator.ts |     100 |      100 |     100 |     100 |
+  ....decorator.ts |     100 |      100 |     100 |     100 |
+ src/auth/dto      |       0 |        0 |       0 |       0 |
+  login.dto.ts     |       0 |        0 |       0 |       0 | 17
+  register.dto.ts  |       0 |        0 |       0 |       0 | 24-36
+ src/auth/guards   |     100 |      100 |     100 |     100 |
+  ...auth.guard.ts |     100 |      100 |     100 |     100 |
+  roles.guard.ts   |     100 |      100 |     100 |     100 |
+ ...uth/interfaces |       0 |        0 |       0 |       0 |
+  ....interface.ts |       0 |        0 |       0 |       0 |
+ src/categorias    |     100 |      100 |     100 |     100 |
+  ...controller.ts |     100 |      100 |     100 |     100 |
+  ...as.service.ts |     100 |      100 |     100 |     100 |
+ ...categorias/dto |       0 |        0 |       0 |       0 |
+  ...egoria.dto.ts |       0 |        0 |       0 |       0 | 18
+  ...egoria.dto.ts |       0 |        0 |       0 |       0 |
+ ...n/interceptors |     100 |      100 |     100 |     100 |
+  ...nterceptor.ts |     100 |      100 |     100 |     100 |
+ src/config        |     100 |      100 |     100 |     100 |
+  ...validation.ts |     100 |      100 |     100 |     100 |
+ src/health        |     100 |       80 |     100 |     100 |
+  ...controller.ts |     100 |      100 |     100 |     100 |
+  ...th.service.ts |     100 |       80 |     100 |     100 | 46
+ src/movimientos   |     100 |      100 |     100 |     100 |
+  ...controller.ts |     100 |      100 |     100 |     100 |
+  ...os.service.ts |     100 |      100 |     100 |     100 |
+ ...ovimientos/dto |     100 |      100 |     100 |     100 |
+  ...miento.dto.ts |     100 |      100 |     100 |     100 |
+  ...miento.dto.ts |     100 |      100 |     100 |     100 |
+ src/prisma        |      10 |      100 |       0 |      10 |
+  ...ma.service.ts |      10 |      100 |       0 |      10 | 29-83
+ ...isma-exception |       0 |        0 |       0 |       0 |
+  ...ion.filter.ts |       0 |        0 |       0 |       0 | 16-104
+ src/productos     |     100 |      100 |     100 |     100 |
+  ...controller.ts |     100 |      100 |     100 |     100 |
+  ...os.service.ts |     100 |      100 |     100 |     100 |
+ src/productos/dto |   26.66 |       20 |   44.44 |   30.76 |
+  ...oducto.dto.ts |     100 |       50 |     100 |     100 | 24-33
+  ...oducto.dto.ts |       0 |        0 |       0 |       0 | 26-79
+  ...oducto.dto.ts |       0 |        0 |       0 |       0 |
+ src/security      |       0 |        0 |       0 |       0 |
+  ...protection.ts |       0 |        0 |       0 |       0 | 16-49
+  ...ty-headers.ts |       0 |      100 |       0 |       0 | 11-36
+-------------------|---------|----------|---------|---------|-------------------

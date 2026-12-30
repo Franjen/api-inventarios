@@ -1,0 +1,54 @@
+
+> api-inventarios@0.0.1 test:integration
+> vitest run --config ./vitest.config.integration.mts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL
+[22m[39mProducto temporal: [33m27[39m
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL[2m > [22m[2mregistra una entrada y aumenta el stock
+[22m[39mENTRADA: stock 0 -> 10
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL[2m > [22m[2mregistra una salida y disminuye el stock
+[22m[39mSALIDA: stock 10 -> 5
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL[2m > [22m[2mrechaza una salida superior al stock
+[22m[39mSTOCK INSUFICIENTE: HTTP 409, stock intacto
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL[2m > [22m[2mrevierte el stock cuando falla el registro
+[22m[39mROLLBACK: stock inicial 10, stock final 10
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL[2m > [22m[2mimpide stock negativo con solicitudes simultaneas
+[22m[39mCONCURRENCIA: {
+  solicitudes: [33m6[39m,
+  estados: [ [33m201[39m, [33m201[39m, [33m201[39m, [33m201[39m, [33m201[39m, [33m409[39m ],
+  exitosas: [33m5[39m,
+  rechazadas: [33m1[39m,
+  stockFinal: [33m0[39m
+}
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL[2m > [22m[2mPostgreSQL rechaza stock negativo
+[22m[39mCHECK STOCK: valor negativo rechazado
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL[2m > [22m[2mPostgreSQL rechaza movimientos con cantidad cero
+[22m[39mCHECK CANTIDAD: valor cero rechazado
+
+[90mstdout[2m | test/movimientos.integration-spec.ts[2m > [22m[2mMovimientos - Integracion PostgreSQL[2m > [22m[2mBODEGUERO puede registrar movimientos
+[22m[39mBODEGUERO: movimiento autorizado, stock 0 -> 3
+
+ [32mÔ£ô[39m test/movimientos.integration-spec.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 21767[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m registra una entrada y aumenta el stock [33m 2016[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m registra una salida y disminuye el stock [33m 2317[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m rechaza una salida superior al stock [33m 1832[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m revierte el stock cuando falla el registro [33m 1507[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m impide stock negativo con solicitudes simultaneas [33m 5750[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m PostgreSQL rechaza stock negativo [33m 562[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m PostgreSQL rechaza movimientos con cantidad cero [33m 556[2mms[22m[39m
+     [33m[2mÔ£ô[22m[39m BODEGUERO puede registrar movimientos [33m 3581[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 22:58:35
+[2m   Duration [22m 24.40s[2m (transform 644ms, setup 0ms, import 2.35s, tests 21.77s, environment 0ms)[22m

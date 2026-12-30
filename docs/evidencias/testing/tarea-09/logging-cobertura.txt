@@ -1,0 +1,22 @@
+
+> api-inventarios@0.0.1 test
+> vitest run src/common/interceptors/logging.interceptor.spec.ts --coverage --coverage.include=src/common/interceptors/logging.interceptor.ts --coverage.reportsDirectory=coverage/logging
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Framework/Proyectos/api-inventarios[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32mÔ£ô[39m src/common/interceptors/logging.interceptor.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 22:37:03
+[2m   Duration [22m 954ms[2m (transform 94ms, setup 0ms, import 533ms, tests 26ms, environment 0ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |      100 |     100 |     100 |
+ ...interceptor.ts |     100 |      100 |     100 |     100 |
+-------------------|---------|----------|---------|---------|-------------------
