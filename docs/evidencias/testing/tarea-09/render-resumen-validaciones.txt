@@ -1,0 +1,15 @@
+categoria-duplicada : HTTP 409 |
+
+categoria-invalida : HTTP 400 |
+
+producto-inexistente : HTTP 404 |
+
+producto-id-invalido : HTTP 400 |
+
+stock-protegido : HTTP 400 |
+
+precio-invalido : HTTP 400 |
+
+paginacion-invalida : HTTP 400 |
+
+categoria-restriccion : HTTP 409 |

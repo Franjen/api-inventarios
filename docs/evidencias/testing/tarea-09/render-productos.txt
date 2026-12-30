@@ -1,0 +1,100 @@
+{
+    "data":  [
+                 {
+                     "id":  1,
+                     "sku":  "IMP-001",
+                     "nombre":  "Impresora Epson EcoTank L3250",
+                     "descripcion":  null,
+                     "marca":  "Epson",
+                     "precio":  "245",
+                     "stock":  0,
+                     "stockMinimo":  5,
+                     "activo":  true,
+                     "categoriaId":  2,
+                     "createdAt":  "2026-12-25T00:06:55.943Z",
+                     "updatedAt":  "2026-12-25T00:06:55.943Z",
+                     "categoria":  {
+                                       "id":  2,
+                                       "nombre":  "Impresoras"
+                                   }
+                 },
+                 {
+                     "id":  3,
+                     "sku":  "SSD-001",
+                     "nombre":  "SSD Kingston A400 480 GB",
+                     "descripcion":  null,
+                     "marca":  "Kingston",
+                     "precio":  "42.5",
+                     "stock":  0,
+                     "stockMinimo":  5,
+                     "activo":  true,
+                     "categoriaId":  4,
+                     "createdAt":  "2026-12-25T00:07:10.996Z",
+                     "updatedAt":  "2026-12-25T00:07:10.996Z",
+                     "categoria":  {
+                                       "id":  4,
+                                       "nombre":  "Almacenamiento"
+                                   }
+                 },
+                 {
+                     "id":  4,
+                     "sku":  "PER-001",
+                     "nombre":  "Mouse Logitech M185",
+                     "descripcion":  null,
+                     "marca":  "Logitech",
+                     "precio":  "15",
+                     "stock":  0,
+                     "stockMinimo":  5,
+                     "activo":  true,
+                     "categoriaId":  5,
+                     "createdAt":  "2026-12-25T00:07:17.446Z",
+                     "updatedAt":  "2026-12-25T00:07:17.446Z",
+                     "categoria":  {
+                                       "id":  5,
+                                       "nombre":  "PerifÃ©ricos"
+                                   }
+                 },
+                 {
+                     "id":  5,
+                     "sku":  "LAP-001",
+                     "nombre":  "Laptop Lenovo V15",
+                     "descripcion":  "Ryzen 5, 8 GB RAM, SSD 512 GB",
+                     "marca":  "Lenovo",
+                     "precio":  "450.5",
+                     "stock":  0,
+                     "stockMinimo":  5,
+                     "activo":  true,
+                     "categoriaId":  1,
+                     "createdAt":  "2026-12-25T00:09:15.724Z",
+                     "updatedAt":  "2026-12-25T00:09:15.724Z",
+                     "categoria":  {
+                                       "id":  1,
+                                       "nombre":  "Computadoras"
+                                   }
+                 },
+                 {
+                     "id":  6,
+                     "sku":  "MON-001",
+                     "nombre":  "Monitor Samsung 24 pulgadas",
+                     "descripcion":  null,
+                     "marca":  "Samsung",
+                     "precio":  "135",
+                     "stock":  0,
+                     "stockMinimo":  5,
+                     "activo":  true,
+                     "categoriaId":  3,
+                     "createdAt":  "2026-12-25T00:09:20.025Z",
+                     "updatedAt":  "2026-12-25T00:09:20.025Z",
+                     "categoria":  {
+                                       "id":  3,
+                                       "nombre":  "Monitores"
+                                   }
+                 }
+             ],
+    "meta":  {
+                 "total":  5,
+                 "page":  1,
+                 "limit":  10,
+                 "totalPages":  1
+             }
+}

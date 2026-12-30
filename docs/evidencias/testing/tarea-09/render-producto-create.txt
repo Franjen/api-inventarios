@@ -1,0 +1,18 @@
+{
+    "id":  28,
+    "sku":  "TEST-20261230001752",
+    "nombre":  "Teclado mecanico de prueba",
+    "descripcion":  "Producto temporal para testing en Render",
+    "marca":  "Testing",
+    "precio":  "35.5",
+    "stock":  0,
+    "stockMinimo":  3,
+    "activo":  true,
+    "categoriaId":  26,
+    "createdAt":  "2026-12-30T05:18:26.259Z",
+    "updatedAt":  "2026-12-30T05:18:26.259Z",
+    "categoria":  {
+                      "id":  26,
+                      "nombre":  "TEST-RENDER-20261230001752"
+                  }
+}

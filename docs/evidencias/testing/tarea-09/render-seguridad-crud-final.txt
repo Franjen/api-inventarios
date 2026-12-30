@@ -1,0 +1,173 @@
+{
+  "total": 12,
+  "aprobadas": 12,
+  "fallidas": 0,
+  "resultados": [
+    {
+      "prueba": "Sin token",
+      "esperado": 401,
+      "obtenido": 401,
+      "aprobado": true,
+      "respuesta": {
+        "message": "Token de autenticaciÃ³n requerido",
+        "error": "Unauthorized",
+        "statusCode": 401
+      }
+    },
+    {
+      "prueba": "Token invalido",
+      "esperado": 401,
+      "obtenido": 401,
+      "aprobado": true,
+      "respuesta": {
+        "message": "Token invÃ¡lido o expirado",
+        "error": "Unauthorized",
+        "statusCode": 401
+      }
+    },
+    {
+      "prueba": "Origen no autorizado",
+      "esperado": 403,
+      "obtenido": 403,
+      "aprobado": true,
+      "respuesta": {
+        "statusCode": 403,
+        "message": "Origen de solicitud no autorizado",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "prueba": "Movimiento individual",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": {
+        "id": 144,
+        "productoId": 28,
+        "tipo": "ENTRADA",
+        "cantidad": 10,
+        "motivo": "TEST RENDER - Entrada inicial",
+        "fecha": "2026-12-30T05:28:04.548Z",
+        "createdAt": "2026-12-30T05:28:04.548Z",
+        "producto": {
+          "id": 28,
+          "sku": "TEST-20261230001752",
+          "nombre": "Teclado mecanico de prueba"
+        }
+      }
+    },
+    {
+      "prueba": "Movimiento inexistente",
+      "esperado": 404,
+      "obtenido": 404,
+      "aprobado": true,
+      "respuesta": {
+        "message": "Movimiento no encontrado",
+        "error": "Not Found",
+        "statusCode": 404
+      }
+    },
+    {
+      "prueba": "Eliminar producto con historial",
+      "esperado": 409,
+      "obtenido": 409,
+      "aprobado": true,
+      "respuesta": {
+        "statusCode": 409,
+        "message": "OperaciÃ³n no permitida: existen registros relacionados o la referencia no existe"
+      }
+    },
+    {
+      "prueba": "Crear categoria temporal",
+      "esperado": 201,
+      "obtenido": 201,
+      "aprobado": true,
+      "respuesta": {
+        "id": 28,
+        "nombre": "TEST-DELETE-1798608990689",
+        "descripcion": null,
+        "createdAt": "2026-12-30T05:36:30.757Z",
+        "updatedAt": "2026-12-30T05:36:30.757Z"
+      }
+    },
+    {
+      "prueba": "Crear producto temporal",
+      "esperado": 201,
+      "obtenido": 201,
+      "aprobado": true,
+      "respuesta": {
+        "id": 29,
+        "sku": "TEST-DEL-1798608990896",
+        "nombre": "Mouse temporal",
+        "descripcion": null,
+        "marca": null,
+        "precio": "10",
+        "stock": 0,
+        "stockMinimo": 5,
+        "activo": true,
+        "categoriaId": 28,
+        "createdAt": "2026-12-30T05:36:30.953Z",
+        "updatedAt": "2026-12-30T05:36:30.953Z",
+        "categoria": {
+          "id": 28,
+          "nombre": "TEST-DELETE-1798608990689"
+        }
+      }
+    },
+    {
+      "prueba": "Eliminar producto",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": {
+        "id": 29,
+        "sku": "TEST-DEL-1798608990896",
+        "nombre": "Mouse temporal",
+        "descripcion": null,
+        "marca": null,
+        "precio": "10",
+        "stock": 0,
+        "stockMinimo": 5,
+        "activo": true,
+        "categoriaId": 28,
+        "createdAt": "2026-12-30T05:36:30.953Z",
+        "updatedAt": "2026-12-30T05:36:30.953Z"
+      }
+    },
+    {
+      "prueba": "Verificar producto eliminado",
+      "esperado": 404,
+      "obtenido": 404,
+      "aprobado": true,
+      "respuesta": {
+        "message": "El producto 29 no existe",
+        "error": "Not Found",
+        "statusCode": 404
+      }
+    },
+    {
+      "prueba": "Eliminar categoria",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": {
+        "id": 28,
+        "nombre": "TEST-DELETE-1798608990689",
+        "descripcion": null,
+        "createdAt": "2026-12-30T05:36:30.757Z",
+        "updatedAt": "2026-12-30T05:36:30.757Z"
+      }
+    },
+    {
+      "prueba": "Verificar categoria eliminada",
+      "esperado": 404,
+      "obtenido": 404,
+      "aprobado": true,
+      "respuesta": {
+        "message": "La categorÃ­a 28 no existe",
+        "error": "Not Found",
+        "statusCode": 404
+      }
+    }
+  ]
+}

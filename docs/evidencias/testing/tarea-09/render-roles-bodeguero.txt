@@ -1,0 +1,494 @@
+{
+  "total": 14,
+  "aprobadas": 14,
+  "fallidas": 0,
+  "stockFinal": 0,
+  "resultados": [
+    {
+      "prueba": "Perfil BODEGUERO",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": {
+        "id": 10,
+        "email": "bodeguero@inventario.local",
+        "nombre": "Bodeguero del Inventario",
+        "rol": "BODEGUERO",
+        "createdAt": "2026-12-30T05:40:14.251Z",
+        "updatedAt": "2026-12-30T05:40:14.251Z"
+      }
+    },
+    {
+      "prueba": "Consultar producto temporal",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": {
+        "id": 28,
+        "sku": "TEST-20261230001752",
+        "nombre": "Teclado mecanico de prueba",
+        "descripcion": "Producto actualizado desde Render",
+        "marca": "Testing",
+        "precio": "39.99",
+        "stock": 0,
+        "stockMinimo": 4,
+        "activo": true,
+        "categoriaId": 26,
+        "createdAt": "2026-12-30T05:18:26.259Z",
+        "updatedAt": "2026-12-30T05:34:17.751Z",
+        "categoria": {
+          "id": 26,
+          "nombre": "TEST-RENDER-20261230001752"
+        }
+      }
+    },
+    {
+      "prueba": "Consultar categorias",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": [
+        {
+          "id": 4,
+          "nombre": "Almacenamiento",
+          "descripcion": "Discos duros, SSD y memorias USB",
+          "createdAt": "2026-12-24T03:50:40.734Z",
+          "updatedAt": "2026-12-24T03:53:15.757Z"
+        },
+        {
+          "id": 1,
+          "nombre": "Computadoras",
+          "descripcion": "Laptops y computadoras de escritorio",
+          "createdAt": "2026-12-24T03:50:39.108Z",
+          "updatedAt": "2026-12-24T03:53:16.321Z"
+        },
+        {
+          "id": 2,
+          "nombre": "Impresoras",
+          "descripcion": "Impresoras lÃ¡ser, de tinta y multifuncionales",
+          "createdAt": "2026-12-24T03:50:40.391Z",
+          "updatedAt": "2026-12-24T03:53:16.131Z"
+        },
+        {
+          "id": 3,
+          "nombre": "Monitores",
+          "descripcion": "Monitores y pantallas",
+          "createdAt": "2026-12-24T03:50:40.560Z",
+          "updatedAt": "2026-12-24T03:53:15.961Z"
+        },
+        {
+          "id": 5,
+          "nombre": "PerifÃ©ricos",
+          "descripcion": "Teclados, ratones y accesorios tecnolÃ³gicos",
+          "createdAt": "2026-12-24T03:50:40.901Z",
+          "updatedAt": "2026-12-24T03:53:15.585Z"
+        },
+        {
+          "id": 26,
+          "nombre": "TEST-RENDER-20261230001752",
+          "descripcion": "Categoria temporal actualizada correctamente desde Render",
+          "createdAt": "2026-12-30T05:17:58.695Z",
+          "updatedAt": "2026-12-30T05:18:18.260Z"
+        }
+      ]
+    },
+    {
+      "prueba": "Consultar productos",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": {
+        "data": [
+          {
+            "id": 1,
+            "sku": "IMP-001",
+            "nombre": "Impresora Epson EcoTank L3250",
+            "descripcion": null,
+            "marca": "Epson",
+            "precio": "245",
+            "stock": 0,
+            "stockMinimo": 5,
+            "activo": true,
+            "categoriaId": 2,
+            "createdAt": "2026-12-25T00:06:55.943Z",
+            "updatedAt": "2026-12-25T00:06:55.943Z",
+            "categoria": {
+              "id": 2,
+              "nombre": "Impresoras"
+            }
+          },
+          {
+            "id": 3,
+            "sku": "SSD-001",
+            "nombre": "SSD Kingston A400 480 GB",
+            "descripcion": null,
+            "marca": "Kingston",
+            "precio": "42.5",
+            "stock": 0,
+            "stockMinimo": 5,
+            "activo": true,
+            "categoriaId": 4,
+            "createdAt": "2026-12-25T00:07:10.996Z",
+            "updatedAt": "2026-12-25T00:07:10.996Z",
+            "categoria": {
+              "id": 4,
+              "nombre": "Almacenamiento"
+            }
+          },
+          {
+            "id": 4,
+            "sku": "PER-001",
+            "nombre": "Mouse Logitech M185",
+            "descripcion": null,
+            "marca": "Logitech",
+            "precio": "15",
+            "stock": 0,
+            "stockMinimo": 5,
+            "activo": true,
+            "categoriaId": 5,
+            "createdAt": "2026-12-25T00:07:17.446Z",
+            "updatedAt": "2026-12-25T00:07:17.446Z",
+            "categoria": {
+              "id": 5,
+              "nombre": "PerifÃ©ricos"
+            }
+          },
+          {
+            "id": 5,
+            "sku": "LAP-001",
+            "nombre": "Laptop Lenovo V15",
+            "descripcion": "Ryzen 5, 8 GB RAM, SSD 512 GB",
+            "marca": "Lenovo",
+            "precio": "450.5",
+            "stock": 0,
+            "stockMinimo": 5,
+            "activo": true,
+            "categoriaId": 1,
+            "createdAt": "2026-12-25T00:09:15.724Z",
+            "updatedAt": "2026-12-25T00:09:15.724Z",
+            "categoria": {
+              "id": 1,
+              "nombre": "Computadoras"
+            }
+          },
+          {
+            "id": 6,
+            "sku": "MON-001",
+            "nombre": "Monitor Samsung 24 pulgadas",
+            "descripcion": null,
+            "marca": "Samsung",
+            "precio": "135",
+            "stock": 0,
+            "stockMinimo": 5,
+            "activo": true,
+            "categoriaId": 3,
+            "createdAt": "2026-12-25T00:09:20.025Z",
+            "updatedAt": "2026-12-25T00:09:20.025Z",
+            "categoria": {
+              "id": 3,
+              "nombre": "Monitores"
+            }
+          },
+          {
+            "id": 28,
+            "sku": "TEST-20261230001752",
+            "nombre": "Teclado mecanico de prueba",
+            "descripcion": "Producto actualizado desde Render",
+            "marca": "Testing",
+            "precio": "39.99",
+            "stock": 0,
+            "stockMinimo": 4,
+            "activo": true,
+            "categoriaId": 26,
+            "createdAt": "2026-12-30T05:18:26.259Z",
+            "updatedAt": "2026-12-30T05:34:17.751Z",
+            "categoria": {
+              "id": 26,
+              "nombre": "TEST-RENDER-20261230001752"
+            }
+          }
+        ],
+        "meta": {
+          "total": 6,
+          "page": 1,
+          "limit": 10,
+          "totalPages": 1
+        }
+      }
+    },
+    {
+      "prueba": "Consultar movimientos",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": {
+        "data": [
+          {
+            "id": 152,
+            "productoId": 28,
+            "tipo": "SALIDA",
+            "cantidad": 1,
+            "motivo": "TEST RENDER - Concurrencia 3",
+            "fecha": "2026-12-30T05:34:17.868Z",
+            "createdAt": "2026-12-30T05:34:17.868Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          },
+          {
+            "id": 151,
+            "productoId": 28,
+            "tipo": "SALIDA",
+            "cantidad": 1,
+            "motivo": "TEST RENDER - Concurrencia 5",
+            "fecha": "2026-12-30T05:34:17.853Z",
+            "createdAt": "2026-12-30T05:34:17.853Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          },
+          {
+            "id": 150,
+            "productoId": 28,
+            "tipo": "SALIDA",
+            "cantidad": 1,
+            "motivo": "TEST RENDER - Concurrencia 6",
+            "fecha": "2026-12-30T05:34:17.790Z",
+            "createdAt": "2026-12-30T05:34:17.790Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          },
+          {
+            "id": 149,
+            "productoId": 28,
+            "tipo": "SALIDA",
+            "cantidad": 1,
+            "motivo": "TEST RENDER - Concurrencia 4",
+            "fecha": "2026-12-30T05:34:17.770Z",
+            "createdAt": "2026-12-30T05:34:17.770Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          },
+          {
+            "id": 148,
+            "productoId": 28,
+            "tipo": "SALIDA",
+            "cantidad": 1,
+            "motivo": "TEST RENDER - Concurrencia 1",
+            "fecha": "2026-12-30T05:34:17.483Z",
+            "createdAt": "2026-12-30T05:34:17.483Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          },
+          {
+            "id": 147,
+            "productoId": 28,
+            "tipo": "ENTRADA",
+            "cantidad": 5,
+            "motivo": "TEST RENDER - Preparacion concurrencia",
+            "fecha": "2026-12-30T05:33:54.955Z",
+            "createdAt": "2026-12-30T05:33:54.955Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          },
+          {
+            "id": 146,
+            "productoId": 28,
+            "tipo": "SALIDA",
+            "cantidad": 6,
+            "motivo": "TEST RENDER - Salida total",
+            "fecha": "2026-12-30T05:31:02.940Z",
+            "createdAt": "2026-12-30T05:31:02.940Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          },
+          {
+            "id": 145,
+            "productoId": 28,
+            "tipo": "SALIDA",
+            "cantidad": 4,
+            "motivo": "TEST RENDER - Salida parcial",
+            "fecha": "2026-12-30T05:28:43.686Z",
+            "createdAt": "2026-12-30T05:28:43.686Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          },
+          {
+            "id": 144,
+            "productoId": 28,
+            "tipo": "ENTRADA",
+            "cantidad": 10,
+            "motivo": "TEST RENDER - Entrada inicial",
+            "fecha": "2026-12-30T05:28:04.548Z",
+            "createdAt": "2026-12-30T05:28:04.548Z",
+            "producto": {
+              "id": 28,
+              "sku": "TEST-20261230001752",
+              "nombre": "Teclado mecanico de prueba"
+            }
+          }
+        ],
+        "meta": {
+          "total": 9,
+          "page": 1,
+          "limit": 10,
+          "totalPages": 1
+        }
+      }
+    },
+    {
+      "prueba": "Crear categoria prohibido",
+      "esperado": 403,
+      "obtenido": 403,
+      "aprobado": true,
+      "respuesta": {
+        "message": "No tiene permisos para realizar esta operaciÃ³n",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+    },
+    {
+      "prueba": "Editar categoria prohibido",
+      "esperado": 403,
+      "obtenido": 403,
+      "aprobado": true,
+      "respuesta": {
+        "message": "No tiene permisos para realizar esta operaciÃ³n",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+    },
+    {
+      "prueba": "Eliminar categoria prohibido",
+      "esperado": 403,
+      "obtenido": 403,
+      "aprobado": true,
+      "respuesta": {
+        "message": "No tiene permisos para realizar esta operaciÃ³n",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+    },
+    {
+      "prueba": "Crear producto prohibido",
+      "esperado": 403,
+      "obtenido": 403,
+      "aprobado": true,
+      "respuesta": {
+        "message": "No tiene permisos para realizar esta operaciÃ³n",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+    },
+    {
+      "prueba": "Editar producto prohibido",
+      "esperado": 403,
+      "obtenido": 403,
+      "aprobado": true,
+      "respuesta": {
+        "message": "No tiene permisos para realizar esta operaciÃ³n",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+    },
+    {
+      "prueba": "Eliminar producto prohibido",
+      "esperado": 403,
+      "obtenido": 403,
+      "aprobado": true,
+      "respuesta": {
+        "message": "No tiene permisos para realizar esta operaciÃ³n",
+        "error": "Forbidden",
+        "statusCode": 403
+      }
+    },
+    {
+      "prueba": "Registrar entrada permitida",
+      "esperado": 201,
+      "obtenido": 201,
+      "aprobado": true,
+      "respuesta": {
+        "id": 153,
+        "productoId": 28,
+        "tipo": "ENTRADA",
+        "cantidad": 2,
+        "motivo": "TEST RENDER - BODEGUERO entrada",
+        "fecha": "2026-12-30T05:41:44.153Z",
+        "createdAt": "2026-12-30T05:41:44.153Z",
+        "producto": {
+          "id": 28,
+          "sku": "TEST-20261230001752",
+          "nombre": "Teclado mecanico de prueba",
+          "stock": 2
+        }
+      }
+    },
+    {
+      "prueba": "Registrar salida permitida",
+      "esperado": 201,
+      "obtenido": 201,
+      "aprobado": true,
+      "respuesta": {
+        "id": 154,
+        "productoId": 28,
+        "tipo": "SALIDA",
+        "cantidad": 2,
+        "motivo": "TEST RENDER - BODEGUERO salida",
+        "fecha": "2026-12-30T05:41:44.324Z",
+        "createdAt": "2026-12-30T05:41:44.324Z",
+        "producto": {
+          "id": 28,
+          "sku": "TEST-20261230001752",
+          "nombre": "Teclado mecanico de prueba",
+          "stock": 0
+        }
+      }
+    },
+    {
+      "prueba": "Verificar producto final",
+      "esperado": 200,
+      "obtenido": 200,
+      "aprobado": true,
+      "respuesta": {
+        "id": 28,
+        "sku": "TEST-20261230001752",
+        "nombre": "Teclado mecanico de prueba",
+        "descripcion": "Producto actualizado desde Render",
+        "marca": "Testing",
+        "precio": "39.99",
+        "stock": 0,
+        "stockMinimo": 4,
+        "activo": true,
+        "categoriaId": 26,
+        "createdAt": "2026-12-30T05:18:26.259Z",
+        "updatedAt": "2026-12-30T05:41:44.321Z",
+        "categoria": {
+          "id": 26,
+          "nombre": "TEST-RENDER-20261230001752"
+        }
+      }
+    }
+  ]
+}

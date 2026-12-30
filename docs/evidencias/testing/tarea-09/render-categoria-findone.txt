@@ -1,0 +1,7 @@
+{
+    "id":  26,
+    "nombre":  "TEST-RENDER-20261230001752",
+    "descripcion":  "Categoria temporal para pruebas de produccion",
+    "createdAt":  "2026-12-30T05:17:58.695Z",
+    "updatedAt":  "2026-12-30T05:17:58.695Z"
+}

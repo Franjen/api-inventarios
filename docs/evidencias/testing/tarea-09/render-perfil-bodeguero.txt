@@ -1,0 +1,8 @@
+{
+    "id":  10,
+    "email":  "bodeguero@inventario.local",
+    "nombre":  "Bodeguero del Inventario",
+    "rol":  "BODEGUERO",
+    "createdAt":  "2026-12-30T05:40:14.251Z",
+    "updatedAt":  "2026-12-30T05:40:14.251Z"
+}

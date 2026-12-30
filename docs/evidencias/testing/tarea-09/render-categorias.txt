@@ -1,0 +1,40 @@
+{
+    "value":  [
+                  {
+                      "id":  4,
+                      "nombre":  "Almacenamiento",
+                      "descripcion":  "Discos duros, SSD y memorias USB",
+                      "createdAt":  "2026-12-24T03:50:40.734Z",
+                      "updatedAt":  "2026-12-24T03:53:15.757Z"
+                  },
+                  {
+                      "id":  1,
+                      "nombre":  "Computadoras",
+                      "descripcion":  "Laptops y computadoras de escritorio",
+                      "createdAt":  "2026-12-24T03:50:39.108Z",
+                      "updatedAt":  "2026-12-24T03:53:16.321Z"
+                  },
+                  {
+                      "id":  2,
+                      "nombre":  "Impresoras",
+                      "descripcion":  "Impresoras lÃ¡ser, de tinta y multifuncionales",
+                      "createdAt":  "2026-12-24T03:50:40.391Z",
+                      "updatedAt":  "2026-12-24T03:53:16.131Z"
+                  },
+                  {
+                      "id":  3,
+                      "nombre":  "Monitores",
+                      "descripcion":  "Monitores y pantallas",
+                      "createdAt":  "2026-12-24T03:50:40.560Z",
+                      "updatedAt":  "2026-12-24T03:53:15.961Z"
+                  },
+                  {
+                      "id":  5,
+                      "nombre":  "PerifÃ©ricos",
+                      "descripcion":  "Teclados, ratones y accesorios tecnolÃ³gicos",
+                      "createdAt":  "2026-12-24T03:50:40.901Z",
+                      "updatedAt":  "2026-12-24T03:53:15.585Z"
+                  }
+              ],
+    "Count":  5
+}

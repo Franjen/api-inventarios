@@ -1,0 +1,136 @@
+{
+    "data":  [
+                 {
+                     "id":  152,
+                     "productoId":  28,
+                     "tipo":  "SALIDA",
+                     "cantidad":  1,
+                     "motivo":  "TEST RENDER - Concurrencia 3",
+                     "fecha":  "2026-12-30T05:34:17.868Z",
+                     "createdAt":  "2026-12-30T05:34:17.868Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 },
+                 {
+                     "id":  151,
+                     "productoId":  28,
+                     "tipo":  "SALIDA",
+                     "cantidad":  1,
+                     "motivo":  "TEST RENDER - Concurrencia 5",
+                     "fecha":  "2026-12-30T05:34:17.853Z",
+                     "createdAt":  "2026-12-30T05:34:17.853Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 },
+                 {
+                     "id":  150,
+                     "productoId":  28,
+                     "tipo":  "SALIDA",
+                     "cantidad":  1,
+                     "motivo":  "TEST RENDER - Concurrencia 6",
+                     "fecha":  "2026-12-30T05:34:17.790Z",
+                     "createdAt":  "2026-12-30T05:34:17.790Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 },
+                 {
+                     "id":  149,
+                     "productoId":  28,
+                     "tipo":  "SALIDA",
+                     "cantidad":  1,
+                     "motivo":  "TEST RENDER - Concurrencia 4",
+                     "fecha":  "2026-12-30T05:34:17.770Z",
+                     "createdAt":  "2026-12-30T05:34:17.770Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 },
+                 {
+                     "id":  148,
+                     "productoId":  28,
+                     "tipo":  "SALIDA",
+                     "cantidad":  1,
+                     "motivo":  "TEST RENDER - Concurrencia 1",
+                     "fecha":  "2026-12-30T05:34:17.483Z",
+                     "createdAt":  "2026-12-30T05:34:17.483Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 },
+                 {
+                     "id":  147,
+                     "productoId":  28,
+                     "tipo":  "ENTRADA",
+                     "cantidad":  5,
+                     "motivo":  "TEST RENDER - Preparacion concurrencia",
+                     "fecha":  "2026-12-30T05:33:54.955Z",
+                     "createdAt":  "2026-12-30T05:33:54.955Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 },
+                 {
+                     "id":  146,
+                     "productoId":  28,
+                     "tipo":  "SALIDA",
+                     "cantidad":  6,
+                     "motivo":  "TEST RENDER - Salida total",
+                     "fecha":  "2026-12-30T05:31:02.940Z",
+                     "createdAt":  "2026-12-30T05:31:02.940Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 },
+                 {
+                     "id":  145,
+                     "productoId":  28,
+                     "tipo":  "SALIDA",
+                     "cantidad":  4,
+                     "motivo":  "TEST RENDER - Salida parcial",
+                     "fecha":  "2026-12-30T05:28:43.686Z",
+                     "createdAt":  "2026-12-30T05:28:43.686Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 },
+                 {
+                     "id":  144,
+                     "productoId":  28,
+                     "tipo":  "ENTRADA",
+                     "cantidad":  10,
+                     "motivo":  "TEST RENDER - Entrada inicial",
+                     "fecha":  "2026-12-30T05:28:04.548Z",
+                     "createdAt":  "2026-12-30T05:28:04.548Z",
+                     "producto":  {
+                                      "id":  28,
+                                      "sku":  "TEST-20261230001752",
+                                      "nombre":  "Teclado mecanico de prueba"
+                                  }
+                 }
+             ],
+    "meta":  {
+                 "total":  9,
+                 "page":  1,
+                 "limit":  100,
+                 "totalPages":  1
+             }
+}

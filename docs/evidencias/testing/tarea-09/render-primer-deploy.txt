@@ -1,0 +1,247 @@
+==> Cloning from https://github.com/Franjen/api-inventarios
+12:02:54 AM
+==> Checking out commit a7eac0c8f6583f1a7a24fe636db19f9cf56f91ef in branch main
+12:02:55 AM
+==> Requesting Node.js version 24
+12:02:56 AM
+==> Using Node.js version 24.24.0 via /opt/render/project/src/.node-version
+12:02:56 AM
+==> Docs on specifying a Node.js version: https://render.com/docs/node-version
+12:02:56 AM
+==> Installing Node.js version 24.24.0...
+12:02:56 AM
+==> Running build command 'npm ci --include=dev && npx prisma migrate deploy --config prisma7.config.ts && npm run build'...
+12:03:08 AM
+12:03:08 AM
+> api-inventarios@0.0.1 postinstall
+12:03:08 AM
+> prisma generate --config prisma7.config.ts
+12:03:08 AM
+12:03:09 AM
+Loaded Prisma config from prisma7.config.ts.
+12:03:09 AM
+12:03:09 AM
+Prisma schema loaded from prisma/schema.prisma.
+12:03:09 AM
+12:03:09 AM
+âœ” Generated Prisma Client (7.10.1) to ./src/generated/prisma in 43ms
+12:03:09 AM
+12:03:09 AM
+12:03:09 AM
+added 580 packages, and audited 581 packages in 13s
+12:03:09 AM
+12:03:09 AM
+133 packages are looking for funding
+12:03:09 AM
+  run `npm fund` for details
+12:03:09 AM
+12:03:09 AM
+11 vulnerabilities (3 low, 2 moderate, 6 high)
+12:03:09 AM
+12:03:09 AM
+To address issues that do not require attention, run:
+12:03:09 AM
+  npm audit fix
+12:03:09 AM
+12:03:09 AM
+To address all issues (including breaking changes), run:
+12:03:09 AM
+  npm audit fix --force
+12:03:09 AM
+12:03:09 AM
+Run `npm audit` for details.
+12:03:10 AM
+Loaded Prisma config from prisma7.config.ts.
+12:03:10 AM
+12:03:10 AM
+Prisma schema loaded from prisma/schema.prisma.
+12:03:10 AM
+Datasource "db": PostgreSQL database "postgres", schema "public" at "aws-0-us-west-2.pooler.supabase.com:5432"
+12:03:10 AM
+12:03:10 AM
+8 migrations found in prisma/migrations
+12:03:10 AM
+12:03:10 AM
+12:03:10 AM
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+12:03:10 AM
+â”‚  Update available 7.10.1 -> 8.0.1                       â”‚
+12:03:10 AM
+â”‚                                                         â”‚
+12:03:10 AM
+â”‚  This is a major update - please follow the guide at    â”‚
+12:03:10 AM
+â”‚  https://pris.ly/d/major-version-upgrade                â”‚
+12:03:10 AM
+â”‚                                                         â”‚
+12:03:10 AM
+â”‚  Run the following to update                            â”‚
+12:03:10 AM
+â”‚    npm i --save-dev prisma@latest                       â”‚
+12:03:10 AM
+â”‚    npm i @prisma/client@latest                          â”‚
+12:03:10 AM
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+12:03:10 AM
+No pending migrations to apply.
+12:03:10 AM
+12:03:10 AM
+> api-inventarios@0.0.1 build
+12:03:10 AM
+> nest build
+12:03:10 AM
+12:03:13 AM
+==> Uploading build...
+12:03:20 AM
+==> Compressed and uploaded 174 MiB build in 6s.
+12:03:20 AM
+==> Build successful ðŸŽ‰
+12:03:21 AM
+==> Deploying...
+12:03:21 AM
+==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+12:03:33 AM
+==> Running 'npm run start:prod'
+12:03:36 AM
+12:03:36 AM
+> api-inventarios@0.0.1 start:prod
+12:03:36 AM
+> node dist/main
+12:03:36 AM
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [NestFactory] Starting Nest application...
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] ConfigLoadedModule dependencies initialized +189ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] ConfigHostModule dependencies initialized +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] ThrottlerModule dependencies initialized +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] ConfigModule dependencies initialized +4ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] ConfigModule dependencies initialized +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] PrismaModule dependencies initialized +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] AppModule dependencies initialized +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] JwtModule dependencies initialized +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] HealthModule dependencies initialized +94ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] AuthModule dependencies initialized +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] CategoriasModule dependencies initialized +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] ProductosModule dependencies initialized +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [InstanceLoader] MovimientosModule dependencies initialized +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RoutesResolver] AppController {/}: +199ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/, GET} route +2ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RoutesResolver] HealthController {/health}: +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/health, GET} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RoutesResolver] CategoriasController {/categorias}: +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/categorias, POST} route +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/categorias, GET} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/categorias/:id, GET} route +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/categorias/:id, PATCH} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/categorias/:id, DELETE} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RoutesResolver] ProductosController {/productos}: +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/productos, POST} route +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/productos, GET} route +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/productos/:id, GET} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/productos/:id, PATCH} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/productos/:id, DELETE} route +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RoutesResolver] MovimientosController {/movimientos}: +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/movimientos, POST} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/movimientos, GET} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/movimientos/:id, GET} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RoutesResolver] AuthController {/auth}: +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/auth/register, POST} route +1ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/auth/login, POST} route +0ms
+12:03:44 AM
+[Nest] 49  - 12/30/2026, 5:03:44 AM     LOG [RouterExplorer] Mapped {/auth/me, GET} route +0ms
+12:03:46 AM
+[Nest] 49  - 12/30/2026, 5:03:46 AM     LOG [NestApplication] Nest application successfully started +1503ms
+12:03:46 AM
+[Nest] 49  - 12/30/2026, 5:03:46 AM     LOG [HTTP] GET /health 200 85.02 ms
+12:03:46 AM
+[Nest] 49  - 12/30/2026, 5:03:46 AM     LOG [HTTP] GET /health 200 3.77 ms
+12:03:47 AM
+==> Your service is live ðŸŽ‰
+12:03:47 AM
+==>
+12:03:47 AM
+==> ///////////////////////////////////////////////////////////
+12:03:47 AM
+==>
+12:03:47 AM
+==> Available at your primary URL https://api-inventarios-m86m.onrender.com
+12:03:47 AM
+==>
+12:03:47 AM
+==> ///////////////////////////////////////////////////////////
+12:03:51 AM
+[Nest] 49  - 12/30/2026, 5:03:51 AM     LOG [HTTP] GET /health 200 4.93 ms
+12:03:51 AM
+[Nest] 49  - 12/30/2026, 5:03:51 AM     LOG [HTTP] GET /health 200 4.40 ms
+12:03:56 AM
+[Nest] 49  - 12/30/2026, 5:03:56 AM     LOG [HTTP] GET /health 200 4.15 ms
+12:04:01 AM
+[Nest] 49  - 12/30/2026, 5:04:01 AM     LOG [HTTP] GET /health 200 3.94 ms
+12:04:06 AM
+[Nest] 49  - 12/30/2026, 5:04:06 AM     LOG [HTTP] GET /health 200 4.29 ms
+12:04:11 AM
+[Nest] 49  - 12/30/2026, 5:04:11 AM     LOG [HTTP] GET /health 200 4.47 ms
+12:04:16 AM
+[Nest] 49  - 12/30/2026, 5:04:16 AM     LOG [HTTP] GET /health 200 4.18 ms
+12:04:21 AM
+[Nest] 49  - 12/30/2026, 5:04:21 AM     LOG [HTTP] GET /health 200 4.23 ms
+12:04:21 AM
+[Nest] 49  - 12/30/2026, 5:04:21 AM     LOG [HTTP] GET /health 200 3.96 ms
+12:04:26 AM
+[Nest] 49  - 12/30/2026, 5:04:26 AM     LOG [HTTP] GET /health 200 4.02 ms
+12:04:31 AM
+[Nest] 49  - 12/30/2026, 5:04:31 AM     LOG [HTTP] GET /health 200 3.68 ms
+12:04:36 AM
+[Nest] 49  - 12/30/2026, 5:04:36 AM     LOG [HTTP] GET /health 200 3.70 ms
+12:04:41 AM
+[Nest] 49  - 12/30/2026, 5:04:41 AM     LOG [HTTP] GET /health 200 3.63 ms
+12:04:46 AM
+[Nest] 49  - 12/30/2026, 5:04:46 AM     LOG [HTTP] GET /health 200 3.36 ms
+Need better ways to work with logs? Try the Render CLI, Render MCP Server, or set up a log stream integration
+
+/
+
+Overview
+Build Logs
+Linked Services
+Commits
+Build not found
+This build may have been deleted, or the link may be incorrect.
+0 services selected:
+
+Move

@@ -1,0 +1,15 @@
+{
+    "id":  147,
+    "productoId":  28,
+    "tipo":  "ENTRADA",
+    "cantidad":  5,
+    "motivo":  "TEST RENDER - Preparacion concurrencia",
+    "fecha":  "2026-12-30T05:33:54.955Z",
+    "createdAt":  "2026-12-30T05:33:54.955Z",
+    "producto":  {
+                     "id":  28,
+                     "sku":  "TEST-20261230001752",
+                     "nombre":  "Teclado mecanico de prueba",
+                     "stock":  5
+                 }
+}

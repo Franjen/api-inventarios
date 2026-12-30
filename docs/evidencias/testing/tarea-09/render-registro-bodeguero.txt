@@ -1,0 +1,6 @@
+{
+    "id":  10,
+    "email":  "bodeguero@inventario.local",
+    "nombre":  "Bodeguero del Inventario",
+    "rol":  "BODEGUERO"
+}
