@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store
+Vary: Origin, Accept-Encoding
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 98
+X-RateLimit-Reset: 33
+Content-Type: application/json; charset=utf-8
+Content-Length: 92
+ETag: W/"5c-VNVkugrGAv9Q6jHKoweyry7U9WI"
+Date: Wed, 30 Dec 2026 03:21:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok","service":"api-inventarios","db":"ok","timestamp":"2026-12-30T03:21:26.913Z"}

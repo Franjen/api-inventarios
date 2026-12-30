@@ -1,0 +1,114 @@
+
+# Integración continua de la API de Inventario Tecnológico.
+# Verifica automáticamente la calidad del código antes de
+# integrar los cambios y desplegar la aplicación en Render.
+
+name: CI - Inventario Tecnologico
+
+# Eventos que ejecutan automáticamente el workflow.
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+  # Permite ejecutar las verificaciones manualmente.
+  workflow_dispatch:
+
+# Aplica el principio de mínimo privilegio.
+permissions:
+  contents: read
+
+# Cancela ejecuciones anteriores de la misma referencia
+# cuando se reciben nuevos cambios.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    name: Validacion, compilacion y testing
+
+    # Utiliza un entorno Linux para comprobar la compatibilidad
+    # con el entorno de producción.
+    runs-on: ubuntu-latest
+
+    # Evita que una ejecución bloqueada consuma tiempo indefinido.
+    timeout-minutes: 15
+
+    # Credenciales ficticias exclusivas para integración continua.
+    # No corresponden a la base de datos real de Supabase.
+    env:
+      DATABASE_URL: "postgresql://test:test@localhost:5432/inventario_test"
+      JWT_SECRET: "clave-ficticia-exclusiva-para-testing-ci-inventario"
+      JWT_EXPIRES_IN_SECONDS: "3600"
+      ADMIN_EMAIL: ""
+      ADMIN_PASSWORD: ""
+      PORT: "3000"
+      CORS_ORIGIN: ""
+      TRUST_PROXY: "0"
+      RUN_DB_INTEGRATION: "false"
+
+    steps:
+      # 1. Descarga el código del repositorio.
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      # 2. Instala la versión de Node.js definida en .node-version.
+      # Utiliza caché de npm para acelerar futuras ejecuciones.
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
+
+      # 3. Muestra las versiones utilizadas durante la ejecución.
+      - name: Verificar versiones
+        run: |
+          node --version
+          npm --version
+
+      # 4. Instala las dependencias respetando package-lock.json.
+      # El script postinstall genera automáticamente Prisma Client.
+      - name: Instalar dependencias
+        run: npm ci
+
+      # 5. Comprueba que el esquema de Prisma sea válido.
+      # No ejecuta migraciones ni modifica la base de datos real.
+      - name: Validar esquema de Prisma
+        run: npx prisma validate --config prisma7.config.ts
+
+      # 6. Comprueba los tipos de TypeScript, incluyendo las pruebas.
+      - name: Verificar TypeScript
+        run: npx tsc --noEmit
+
+      # 7. Verifica la calidad estática del código.
+      # Cualquier advertencia también provocará un fallo.
+      - name: Ejecutar lint
+        run: npm run lint -- --deny-warnings
+
+      # 8. Compila el proyecto para producción.
+      - name: Compilar aplicacion
+        run: npm run build
+
+      # 9. Ejecuta todas las pruebas unitarias y genera cobertura.
+      - name: Ejecutar pruebas unitarias
+        run: npm run test:cov
+
+      # 10. Ejecuta todas las pruebas de extremo a extremo.
+      - name: Ejecutar pruebas E2E
+        run: npm run test:e2e -- --coverage
+
+      # 11. Conserva los informes de cobertura como evidencia.
+      # Se ejecuta incluso si alguna verificación anterior falla.
+      - name: Guardar informes de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-inventario-tecnologico
+          path: coverage/
+          retention-days: 30
+          if-no-files-found: warn

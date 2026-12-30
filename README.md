@@ -1107,3 +1107,54 @@ Después de restaurar el código, todas las pruebas seleccionadas volvieron a ap
 Las pruebas unitarias y E2E utilizan mocks para aislar dependencias. Las pruebas de integración real complementan la verificación mediante una conexión a Supabase.
 
 Las evidencias se encuentran en [docs/evidencias/testing/tarea-08](docs/evidencias/testing/tarea-08).
+
+## Tarea 09 — Integración continua y despliegue
+
+### Registro de solicitudes HTTP
+
+Se implementó un interceptor global que registra el método HTTP, la ruta, el código de respuesta y el tiempo de procesamiento en milisegundos.
+
+El interceptor evita registrar parámetros de consulta, cuerpos de solicitudes y cabeceras de autorización.
+
+Las solicitudes rechazadas previamente por los guards no son registradas por este interceptor.
+
+### Integración continua con GitHub Actions
+
+El workflow `.github/workflows/ci.yml` automatiza las siguientes verificaciones:
+
+- Instalación reproducible mediante npm ci.
+- Configuración de Node.js mediante `.node-version`.
+- Validación del esquema de Prisma.
+- Verificación de TypeScript.
+- Lint estricto.
+- Compilación de la aplicación.
+- Pruebas unitarias con cobertura.
+- Pruebas E2E con cobertura.
+- Almacenamiento de informes de cobertura.
+
+El workflow utiliza credenciales ficticias para las pruebas y no requiere acceso a la base de datos real.
+
+### Resultados del testing
+
+| Tipo de prueba | Aprobadas |
+|---|---:|
+| Unitarias | 240 |
+| E2E | 150 |
+| Integración real | 8 |
+| Total | 398 |
+
+La regresión completa obtuvo cero pruebas fallidas, cero errores de TypeScript y cero advertencias de lint.
+
+Las pruebas específicas del interceptor HTTP alcanzaron el 100 % de cobertura tanto unitaria como E2E.
+
+### Evidencias
+
+Las evidencias de ejecución, cobertura, compilación, migraciones y auditoría se encuentran en:
+
+`docs/evidencias/testing/tarea-09/`
+
+### Despliegue
+
+La aplicación está preparada localmente para su despliegue en Render mediante Node.js 24.
+
+La URL pública, la ejecución remota de GitHub Actions y las evidencias de producción se incorporarán una vez completado el despliegue.

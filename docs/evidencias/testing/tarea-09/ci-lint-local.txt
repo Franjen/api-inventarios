@@ -1,0 +1,6 @@
+
+> api-inventarios@0.0.1 lint
+> oxlint --type-aware src/ test/ --deny-warnings
+
+Found 0 warnings and 0 errors.
+Finished in 627ms on 69 files with 111 rules using 16 threads.
