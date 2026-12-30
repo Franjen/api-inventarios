@@ -1,0 +1,46 @@
+{
+  "productoId": 28,
+  "solicitudes": 6,
+  "exitosas": 5,
+  "rechazadas": 1,
+  "inesperadas": 0,
+  "duracionTotalMs": 590,
+  "resultados": [
+    {
+      "solicitud": 1,
+      "status": 201,
+      "duracionMs": 360,
+      "respuesta": "{\"id\":148,\"productoId\":28,\"tipo\":\"SALIDA\",\"cantidad\":1,\"motivo\":\"TEST RENDER - Concurrencia 1\",\"fecha\":\"2026-12-30T05:34:17.483Z\",\"createdAt\":\"2026-12-30T05:34:17.483Z\",\"producto\":{\"id\":28,\"sku\":\"TEST-20261230001752\",\"nombre\":\"Teclado mecanico de prueba\",\"stock\":4}}"
+    },
+    {
+      "solicitud": 2,
+      "status": 409,
+      "duracionMs": 588,
+      "respuesta": "{\"message\":\"Stock insuficiente para realizar la salida\",\"error\":\"Conflict\",\"statusCode\":409}"
+    },
+    {
+      "solicitud": 3,
+      "status": 201,
+      "duracionMs": 582,
+      "respuesta": "{\"id\":152,\"productoId\":28,\"tipo\":\"SALIDA\",\"cantidad\":1,\"motivo\":\"TEST RENDER - Concurrencia 3\",\"fecha\":\"2026-12-30T05:34:17.868Z\",\"createdAt\":\"2026-12-30T05:34:17.868Z\",\"producto\":{\"id\":28,\"sku\":\"TEST-20261230001752\",\"nombre\":\"Teclado mecanico de prueba\",\"stock\":0}}"
+    },
+    {
+      "solicitud": 4,
+      "status": 201,
+      "duracionMs": 489,
+      "respuesta": "{\"id\":149,\"productoId\":28,\"tipo\":\"SALIDA\",\"cantidad\":1,\"motivo\":\"TEST RENDER - Concurrencia 4\",\"fecha\":\"2026-12-30T05:34:17.770Z\",\"createdAt\":\"2026-12-30T05:34:17.770Z\",\"producto\":{\"id\":28,\"sku\":\"TEST-20261230001752\",\"nombre\":\"Teclado mecanico de prueba\",\"stock\":3}}"
+    },
+    {
+      "solicitud": 5,
+      "status": 201,
+      "duracionMs": 564,
+      "respuesta": "{\"id\":151,\"productoId\":28,\"tipo\":\"SALIDA\",\"cantidad\":1,\"motivo\":\"TEST RENDER - Concurrencia 5\",\"fecha\":\"2026-12-30T05:34:17.853Z\",\"createdAt\":\"2026-12-30T05:34:17.853Z\",\"producto\":{\"id\":28,\"sku\":\"TEST-20261230001752\",\"nombre\":\"Teclado mecanico de prueba\",\"stock\":1}}"
+    },
+    {
+      "solicitud": 6,
+      "status": 201,
+      "duracionMs": 549,
+      "respuesta": "{\"id\":150,\"productoId\":28,\"tipo\":\"SALIDA\",\"cantidad\":1,\"motivo\":\"TEST RENDER - Concurrencia 6\",\"fecha\":\"2026-12-30T05:34:17.790Z\",\"createdAt\":\"2026-12-30T05:34:17.790Z\",\"producto\":{\"id\":28,\"sku\":\"TEST-20261230001752\",\"nombre\":\"Teclado mecanico de prueba\",\"stock\":2}}"
+    }
+  ]
+}

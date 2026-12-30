@@ -55,12 +55,12 @@ jobs:
     steps:
       # 1. Descarga el código del repositorio.
       - name: Descargar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # 2. Instala la versión de Node.js definida en .node-version.
       # Utiliza caché de npm para acelerar futuras ejecuciones.
       - name: Configurar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version-file: ".node-version"
           cache: "npm"
@@ -106,7 +106,7 @@ jobs:
       # Se ejecuta incluso si alguna verificación anterior falla.
       - name: Guardar informes de cobertura
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: cobertura-inventario-tecnologico
           path: coverage/

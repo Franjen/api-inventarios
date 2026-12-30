@@ -1,0 +1,15 @@
+{
+    "id":  145,
+    "productoId":  28,
+    "tipo":  "SALIDA",
+    "cantidad":  4,
+    "motivo":  "TEST RENDER - Salida parcial",
+    "fecha":  "2026-12-30T05:28:43.686Z",
+    "createdAt":  "2026-12-30T05:28:43.686Z",
+    "producto":  {
+                     "id":  28,
+                     "sku":  "TEST-20261230001752",
+                     "nombre":  "Teclado mecanico de prueba",
+                     "stock":  6
+                 }
+}

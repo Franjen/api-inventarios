@@ -1,0 +1,24 @@
+HTTP/1.1 401 Unauthorized
+Date: Wed, 30 Dec 2026 05:14:14 GMT
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-store
+cf-cache-status: DYNAMIC
+etag: W/"57-qLXiXXOaEiVNb9F9J92I2TD3sAY"
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+rndr-id: 997cf798-122b-40b0
+Server: cloudflare
+vary: Origin, Accept-Encoding
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-ratelimit-limit: 100
+x-ratelimit-remaining: 99
+x-ratelimit-reset: 60
+x-render-origin-server: Render
+CF-RAY: a71e8f4d98397566-GYE
+alt-svc: h3=":443"; ma=86400
+
+{"message":"Token de autenticaciâ”œâ”‚n requerido","error":"Unauthorized","statusCode":401}
