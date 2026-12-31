@@ -1,6 +1,51 @@
 
 # API RESTful — Inventario Tecnológico
 
+## Acceso rápido al proyecto
+
+API RESTful de Inventario Tecnológico desarrollada con NestJS, Prisma ORM y PostgreSQL, desplegada en Render e integrada como backend previsto para una aplicación móvil Flutter.
+
+### Enlaces de evaluación
+
+| Recurso | Acceso |
+|---|---|
+| Estado de la API y base de datos | [Health Check](https://api-inventarios-m86m.onrender.com/health) |
+| Documentación interactiva | [Swagger UI](https://api-inventarios-m86m.onrender.com/docs) |
+| Especificación OpenAPI | [OpenAPI JSON](https://api-inventarios-m86m.onrender.com/docs-json) |
+| Código fuente | [GitHub](https://github.com/Franjen/api-inventarios) |
+| Integración continua | [GitHub Actions](https://github.com/Franjen/api-inventarios/actions) |
+| Evidencias de producción | [Testing y evidencias](docs/evidencias/testing/tarea-09/) |
+
+### URL base para aplicaciones cliente
+
+`https://api-inventarios-m86m.onrender.com`
+
+Esta dirección será utilizada por la aplicación móvil Flutter para consumir los endpoints REST.
+
+La ruta raíz devuelve HTTP 401 cuando no se proporciona un token JWT válido. Este comportamiento es intencional y forma parte de la seguridad implementada.
+
+### Instrucciones para la evaluación
+
+1. Abrir Health Check y comprobar que status y db tengan el valor ok.
+2. Abrir la documentación interactiva Swagger.
+3. Ejecutar POST /auth/login con las credenciales de evaluación proporcionadas de manera privada.
+4. Copiar el accessToken generado.
+5. Presionar Authorize e introducir el token.
+6. Probar las operaciones de categorías, productos, movimientos y usuarios según los permisos del rol.
+7. Consultar las evidencias de testing y los resultados de GitHub Actions.
+
+**Nota:** El servicio utiliza el plan gratuito de Render. La primera solicitud después de un período de inactividad puede tardar 50 segundos o más.
+
+### Resultados finales del Backend
+
+- 9 tareas académicas implementadas.
+- 398 pruebas automatizadas aprobadas.
+- 18 operaciones HTTP documentadas.
+- 8 migraciones de base de datos aplicadas.
+- Autenticación JWT y autorización por roles.
+- Despliegue automático mediante GitHub Actions y Render.
+- Pruebas reales de atomicidad, rollback y concurrencia.
+
 ## Descripción
 
 API RESTful desarrollada con NestJS para la gestión de inventario tecnológico.
@@ -1153,8 +1198,45 @@ Las evidencias de ejecución, cobertura, compilación, migraciones y auditoría 
 
 `docs/evidencias/testing/tarea-09/`
 
-### Despliegue
+### Despliegue en producción
 
-La aplicación está preparada localmente para su despliegue en Render mediante Node.js 24.
+La API RESTful de Inventario Tecnológico se encuentra desplegada en Render mediante Node.js 24.
 
-La URL pública, la ejecución remota de GitHub Actions y las evidencias de producción se incorporarán una vez completado el despliegue.
+- API: https://api-inventarios-m86m.onrender.com
+- Health check: https://api-inventarios-m86m.onrender.com/health
+- Swagger: https://api-inventarios-m86m.onrender.com/docs
+- Repositorio: https://github.com/Franjen/api-inventarios
+- Base de datos: PostgreSQL en Supabase.
+- Ocho migraciones aplicadas mediante Prisma.
+- Despliegue automático después de superar GitHub Actions.
+- Variables sensibles configuradas en Render.
+
+### Resultados finales
+
+| Indicador | Resultado |
+|---|---:|
+| Tareas académicas implementadas | 9 |
+| Pruebas unitarias aprobadas | 240 |
+| Pruebas E2E aprobadas | 150 |
+| Pruebas de integración real aprobadas | 8 |
+| Total de pruebas automatizadas | 398 |
+| Pruebas fallidas | 0 |
+| Operaciones HTTP documentadas | 18 |
+| Migraciones aplicadas | 8 |
+| Pull Requests integrados antes del cierre documental | 11 |
+
+### Evidencias de producción
+
+Las evidencias están disponibles en [docs/evidencias/testing/tarea-09](docs/evidencias/testing/tarea-09).
+
+Se verificaron operaciones CRUD, autenticación, autorización por roles, movimientos transaccionales, concurrencia y protección del stock.
+
+La base de datos quedó con cinco categorías, cinco productos, dos usuarios y cero movimientos de prueba.
+
+### Consideraciones de seguridad y operación
+
+- Las credenciales reales no deben incorporarse al repositorio.
+- Las vulnerabilidades transitivas pendientes de Prisma se documentan en gestion-vulnerabilidades.md.
+- El servicio gratuito de Render puede suspenderse por inactividad.
+- Las pruebas de integración real requieren autorización y configuración explícita.
+- La integración efectiva con Flutter corresponde a la siguiente etapa del proyecto.
